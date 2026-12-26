@@ -288,17 +288,17 @@ public class PendulumLcdRenderer {
         }
 
         // Egg wobbling before hatch
+        // Cold Mode -> Genuine ROM 48x48 Refrigerator! (works for ALL stages including Eggs)
+        if (m.coldMode) {
+            Bitmap fridge = engine.sprites.get("orig_ui/cold_fridge.png");
+            drawMonsterCenteredAt(fridge, 48, 73);
+            return;
+        }
+
         if (m.isEgg) {
             Bitmap egg = engine.sprites.getEgg(m.eggType);
             int wobbleX = ((int) (engine.animTimer * 5f) % 2 == 0) ? -2 : 2;
             drawMonsterCenteredAt(egg, 48 + wobbleX, 73);
-            return;
-        }
-
-        // Cold Mode -> Genuine ROM 48x48 Refrigerator!
-        if (m.coldMode) {
-            Bitmap fridge = engine.sprites.get("orig_ui/cold_fridge.png");
-            drawMonsterCenteredAt(fridge, 48, 73);
             return;
         }
 

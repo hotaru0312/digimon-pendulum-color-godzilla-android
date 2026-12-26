@@ -844,6 +844,10 @@ public class VPetEngine {
         PetState.MonsterInstance m = state.active;
         if (m.dead || m.dying) return;
 
+        if (m.coldMode) {
+            return;
+        }
+
         if (m.isEgg) {
             m.stageElapsedSeconds += secs;
             if (m.stageElapsedSeconds >= 8) {
@@ -865,10 +869,6 @@ public class VPetEngine {
                 }
                 saveNow();
             }
-            return;
-        }
-
-        if (m.coldMode) {
             return;
         }
 
@@ -1750,7 +1750,7 @@ public class VPetEngine {
 
     private void activateSelectedIcon(int icon) {
         PetState.MonsterInstance m = state.active;
-        if (m.isEgg && icon != 0) {
+        if (m.isEgg && icon != 0 && icon != 5) {
             sound.play("error");
             return;
         }
@@ -1785,6 +1785,9 @@ public class VPetEngine {
             case 5: // F. Lights (LIGHT / COLD / CHANGE)
                 sound.play("confirm");
                 openMenu(ScreenMode.MENU_LIST, "SLEEP_ROOT", "", new String[]{"LIGHT", "COLD", "CHANGE"});
+                if (m.coldMode) {
+                    menuCursor = 1;
+                }
                 break;
             case 6: // G. Heal (Original Bandai 2-icon Sickness Bubble / Injury Skull picker!)
                 if (m.coldMode) { triggerRefuse(); return; }

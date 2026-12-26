@@ -369,6 +369,15 @@ public class PendulumShellView extends View {
             case MENU_LIST:
             case SETTINGS_MENU:
             case LOAD_RESET_MENU: {
+                if ("SLEEP_ROOT".equals(engine.menuId)) {
+                    if (engine.menuCursor < 2) {
+                        engine.selectMenuRowDirectly(ly < 48f ? 0 : 1);
+                    } else {
+                        if (ly < 48f) engine.selectMenuRowDirectly(2);
+                        else engine.pressA();
+                    }
+                    break;
+                }
                 int total = engine.menuItems.length;
                 int pageSize = (total <= 2) ? 2 : 3;
                 int pageStart = (engine.menuCursor / pageSize) * pageSize;
