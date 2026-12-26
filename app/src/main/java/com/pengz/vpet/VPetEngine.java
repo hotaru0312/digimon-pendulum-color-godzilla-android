@@ -1,0 +1,2419 @@
+package com.pengz.vpet;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import org.json.JSONObject;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.List;
+import java.util.Random;
+
+public class VPetEngine {
+
+    public static final String PREFS_NAME = "pengz_vpet_prefs";
+    public static final String KEY_SAVE = "save_json_v1";
+
+    public static volatile boolean foregroundActive = false;
+
+    public enum ScreenMode {
+        BOOT_SPLASH,
+        LOAD_RESET_MENU,
+        RESET_CONFIRM,
+        CLOCK_SET,
+        EGG_SELECT,
+        IDLE,
+        CLOCK_VIEW,
+        MENU_LIST,
+        HEAL_SELECT,
+        STATS_VIEW,
+        ALBUM_LIST,
+        ALBUM_CUTIN,
+        FEED_ANIM,
+        REFUSE_ANIM,
+        TRAIN_READY,
+        TRAIN_COUNT,
+        TRAIN_PLAY,
+        TRAIN_RESULT,
+        QUEST_SELECT,
+        QUEST_WARNING,
+        QUEST_ENEMY_APPEAR,
+        BATTLE_START_BANNER,
+        CONNECT_LINK_WAIT,
+        CODE_ENTRY,
+        SIM_PARTNER_SELECT,
+        BATTLE_CUTIN,
+        BATTLE_READY,
+        BATTLE_COUNT,
+        BATTLE_MODE_CHANGE,
+        BATTLE_PLAY,
+        BATTLE_RESULT,
+        QUEST_CLEAR,
+        JOGRESS_BANNER,
+        JOGRESS_ANIM,
+        EVOLVE_ANIM,
+        WASH_ANIM,
+        HEAL_ANIM,
+        ENCOUNTER_ALERT,
+        SETTINGS_MENU,
+        POWER_OFF_SLEEP
+    }
+
+    private final Context context;
+    private final boolean headless;
+    public final GameDatabase db;
+    public final SpriteBank sprites;
+    public final SoundEngine sound;
+    public final ProngLinkManager prongLink;
+    private final Random rng = new Random();
+
+    public PetState state = new PetState();
+    public ScreenMode mode = ScreenMode.BOOT_SPLASH;
+
+    // Top 4 (0..3) + Bottom 3 (4..6) selectable icons; icon 7 is Call Sign
+    public int selectedIcon = -1;
+
+    // Generic list menu state
+    public String menuId = "";
+    public String menuTitle = "";
+    public String[] menuItems = new String[0];
+    public int menuCursor = 0;
+
+    // Heal submenu cursor: 0 = Sickness (... bubble), 1 = Injury (skull)
+    public int healCursor = 0;
+
+    // Clock set state
+    public int editHour = 12;
+    public int editMinute = 0;
+    public boolean clockSetFromBoot = false;
+
+    // Egg select state
+    public int eggCursor = 0; // 0 = Godzilla, 1 = Ghidorah
+
+    // Stats (7 authentic Bandai pages!) & Album state
+    public int statsPage = 0; // 0..6
+    public List<Integer> albumSlots = new ArrayList<>();
+    public int albumIndex = 0;
+
+    // Idle roaming animation state
+    public float petX = 30f;
+    public int petDir = -1;
+    public float animTimer = 0f;
+    public int animStep = 0;
+    private float roamMoveAccum = 0f;
+    private float simSecondAccum = 0f;
+    private int lastCheckedClockMinute = -1;
+
+    // Feed / Wash / Heal / Refuse / Evolution transient state
+    public boolean feedingMeat = true;
+    public String evolveFromSlug = "";
+    public String evolveToSlug = "";
+    public String jogressPartnerSlug = "";
+
+    // Training state
+    public int targetShakeColor = GameDatabase.COLOR_BLUE;
+    public int shakeCount = 0;
+    public int computedSuperHits = 0;
+    public boolean anguirusAssist = false;
+
+    // Battle / Quest state
+    public enum BattleKind { QUEST, CONNECT_PENC_GZ, CONNECT_PENC_EXT, CONNECT_DMC, RANDOM_ENCOUNTER }
+    public BattleKind battleKind = BattleKind.QUEST;
+    public int questIndex = 0;
+    public int questRoundIndex = 0;
+    public boolean questGMonTriggerPending = false;
+    public String questUnlockBanner = "";
+
+    public String enemySlug = "agu";
+    public String enemyAttr = "Vaccine";
+    public int enemyPower = 20;
+    public String enemyPattern = "11111";
+    public int enemyHandicap = 0;
+
+    public String battleDisplayPlayerSlug = "agu";
+    public boolean modeChangedThisBattle = false;
+    public int playerHp = 3;
+    public int enemyHp = 3;
+    public int exchangeIndex = 0;
+    public boolean[] playerExchangeHit = new boolean[5];
+    public boolean[] enemyExchangeHit = new boolean[5];
+    public int[] playerExchangeDmg = new int[5];
+    public int[] enemyExchangeDmg = new int[5];
+    public boolean battleWon = false;
+
+    // Watch <-> Phone Link & Code Entry state
+    public String pendingLinkMode = "BATTLE_PENC";
+    public String myOfflineCode = "0000";
+    public int[] codeDigits = {0, 0, 0, 0};
+    public int codeCursor = 0;
+    public List<String> simPartnerSlugs = new ArrayList<>();
+    public int simPartnerCursor = 0;
+    public boolean simForJogress = false;
+
+    // Random Encounter state
+    public String pendingEncounterSlug = "";
+
+    public static class BgTickReport {
+        public boolean hasSave = false;
+        public boolean hatched = false;
+        public boolean hungerAlert = false;
+        public boolean poopAlert = false;
+        public int poopCount = 0;
+        public boolean strengthAlert = false;
+        public boolean sleepLightsAlert = false;
+        public boolean sickOrInjuredAlert = false;
+        public boolean evolvedAlert = false;
+        public String prevMonsterNameZh = "";
+        public boolean dyingAlert = false;
+        public boolean deadAlert = false;
+        public boolean leftTraitedEgg = false;
+        public boolean encounterAlert = false;
+        public String encounterEnemySlug = "";
+        public String encounterEnemyNameZh = "";
+
+        public String activeSlug = "bota";
+        public String activeNameZh = "黑球獸";
+        public boolean isEgg = false;
+        public String eggType = "Godzilla";
+        public boolean isDead = false;
+        public boolean isColdMode = false;
+        public String statusSummary = "";
+    }
+
+    public VPetEngine(Context ctx) {
+        this(ctx, false);
+    }
+
+    public VPetEngine(Context ctx, boolean headless) {
+        this.context = ctx.getApplicationContext();
+        this.headless = headless;
+        this.db = new GameDatabase();
+        this.db.load(this.context);
+        this.sprites = headless ? null : new SpriteBank(this.context);
+        this.sound = new SoundEngine(this.context, headless);
+        this.prongLink = headless ? null : new ProngLinkManager();
+        if (!headless) {
+            loadOrInit();
+        }
+    }
+
+    public synchronized void reloadFromDisk() {
+        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        String saved = prefs.getString(KEY_SAVE, null);
+        if (saved != null && !saved.isEmpty()) {
+            try {
+                state = PetState.fromJson(new JSONObject(saved));
+                sound.setVolumeLevel(state.volumeLevel);
+                catchUpOfflineTime();
+                PetState.MonsterInstance m = state.active;
+                if (m.pendingEncounterSlug != null && !m.pendingEncounterSlug.isEmpty()) {
+                    long now = System.currentTimeMillis();
+                    if (now <= m.pendingEncounterExpiryMs && !m.dead && !m.dying && !m.asleep && !m.coldMode) {
+                        this.pendingEncounterSlug = m.pendingEncounterSlug;
+                        m.pendingEncounterSlug = "";
+                        m.pendingEncounterExpiryMs = 0L;
+                        this.mode = ScreenMode.ENCOUNTER_ALERT;
+                        this.animTimer = 0f;
+                        sound.playGodzillaEncounterTheme();
+                        saveNow();
+                        return;
+                    } else {
+                        m.pendingEncounterSlug = "";
+                        m.pendingEncounterExpiryMs = 0L;
+                        saveNow();
+                    }
+                }
+                if (mode == ScreenMode.BOOT_SPLASH) {
+                    mode = ScreenMode.IDLE;
+                }
+            } catch (Exception ignored) {
+            }
+        }
+    }
+
+    public synchronized void loadOrInit() {
+        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        String saved = prefs.getString(KEY_SAVE, null);
+        if (saved != null && !saved.isEmpty()) {
+            try {
+                state = PetState.fromJson(new JSONObject(saved));
+                sound.setVolumeLevel(state.volumeLevel);
+                catchUpOfflineTime();
+                mode = ScreenMode.IDLE;
+                return;
+            } catch (Exception ignored) {
+            }
+        }
+        state = new PetState();
+        sound.setVolumeLevel(state.volumeLevel);
+        mode = ScreenMode.BOOT_SPLASH;
+        animTimer = 0f;
+        sound.play("boot");
+    }
+
+    public synchronized void saveNow() {
+        try {
+            if (!headless) {
+                state.volumeLevel = sound.getVolumeLevel();
+            }
+            String json = state.toJson().toString();
+            context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                .edit()
+                .putString(KEY_SAVE, json)
+                .apply();
+        } catch (Exception ignored) {
+        }
+    }
+
+    /**
+     * Advances V-Pet lifecycle simulation in the background (when MainActivity is paused/closed)
+     * and returns any care transitions so VPetNotificationHelper can push Watch Ultra / S25 Ultra alerts.
+     */
+    public synchronized BgTickReport tickBackgroundSimulation() {
+        BgTickReport rep = new BgTickReport();
+        if (foregroundActive) {
+            return null;
+        }
+        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        String saved = prefs.getString(KEY_SAVE, null);
+        if (saved == null || saved.isEmpty()) {
+            return rep;
+        }
+        try {
+            state = PetState.fromJson(new JSONObject(saved));
+        } catch (Exception e) {
+            return rep;
+        }
+        rep.hasSave = true;
+
+        long now = System.currentTimeMillis();
+        long elapsedRealSec = Math.max(0L, (now - state.lastSavedEpochMs) / 1000L);
+        state.lastSavedEpochMs = now;
+
+        PetState.MonsterInstance m = state.active;
+        boolean wasEgg = m.isEgg;
+        String prevSlug = m.slug;
+        GameDatabase.MonsterDef prevDef = db.monsters.get(prevSlug);
+        String prevNameZh = (prevDef != null && prevDef.nameZh != null && !prevDef.nameZh.isEmpty())
+            ? prevDef.nameZh : prevSlug;
+
+        boolean wasCallHunger = m.callHungerActive;
+        int prevStarvation = m.starvationCount;
+        boolean wasCallStrength = m.callStrengthActive;
+        int prevPoop = m.poopCount;
+        boolean wasCallSleep = m.callSleepActive;
+        boolean wasSick = m.sick;
+        boolean wasInjured = m.injured;
+        boolean wasDying = m.dying;
+        boolean wasDead = m.dead;
+
+        if (elapsedRealSec >= 1 && !m.dead && !m.coldMode) {
+            long mult = Math.max(1, state.timeMultiplier);
+            long simTotal = Math.min(elapsedRealSec * mult, 72L * 3600L);
+            long step = 30L;
+            while (simTotal > 0 && !m.dead) {
+                long dt = Math.min(step, simTotal);
+                if (m.dying) {
+                    m.dyingSecondsLeft -= dt;
+                    if (m.dyingSecondsLeft <= 0f) {
+                        finalizeDeath();
+                    }
+                } else {
+                    advanceSimulationSeconds(dt, false);
+                }
+                simTotal -= dt;
+            }
+
+            // Check predetermined Random Encounter schedule in background
+            if (!m.isEgg && !m.dead && !m.dying && !m.asleep && !m.coldMode) {
+                GameDatabase.MonsterDef curDef = getActiveDef();
+                Calendar cal = getDeviceClock();
+                int curH = cal.get(Calendar.HOUR_OF_DAY);
+                int curM = cal.get(Calendar.MINUTE);
+                int dayStamp = cal.get(Calendar.DAY_OF_YEAR) * 1440 + (curH * 60 + curM);
+                if (curDef.canBattle && m.dp > 0 && m.hunger > 0 && m.lastEncounterDayMinute != dayStamp) {
+                    if (curDef.timeGroup >= 0 && curDef.timeGroup < db.encounterTimes.size()
+                        && curDef.opponentGroup >= 0 && curDef.opponentGroup < db.encounterOpponents.size()) {
+                        String hhmm = String.format("%02d:%02d", curH, curM);
+                        List<String> times = db.encounterTimes.get(curDef.timeGroup);
+                        if (times.contains(hhmm)) {
+                            m.lastEncounterDayMinute = dayStamp;
+                            List<String> opps = db.encounterOpponents.get(curDef.opponentGroup);
+                            if (!opps.isEmpty()) {
+                                int ptr = m.encounterPointer % opps.size();
+                                String oppSlug = opps.get(ptr);
+                                m.encounterPointer = (ptr + 1) % opps.size();
+                                if (oppSlug != null && !oppSlug.isEmpty()) {
+                                    m.pendingEncounterSlug = oppSlug;
+                                    m.pendingEncounterExpiryMs = now + 5L * 60_000L;
+                                    rep.encounterAlert = true;
+                                    rep.encounterEnemySlug = oppSlug;
+                                    GameDatabase.MonsterDef oppDef = db.monsters.get(oppSlug);
+                                    rep.encounterEnemyNameZh = (oppDef != null && oppDef.nameZh != null)
+                                        ? oppDef.nameZh : oppSlug;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            saveNow();
+        }
+
+        GameDatabase.MonsterDef curDef = getActiveDef();
+        rep.isEgg = m.isEgg;
+        rep.eggType = m.eggType;
+        rep.isDead = m.dead;
+        rep.isColdMode = m.coldMode;
+        rep.activeSlug = m.slug;
+        rep.activeNameZh = m.isEgg ? ("哥斯拉數碼蛋".equals(m.eggType) || "Godzilla".equalsIgnoreCase(m.eggType) ? "哥斯拉數碼蛋" : "基多拉數碼蛋")
+            : ((curDef != null && curDef.nameZh != null && !curDef.nameZh.isEmpty()) ? curDef.nameZh : m.slug);
+
+        rep.hatched = wasEgg && !m.isEgg;
+        rep.evolvedAlert = !wasEgg && !m.isEgg && !prevSlug.equals(m.slug) && !m.dead;
+        rep.prevMonsterNameZh = prevNameZh;
+        rep.dyingAlert = !wasDying && m.dying;
+        rep.deadAlert = !wasDead && m.dead;
+        rep.leftTraitedEgg = m.leftTraitedEgg;
+        rep.sickOrInjuredAlert = ((!wasSick && m.sick) || (!wasInjured && m.injured)) && !m.dying && !m.dead;
+        rep.poopCount = m.poopCount;
+        rep.poopAlert = (m.poopCount > prevPoop) && !m.dying && !m.dead;
+        rep.hungerAlert = (((!wasCallHunger && m.callHungerActive) || (m.starvationCount > prevStarvation))
+            && !m.isEgg && !m.dying && !m.dead);
+        rep.strengthAlert = (!wasCallStrength && m.callStrengthActive) && !m.isEgg && !m.dying && !m.dead;
+        rep.sleepLightsAlert = (!wasCallSleep && m.callSleepActive) && !m.isEgg && !m.dying && !m.dead;
+
+        if (m.dead) {
+            rep.statusSummary = "已離世 • 點擊重新孵化數碼蛋";
+        } else if (m.isEgg) {
+            rep.statusSummary = "數碼蛋孵化中...";
+        } else if (m.coldMode) {
+            rep.statusSummary = "冷凍睡眠中 (Cold Mode)";
+        } else if (m.dying) {
+            rep.statusSummary = "⚠️ 瀕死危險！快打開搖擺救命！";
+        } else if (m.asleep) {
+            rep.statusSummary = m.lightsOff ? "睡眠中 (已熄燈)" : "⚠️ 瞓著咗未熄燈！";
+        } else {
+            int visG = getActiveVisibleGCells();
+            rep.statusSummary = "飽肚 " + m.hunger + "/4 • 體力 " + m.strength + "/4 • 大便 " + m.poopCount + " • G細胞 " + visG;
+        }
+        return rep;
+    }
+
+    public synchronized void catchUpOfflineTime() {
+        long now = System.currentTimeMillis();
+        long elapsedRealSec = Math.max(0L, (now - state.lastSavedEpochMs) / 1000L);
+        state.lastSavedEpochMs = now;
+        if (elapsedRealSec <= 1 || state.active.dead || state.active.coldMode || state.active.isEgg) {
+            return;
+        }
+        long simTotal = Math.min(elapsedRealSec, 72L * 3600L);
+        long step = 30L;
+        while (simTotal > 0 && !state.active.dead && !state.active.dying) {
+            long dt = Math.min(step, simTotal);
+            advanceSimulationSeconds(dt, true);
+            simTotal -= dt;
+        }
+    }
+
+    public Calendar getDeviceClock() {
+        long virtualMs = System.currentTimeMillis() + (state.clockOffsetSeconds * 1000L);
+        Calendar cal = Calendar.getInstance();
+        cal.setTimeInMillis(virtualMs);
+        return cal;
+    }
+
+    public GameDatabase.MonsterDef getActiveDef() {
+        GameDatabase.MonsterDef d = db.monsters.get(state.active.slug);
+        return d != null ? d : db.monsters.get("bota");
+    }
+
+    public int getActiveVisibleGCells() {
+        if (state.active.isEgg) return 0;
+        return GameDatabase.getVisibleGCells(getActiveDef().stage, state.active.gCellPoints);
+    }
+
+    public boolean isActiveRedGCells() {
+        return GameDatabase.isRedGCells(getActiveVisibleGCells());
+    }
+
+    public int getActiveEffectivePower() {
+        if (state.active.isEgg) return 0;
+        GameDatabase.MonsterDef def = getActiveDef();
+        int visG = getActiveVisibleGCells();
+        int bonus = GameDatabase.getPowerBonus(
+            def.stage,
+            state.active.strength >= 4,
+            state.active.traitedEgg,
+            GameDatabase.isRedGCells(visG)
+        );
+        return def.power + bonus;
+    }
+
+    public GameDatabase.BackgroundDef getCurrentBackgroundDef() {
+        for (GameDatabase.BackgroundDef b : db.backgrounds) {
+            if (b.id.equals(state.selectedBackgroundId)) return b;
+        }
+        return db.backgrounds.get(0);
+    }
+
+    private void adjustGCellPoints(int delta) {
+        if (state.active.isEgg) return;
+        int maxPts = GameDatabase.getMaxGCellPoints(getActiveDef().stage);
+        state.active.gCellPoints = Math.max(0, Math.min(maxPts, state.active.gCellPoints + delta));
+    }
+
+    private void unlockSpecies(String slug) {
+        if (slug == null || "supermechagodzilla".equals(slug)) return;
+        state.unlockedSlugs.add(slug);
+        int count = state.unlockedSlugs.size();
+        if (count >= 5) state.unlockedBackgroundIds.add("wilderness");
+        if (count >= 10) state.unlockedBackgroundIds.add("ocean");
+        if (count >= 20) state.unlockedBackgroundIds.add("city_seaside");
+        if (count >= 30) state.unlockedBackgroundIds.add("inside_city");
+        if (count >= 57) state.unlockedBackgroundIds.add("bridge");
+        if ("burninggodzilla_2025".equals(slug)) {
+            state.unlockedBackgroundIds.add("shinjuku");
+        }
+        if ("omega_g".equals(slug)) {
+            state.omegaObtained = true;
+        }
+    }
+
+    public void startFreshEgg(String eggType, boolean traited) {
+        PetState.MonsterInstance m = new PetState.MonsterInstance();
+        m.isEgg = true;
+        m.eggType = eggType;
+        m.slug = "Ghidorah".equalsIgnoreCase(eggType) ? "puni" : "bota";
+        m.traitedEgg = traited;
+        m.stageElapsedSeconds = 0;
+        m.ageSeconds = 0;
+        state.active = m;
+        selectedIcon = -1;
+        mode = ScreenMode.IDLE;
+        saveNow();
+    }
+
+    // --- Main Frame Update (60 FPS) ---
+
+    public synchronized void update(float dt) {
+        animTimer += dt;
+
+        if (mode == ScreenMode.POWER_OFF_SLEEP) {
+            return;
+        }
+
+        if (mode == ScreenMode.BOOT_SPLASH) {
+            if (animTimer >= 1.6f) {
+                Calendar c = getDeviceClock();
+                editHour = c.get(Calendar.HOUR_OF_DAY);
+                editMinute = c.get(Calendar.MINUTE);
+                clockSetFromBoot = true;
+                mode = ScreenMode.CLOCK_SET;
+                animTimer = 0f;
+            }
+            return;
+        }
+
+        if (mode == ScreenMode.IDLE || mode == ScreenMode.CLOCK_VIEW || mode == ScreenMode.MENU_LIST
+            || mode == ScreenMode.HEAL_SELECT || mode == ScreenMode.STATS_VIEW || mode == ScreenMode.ALBUM_LIST
+            || mode == ScreenMode.ALBUM_CUTIN || mode == ScreenMode.SETTINGS_MENU) {
+            simSecondAccum += dt * state.timeMultiplier;
+            if (simSecondAccum >= 1f) {
+                long wholeSecs = (long) simSecondAccum;
+                simSecondAccum -= wholeSecs;
+                advanceSimulationSeconds(wholeSecs, false);
+            }
+        }
+
+        switch (mode) {
+            case IDLE:
+                updateIdleRoaming(dt);
+                break;
+            case FEED_ANIM:
+                if (animTimer >= 2.0f) {
+                    finishFeeding();
+                }
+                break;
+            case REFUSE_ANIM:
+                if (animTimer >= 1.3f) {
+                    mode = ScreenMode.IDLE;
+                    animTimer = 0f;
+                }
+                break;
+            case WASH_ANIM:
+                if (animTimer >= 1.4f) {
+                    state.active.poopCount = 0;
+                    mode = ScreenMode.IDLE;
+                    selectedIcon = -1;
+                    animTimer = 0f;
+                    saveNow();
+                }
+                break;
+            case HEAL_ANIM:
+                if (animTimer >= 1.5f) {
+                    sound.play("happy");
+                    mode = ScreenMode.IDLE;
+                    selectedIcon = -1;
+                    animTimer = 0f;
+                    saveNow();
+                }
+                break;
+            case TRAIN_READY:
+                if (animTimer >= 1.4f) {
+                    mode = ScreenMode.TRAIN_COUNT;
+                    shakeCount = 0;
+                    animTimer = 0f;
+                    sound.play("select");
+                }
+                break;
+            case TRAIN_COUNT:
+                if (animTimer >= 3.0f) {
+                    startTrainingVolley();
+                }
+                break;
+            case TRAIN_PLAY:
+                if (animTimer >= 2.3f) {
+                    applyTrainingOutcome();
+                    mode = ScreenMode.TRAIN_RESULT;
+                    animTimer = 0f;
+                }
+                break;
+            case TRAIN_RESULT:
+                if (animTimer >= 1.8f) {
+                    mode = ScreenMode.IDLE;
+                    selectedIcon = -1;
+                    animTimer = 0f;
+                    saveNow();
+                }
+                break;
+            case QUEST_WARNING:
+                if (animTimer >= 1.3f) {
+                    mode = ScreenMode.QUEST_ENEMY_APPEAR;
+                    animTimer = 0f;
+                }
+                break;
+            case QUEST_ENEMY_APPEAR:
+                if (animTimer >= 1.1f) {
+                    mode = ScreenMode.BATTLE_START_BANNER;
+                    animTimer = 0f;
+                    sound.play("startBattle");
+                }
+                break;
+            case BATTLE_START_BANNER:
+                if (animTimer >= 1.0f) {
+                    mode = ScreenMode.BATTLE_CUTIN;
+                    animTimer = 0f;
+                }
+                break;
+            case BATTLE_CUTIN:
+                if (animTimer >= 1.2f) {
+                    if (battleKind == BattleKind.CONNECT_DMC) {
+                        computedSuperHits = 3;
+                        prepareBattleSimulation();
+                        mode = ScreenMode.BATTLE_PLAY;
+                        sound.play("battle");
+                    } else {
+                        targetShakeColor = GameDatabase.getTargetShakeColor(getActiveDef().attribute, getActiveVisibleGCells());
+                        mode = ScreenMode.BATTLE_READY;
+                    }
+                    animTimer = 0f;
+                }
+                break;
+            case BATTLE_READY:
+                if (animTimer >= 1.3f) {
+                    mode = ScreenMode.BATTLE_COUNT;
+                    shakeCount = 0;
+                    animTimer = 0f;
+                    sound.play("select");
+                }
+                break;
+            case BATTLE_COUNT:
+                if (animTimer >= 3.0f) {
+                    finishBattleShakePhase();
+                }
+                break;
+            case BATTLE_MODE_CHANGE:
+                if (animTimer >= 1.5f) {
+                    battleDisplayPlayerSlug = "supermechagodzilla";
+                    prepareBattleSimulation();
+                    mode = ScreenMode.BATTLE_PLAY;
+                    animTimer = 0f;
+                    sound.play("battle");
+                }
+                break;
+            case BATTLE_PLAY:
+                updateBattleAnimation();
+                break;
+            case BATTLE_RESULT:
+                if (animTimer >= 1.9f) {
+                    onBattleResultFinished();
+                }
+                break;
+            case QUEST_CLEAR:
+                if (animTimer >= 2.2f) {
+                    if (questGMonTriggerPending && "metalgaruru".equals(state.active.slug)) {
+                        questGMonTriggerPending = false;
+                        triggerEvolution("metalgaruru_g");
+                    } else {
+                        mode = ScreenMode.IDLE;
+                        selectedIcon = -1;
+                        animTimer = 0f;
+                        saveNow();
+                    }
+                }
+                break;
+            case JOGRESS_BANNER:
+                if (animTimer >= 1.1f) {
+                    mode = ScreenMode.JOGRESS_ANIM;
+                    animTimer = 0f;
+                    sound.play("jogress");
+                }
+                break;
+            case JOGRESS_ANIM:
+                if (animTimer >= 3.2f) {
+                    completeEvolution(evolveToSlug);
+                }
+                break;
+            case EVOLVE_ANIM:
+                if (animTimer >= 2.8f) {
+                    completeEvolution(evolveToSlug);
+                }
+                break;
+            case ENCOUNTER_ALERT:
+                if (animTimer >= 15.0f) {
+                    mode = ScreenMode.IDLE;
+                    animTimer = 0f;
+                }
+                break;
+            default:
+                break;
+        }
+    }
+
+    private void updateIdleRoaming(float dt) {
+        PetState.MonsterInstance m = state.active;
+        if (m.dying) {
+            m.dyingSecondsLeft -= dt;
+            if (m.dyingSecondsLeft <= 0f) {
+                finalizeDeath();
+            }
+            return;
+        }
+        if (m.dead || m.isEgg || m.asleep || m.coldMode) {
+            return;
+        }
+        roamMoveAccum += dt;
+        if (roamMoveAccum >= 0.45f) {
+            roamMoveAccum = 0f;
+            animStep = (animStep + 1) % 2;
+            petX += petDir * 3.0f;
+            float maxRight = (m.poopCount > 0) ? 40f : 56f;
+            if (petX <= 6f) {
+                petX = 6f;
+                petDir = 1;
+            } else if (petX >= maxRight) {
+                petX = maxRight;
+                petDir = -1;
+            } else if (rng.nextInt(10) == 0) {
+                petDir = -petDir;
+            }
+        }
+    }
+
+    public void advanceSimulationSeconds(long secs, boolean silentCatchup) {
+        PetState.MonsterInstance m = state.active;
+        if (m.dead || m.dying) return;
+
+        if (m.isEgg) {
+            m.stageElapsedSeconds += secs;
+            if (m.stageElapsedSeconds >= 8) {
+                m.isEgg = false;
+                m.slug = "Ghidorah".equalsIgnoreCase(m.eggType) ? "puni" : "bota";
+                GameDatabase.MonsterDef def = getActiveDef();
+                m.weight = def.minWeight;
+                m.dp = def.dp;
+                m.hunger = 0;
+                m.strength = 0;
+                m.stageElapsedSeconds = 0;
+                m.callHungerActive = true;
+                m.callHungerSecondsLeft = 600;
+                m.callStrengthActive = true;
+                m.callStrengthSecondsLeft = 600;
+                unlockSpecies(m.slug);
+                if (!silentCatchup) {
+                    sound.play("hatch");
+                }
+                saveNow();
+            }
+            return;
+        }
+
+        if (m.coldMode) {
+            return;
+        }
+
+        GameDatabase.MonsterDef def = getActiveDef();
+        m.ageSeconds += secs;
+        m.stageElapsedSeconds += secs;
+
+        Calendar cal = getDeviceClock();
+        int curH = cal.get(Calendar.HOUR_OF_DAY);
+        int curM = cal.get(Calendar.MINUTE);
+        int curMinOfDay = curH * 60 + curM;
+
+        if (!"I".equals(def.stage)) {
+            int sleepMinOfDay = def.sleepHour * 60 + def.sleepMinute;
+            int wakeMinOfDay = 7 * 60;
+            boolean inSleepWindow;
+            if (sleepMinOfDay > wakeMinOfDay) {
+                inSleepWindow = (curMinOfDay >= sleepMinOfDay || curMinOfDay < wakeMinOfDay);
+            } else {
+                inSleepWindow = (curMinOfDay >= sleepMinOfDay && curMinOfDay < wakeMinOfDay);
+            }
+
+            if (!inSleepWindow) {
+                if (m.asleep) {
+                    m.asleep = false;
+                    m.lightsOff = false;
+                    m.callSleepActive = false;
+                }
+                m.sleepCallDoneTonight = false;
+                m.continuousSleepSeconds = 0;
+                m.disturbedAwakeSecondsLeft = 0;
+            } else {
+                if (m.disturbedAwakeSecondsLeft > 0) {
+                    m.disturbedAwakeSecondsLeft = Math.max(0, m.disturbedAwakeSecondsLeft - secs);
+                }
+                if (m.disturbedAwakeSecondsLeft == 0 && !m.asleep) {
+                    m.asleep = true;
+                    if (!m.lightsOff && !m.sleepCallDoneTonight) {
+                        m.callSleepActive = true;
+                        m.callSleepSecondsLeft = 3600;
+                        m.sleepCallDoneTonight = true;
+                        if (!silentCatchup) sound.play("alarm");
+                    }
+                }
+                if (m.asleep && m.lightsOff) {
+                    m.continuousSleepSeconds += secs;
+                    if (m.continuousSleepSeconds >= 4L * 3600L) {
+                        // Bandai PenGZ manual p.24: "デジモンは連続4時間寝ることでDPを全回復することができます"
+                        m.dp = def.dp;
+                    }
+                }
+            }
+        }
+
+        boolean fastElder = m.evoFailed
+            || (("VI".equals(def.stage) || "VI+".equals(def.stage)) && m.stageElapsedSeconds >= 48L * 3600L);
+
+        if (m.callHungerActive) {
+            m.callHungerSecondsLeft -= secs;
+            if (m.callHungerSecondsLeft <= 0) {
+                m.callHungerActive = false;
+                m.careMistakes++;
+                adjustGCellPoints(GameDatabase.getCareMistakeGCellDelta(def.stage));
+            }
+        }
+        if (m.callStrengthActive) {
+            m.callStrengthSecondsLeft -= secs;
+            if (m.callStrengthSecondsLeft <= 0) {
+                m.callStrengthActive = false;
+                m.careMistakes++;
+                adjustGCellPoints(GameDatabase.getCareMistakeGCellDelta(def.stage));
+            }
+        }
+        if (m.callSleepActive) {
+            if (m.lightsOff) {
+                m.callSleepActive = false;
+            } else {
+                m.callSleepSecondsLeft -= secs;
+                if (m.callSleepSecondsLeft <= 0) {
+                    m.callSleepActive = false;
+                    m.careMistakes++;
+                    adjustGCellPoints(GameDatabase.getCareMistakeGCellDelta(def.stage));
+                }
+            }
+        }
+
+        if (!m.asleep) {
+            long heartInterval = def.heartLossMinutes * 60L;
+            if (fastElder) heartInterval = Math.max(60L, heartInterval / 2L);
+
+            if (m.hungerPauseSecondsLeft > 0) {
+                m.hungerPauseSecondsLeft = Math.max(0, m.hungerPauseSecondsLeft - secs);
+            } else {
+                m.hungerTimerSeconds += secs;
+                while (m.hungerTimerSeconds >= heartInterval) {
+                    m.hungerTimerSeconds -= heartInterval;
+                    if (m.hunger > 0) m.hunger--;
+                    if (m.hunger == 0) {
+                        m.starvationCount++;
+                        if (m.starvationCount >= 20) {
+                            enterDying(silentCatchup);
+                            return;
+                        }
+                        if (!m.callHungerActive) {
+                            m.callHungerActive = true;
+                            m.callHungerSecondsLeft = 600;
+                            if (!silentCatchup) sound.play("alarm");
+                        }
+                    }
+                }
+            }
+
+            m.strengthTimerSeconds += secs;
+            while (m.strengthTimerSeconds >= heartInterval) {
+                m.strengthTimerSeconds -= heartInterval;
+                if (m.strength > 0) m.strength--;
+                if (m.strength == 0 && !m.callStrengthActive) {
+                    m.callStrengthActive = true;
+                    m.callStrengthSecondsLeft = 600;
+                    adjustGCellPoints(GameDatabase.getCareMistakeGCellDelta(def.stage));
+                    if (!silentCatchup) sound.play("alarm");
+                }
+            }
+
+            long poopInterval = GameDatabase.getPoopIntervalSeconds(def.stage, fastElder);
+            m.poopTimerSeconds += secs;
+            while (m.poopTimerSeconds >= poopInterval) {
+                m.poopTimerSeconds -= poopInterval;
+                if (m.poopCount < 8) {
+                    m.poopCount++;
+                    if (!silentCatchup) sound.play("poop");
+                    if (m.poopCount == 8) {
+                        inflictSickness(silentCatchup);
+                        if (m.dying || m.dead) return;
+                    }
+                }
+            }
+        }
+
+        if (m.sick || m.injured) {
+            m.afflictionElapsedSeconds += secs;
+            if (m.afflictionElapsedSeconds >= 6L * 3600L) {
+                enterDying(silentCatchup);
+                return;
+            }
+        }
+
+        if (("IV".equals(def.stage) || "V".equals(def.stage)) && m.evoFailed && m.careMistakes >= 5) {
+            enterDying(silentCatchup);
+            return;
+        }
+        if (("VI".equals(def.stage) || "VI+".equals(def.stage)) && m.stageElapsedSeconds >= 48L * 3600L && m.careMistakes >= 5) {
+            enterDying(silentCatchup);
+            return;
+        }
+
+        int evoNeeded = GameDatabase.getEvolutionTimerSeconds(def.stage);
+        if (evoNeeded > 0 && !m.evoFailed && m.stageElapsedSeconds >= evoNeeded) {
+            evaluateNaturalEvolution(def, silentCatchup);
+            if (m.dying || m.dead) return;
+        }
+
+        if (!silentCatchup && mode == ScreenMode.IDLE && !m.asleep && def.canBattle && m.dp > 0 && m.hunger > 0) {
+            if (curMinOfDay != lastCheckedClockMinute) {
+                lastCheckedClockMinute = curMinOfDay;
+                checkRandomEncounter(def, curH, curM);
+            }
+        }
+    }
+
+    private void checkRandomEncounter(GameDatabase.MonsterDef def, int hour, int minute) {
+        if (def.timeGroup < 0 || def.timeGroup >= db.encounterTimes.size()) return;
+        if (def.opponentGroup < 0 || def.opponentGroup >= db.encounterOpponents.size()) return;
+        String hhmm = String.format("%02d:%02d", hour, minute);
+        List<String> times = db.encounterTimes.get(def.timeGroup);
+        if (!times.contains(hhmm)) return;
+
+        List<String> opps = db.encounterOpponents.get(def.opponentGroup);
+        if (opps.isEmpty()) return;
+        int ptr = state.active.encounterPointer % opps.size();
+        String oppSlug = opps.get(ptr);
+        state.active.encounterPointer = (ptr + 1) % opps.size();
+        if (oppSlug == null || oppSlug.isEmpty()) return;
+
+        pendingEncounterSlug = oppSlug;
+        mode = ScreenMode.ENCOUNTER_ALERT;
+        animTimer = 0f;
+        sound.playGodzillaEncounterTheme();
+    }
+
+    private void inflictSickness(boolean silent) {
+        state.active.sick = true;
+        state.active.sicknessCountThisStage++;
+        if (!silent) sound.play("angry");
+        if (state.active.sicknessCountThisStage >= 12) {
+            enterDying(silent);
+        }
+    }
+
+    private void inflictInjury(boolean silent) {
+        state.active.injured = true;
+        state.active.injuryCountThisStage++;
+        if (!silent) sound.play("angry");
+        if (state.active.injuryCountThisStage >= 12) {
+            enterDying(silent);
+        }
+    }
+
+    private void enterDying(boolean silent) {
+        if (silent) {
+            finalizeDeath();
+            return;
+        }
+        state.active.dying = true;
+        state.active.dyingSecondsLeft = headless ? 180f : 30f;
+        state.active.dyingRescueShakes = 0;
+        mode = ScreenMode.IDLE;
+        selectedIcon = -1;
+        sound.play("alarm");
+    }
+
+    private void finalizeDeath() {
+        PetState.MonsterInstance m = state.active;
+        m.dying = false;
+        GameDatabase.MonsterDef def = getActiveDef();
+
+        for (GameDatabase.NaturalEvoGroup grp : def.naturalEvos) {
+            for (GameDatabase.EvoRule r : grp.rules) {
+                if ("death_30".equals(r.type) && rng.nextInt(100) < 30) {
+                    if (headless) completeEvolution(grp.targetSlug);
+                    else triggerEvolution(grp.targetSlug);
+                    return;
+                }
+            }
+        }
+
+        boolean stageOk = "V".equals(def.stage) || "VI".equals(def.stage) || "VI+".equals(def.stage);
+        boolean lifeOk = ("V".equals(def.stage) && m.evoFailed)
+            || (("VI".equals(def.stage) || "VI+".equals(def.stage)) && m.stageElapsedSeconds >= 48L * 3600L);
+        m.leftTraitedEgg = stageOk && lifeOk && (m.getWinRatioPercent() >= 60);
+        m.dead = true;
+        selectedIcon = -1;
+        mode = ScreenMode.IDLE;
+        sound.play("death");
+        saveNow();
+    }
+
+    private void evaluateNaturalEvolution(GameDatabase.MonsterDef def, boolean silent) {
+        PetState.MonsterInstance m = state.active;
+        if (("IV".equals(def.stage) || "V".equals(def.stage) || "VI".equals(def.stage)) && m.careMistakes >= 5) {
+            m.evoFailed = true;
+            enterDying(silent);
+            return;
+        }
+
+        int visG = getActiveVisibleGCells();
+        boolean isRed = GameDatabase.isRedGCells(visG);
+        int winRatio = m.getWinRatioPercent();
+
+        for (GameDatabase.NaturalEvoGroup grp : def.naturalEvos) {
+            for (GameDatabase.EvoRule r : grp.rules) {
+                if (!"auto".equals(r.type) && !"timer".equals(r.type)) continue;
+                if ("auto".equals(r.type)) {
+                    if (silent || headless) completeEvolution(grp.targetSlug);
+                    else triggerEvolution(grp.targetSlug);
+                    return;
+                }
+                if (!r.poops8) {
+                    if (m.careMistakes < r.minCM || m.careMistakes > r.maxCM) continue;
+                } else {
+                    if (m.poopCount < 8) continue;
+                }
+                if ("RED".equals(r.gCells) && !isRed) continue;
+                if ("BLUE".equals(r.gCells) && isRed) continue;
+                if (m.stageBattles < r.minStageBattles) continue;
+                if (m.lifetimeBattles < r.minLifetimeBattles) continue;
+
+                if (r.needsWinRatio) {
+                    int chance = 0;
+                    if (winRatio >= 80) chance = 100;
+                    else if (winRatio >= 70) chance = 70;
+                    else if (winRatio >= 40) chance = 40;
+                    if (chance == 0 || rng.nextInt(100) >= chance) continue;
+                }
+                if (silent || headless) completeEvolution(grp.targetSlug);
+                else triggerEvolution(grp.targetSlug);
+                return;
+            }
+        }
+        m.evoFailed = true;
+        saveNow();
+    }
+
+    public void triggerEvolution(String targetSlug) {
+        this.evolveFromSlug = state.active.slug;
+        this.evolveToSlug = targetSlug;
+        this.mode = ScreenMode.EVOLVE_ANIM;
+        this.animTimer = 0f;
+        sound.play("evolve");
+        sound.hapticClick(120);
+    }
+
+    private void completeEvolution(String targetSlug) {
+        GameDatabase.MonsterDef nextDef = db.monsters.get(targetSlug);
+        if (nextDef == null) {
+            mode = ScreenMode.IDLE;
+            return;
+        }
+        PetState.MonsterInstance m = state.active;
+        m.slug = targetSlug;
+        m.stageElapsedSeconds = 0;
+        m.evoFailed = false;
+        m.careMistakes = 0;
+        m.gCellPoints = 0;
+        m.injuryCountThisStage = 0;
+        m.sicknessCountThisStage = 0;
+        m.injured = false;
+        m.sick = false;
+        m.afflictionElapsedSeconds = 0;
+        m.weight = nextDef.minWeight;
+        m.starvationCount = 0;
+        m.stageBattles = 0;
+        m.dp = nextDef.dp;
+        m.dying = false;
+        m.dead = false;
+        m.encounterPointer = 0;
+        unlockSpecies(targetSlug);
+        selectedIcon = -1;
+        mode = ScreenMode.IDLE;
+        animTimer = 0f;
+        sound.play("champion");
+        saveNow();
+    }
+
+    // --- Full-Touch & Button Actions ---
+
+    public synchronized void selectMenuRowDirectly(int rowIndex) {
+        if (mode == ScreenMode.MENU_LIST || mode == ScreenMode.SETTINGS_MENU
+            || mode == ScreenMode.LOAD_RESET_MENU || mode == ScreenMode.RESET_CONFIRM) {
+            if (rowIndex >= 0 && rowIndex < menuItems.length) {
+                menuCursor = rowIndex;
+                pressB();
+            }
+        } else if (mode == ScreenMode.HEAL_SELECT) {
+            if (rowIndex == 0 || rowIndex == 1) {
+                healCursor = rowIndex;
+                confirmHealChoice();
+            }
+        }
+    }
+
+    public synchronized void pressA() {
+        sound.hapticClick(18);
+        if (mode == ScreenMode.POWER_OFF_SLEEP) {
+            mode = ScreenMode.IDLE;
+            sound.play("boot");
+            return;
+        }
+        if (state.active.dying) {
+            registerShake();
+            return;
+        }
+        switch (mode) {
+            case IDLE:
+                if (state.active.dead) return;
+                selectedIcon = (selectedIcon + 1);
+                if (selectedIcon > 6) selectedIcon = -1;
+                sound.play("select");
+                break;
+            case CLOCK_VIEW:
+                state.clock24Hour = !state.clock24Hour;
+                sound.play("select");
+                saveNow();
+                break;
+            case CLOCK_SET:
+                editHour = (editHour + 1) % 24;
+                sound.play("select");
+                break;
+            case EGG_SELECT:
+                if (state.ghidorahEggUnlocked) {
+                    eggCursor = (eggCursor + 1) % 2;
+                    sound.play("select");
+                }
+                break;
+            case HEAL_SELECT:
+                healCursor = (healCursor + 1) % 2;
+                sound.play("select");
+                break;
+            case LOAD_RESET_MENU:
+            case RESET_CONFIRM:
+            case MENU_LIST:
+            case SETTINGS_MENU:
+                if (menuItems.length > 0) {
+                    menuCursor = (menuCursor + 1) % menuItems.length;
+                    sound.play("select");
+                }
+                break;
+            case STATS_VIEW:
+                statsPage = (statsPage + 1) % 7;
+                sound.play("select");
+                break;
+            case ALBUM_LIST:
+                if (!albumSlots.isEmpty()) {
+                    albumIndex = (albumIndex + 1) % albumSlots.size();
+                    sound.play("select");
+                }
+                break;
+            case QUEST_SELECT: {
+                int maxIdx = getMaxSelectableQuestIndex();
+                questIndex = (questIndex + 1) % (maxIdx + 1);
+                sound.play("select");
+                break;
+            }
+            case SIM_PARTNER_SELECT:
+                if (!simPartnerSlugs.isEmpty()) {
+                    simPartnerCursor = (simPartnerCursor + 1) % simPartnerSlugs.size();
+                    sound.play("select");
+                }
+                break;
+            case CODE_ENTRY:
+                codeDigits[codeCursor] = (codeDigits[codeCursor] + 1) & 0x0F;
+                sound.play("select");
+                break;
+            case TRAIN_COUNT:
+            case BATTLE_COUNT:
+                registerShake();
+                break;
+            case ENCOUNTER_ALERT:
+                acceptRandomEncounter();
+                break;
+            default:
+                break;
+        }
+    }
+
+    public synchronized void stepBackward() {
+        sound.hapticClick(18);
+        if (mode == ScreenMode.STATS_VIEW) {
+            statsPage = (statsPage + 6) % 7;
+            sound.play("select");
+        } else if (mode == ScreenMode.ALBUM_LIST && !albumSlots.isEmpty()) {
+            albumIndex = (albumIndex + albumSlots.size() - 1) % albumSlots.size();
+            sound.play("select");
+        } else if (mode == ScreenMode.QUEST_SELECT) {
+            int maxIdx = getMaxSelectableQuestIndex();
+            questIndex = (questIndex + maxIdx) % (maxIdx + 1);
+            sound.play("select");
+        } else if (mode == ScreenMode.SIM_PARTNER_SELECT && !simPartnerSlugs.isEmpty()) {
+            simPartnerCursor = (simPartnerCursor + simPartnerSlugs.size() - 1) % simPartnerSlugs.size();
+            sound.play("select");
+        } else {
+            pressA();
+        }
+    }
+
+    public synchronized void pressB() {
+        sound.hapticClick(22);
+        if (mode == ScreenMode.POWER_OFF_SLEEP) {
+            mode = ScreenMode.IDLE;
+            sound.play("boot");
+            return;
+        }
+        if (state.active.dying) {
+            registerShake();
+            return;
+        }
+        switch (mode) {
+            case IDLE:
+                if (state.active.dead) {
+                    eggCursor = 0;
+                    mode = ScreenMode.EGG_SELECT;
+                    sound.play("confirm");
+                    return;
+                }
+                if (selectedIcon == -1) {
+                    mode = ScreenMode.CLOCK_VIEW;
+                    sound.play("confirm");
+                } else {
+                    activateSelectedIcon(selectedIcon);
+                }
+                break;
+            case CLOCK_VIEW:
+                mode = ScreenMode.IDLE;
+                sound.play("cancel");
+                break;
+            case CLOCK_SET:
+                editMinute = (editMinute + 1) % 60;
+                sound.play("select");
+                break;
+            case EGG_SELECT: {
+                String chosen = (eggCursor == 1 && state.ghidorahEggUnlocked) ? "Ghidorah" : "Godzilla";
+                boolean traited = state.active.leftTraitedEgg;
+                sound.play("confirm");
+                startFreshEgg(chosen, traited);
+                break;
+            }
+            case HEAL_SELECT:
+                confirmHealChoice();
+                break;
+            case LOAD_RESET_MENU:
+                sound.play("confirm");
+                if (menuCursor == 0) {
+                    Calendar c = getDeviceClock();
+                    editHour = c.get(Calendar.HOUR_OF_DAY);
+                    editMinute = c.get(Calendar.MINUTE);
+                    clockSetFromBoot = false;
+                    mode = ScreenMode.CLOCK_SET;
+                } else {
+                    openMenu(ScreenMode.RESET_CONFIRM, "RESET_CONFIRM", "", new String[]{"OK", "NG"});
+                    menuCursor = 1; // Default cursor on NG like Bandai manual p.33!
+                }
+                break;
+            case RESET_CONFIRM:
+                if (menuCursor == 0) {
+                    sound.play("confirm");
+                    state = new PetState();
+                    saveNow();
+                    Calendar c = getDeviceClock();
+                    editHour = c.get(Calendar.HOUR_OF_DAY);
+                    editMinute = c.get(Calendar.MINUTE);
+                    clockSetFromBoot = true;
+                    mode = ScreenMode.CLOCK_SET;
+                } else {
+                    sound.play("cancel");
+                    mode = ScreenMode.IDLE;
+                }
+                break;
+            case MENU_LIST:
+                handleMenuConfirm();
+                break;
+            case STATS_VIEW:
+                statsPage = (statsPage + 1) % 7;
+                sound.play("select");
+                break;
+            case ALBUM_LIST:
+                if (!albumSlots.isEmpty()) {
+                    int libNum = albumSlots.get(albumIndex);
+                    GameDatabase.MonsterDef d = db.byLibraryNumber.get(libNum);
+                    if (d != null && state.unlockedSlugs.contains(d.slug)) {
+                        mode = ScreenMode.ALBUM_CUTIN;
+                        animTimer = 0f;
+                        sound.play("confirm");
+                    } else {
+                        sound.play("error");
+                    }
+                }
+                break;
+            case ALBUM_CUTIN:
+                mode = ScreenMode.ALBUM_LIST;
+                sound.play("cancel");
+                break;
+            case QUEST_SELECT:
+                startQuestArea(questIndex);
+                break;
+            case SIM_PARTNER_SELECT:
+                confirmSimPartner();
+                break;
+            case CODE_ENTRY:
+                if (codeCursor < 3) {
+                    codeCursor++;
+                    sound.play("confirm");
+                } else {
+                    submitEnteredCode();
+                }
+                break;
+            case TRAIN_COUNT:
+            case BATTLE_COUNT:
+                registerShake();
+                break;
+            case ENCOUNTER_ALERT:
+                acceptRandomEncounter();
+                break;
+            case SETTINGS_MENU:
+                handleSettingsConfirm();
+                break;
+            default:
+                break;
+        }
+    }
+
+    public synchronized void pressC() {
+        sound.hapticClick(18);
+        if (mode == ScreenMode.POWER_OFF_SLEEP) {
+            mode = ScreenMode.IDLE;
+            sound.play("boot");
+            return;
+        }
+        switch (mode) {
+            case IDLE:
+                if (selectedIcon != -1) {
+                    selectedIcon = -1;
+                    sound.play("cancel");
+                }
+                break;
+            case CLOCK_SET:
+                applyEditedClock();
+                sound.play("confirm");
+                if (clockSetFromBoot && state.active.ageSeconds == 0 && state.active.isEgg && state.unlockedSlugs.isEmpty()) {
+                    startFreshEgg("Godzilla", false);
+                } else {
+                    mode = ScreenMode.IDLE;
+                    saveNow();
+                }
+                break;
+            case CLOCK_VIEW:
+            case STATS_VIEW:
+            case ALBUM_LIST:
+            case QUEST_SELECT:
+            case HEAL_SELECT:
+            case SETTINGS_MENU:
+                mode = ScreenMode.IDLE;
+                selectedIcon = -1;
+                sound.play("cancel");
+                saveNow();
+                break;
+            case ALBUM_CUTIN:
+                mode = ScreenMode.ALBUM_LIST;
+                sound.play("cancel");
+                break;
+            case CONNECT_LINK_WAIT:
+                prongLink.stopSession();
+                mode = ScreenMode.IDLE;
+                selectedIcon = -1;
+                sound.play("cancel");
+                break;
+            case CODE_ENTRY:
+                if (codeCursor > 0) {
+                    codeCursor--;
+                    sound.play("cancel");
+                } else {
+                    mode = ScreenMode.IDLE;
+                    selectedIcon = -1;
+                    sound.play("cancel");
+                }
+                break;
+            case SIM_PARTNER_SELECT:
+            case MENU_LIST:
+                navigateMenuBack();
+                break;
+            case ENCOUNTER_ALERT:
+                mode = ScreenMode.IDLE;
+                sound.play("cancel");
+                break;
+            default:
+                break;
+        }
+    }
+
+    public synchronized void enterClockSetFromView() {
+        Calendar c = getDeviceClock();
+        editHour = c.get(Calendar.HOUR_OF_DAY);
+        editMinute = c.get(Calendar.MINUTE);
+        clockSetFromBoot = false;
+        mode = ScreenMode.CLOCK_SET;
+        sound.play("confirm");
+    }
+
+    public synchronized void longPressIdle() {
+        if (mode == ScreenMode.IDLE && !state.active.dying) {
+            if (state.active.dead) {
+                eggCursor = 0;
+                mode = ScreenMode.EGG_SELECT;
+                sound.play("confirm");
+                return;
+            }
+            selectedIcon = -1;
+            sound.hapticClick(45);
+            sound.play("menu");
+            openSettingsMenu();
+        } else if (mode == ScreenMode.CLOCK_VIEW) {
+            sound.hapticClick(35);
+            enterClockSetFromView();
+        }
+    }
+
+    public synchronized void tapIconDirectly(int iconIdx) {
+        if (iconIdx < 0 || iconIdx > 7) return;
+        if (state.active.dying) {
+            registerShake();
+            return;
+        }
+        if (iconIdx == 7) {
+            // Tapping Call sign icon opens Settings / Mute quick access if idle
+            if (mode == ScreenMode.IDLE && !state.active.dead) {
+                sound.hapticClick(20);
+                openSettingsMenu();
+            }
+            return;
+        }
+        // In Cold Mode, Bandai manual p.25: only Status (0) and Lights (5) icons can be selected!
+        if (state.active.coldMode && iconIdx != 0 && iconIdx != 5) {
+            sound.play("error");
+            return;
+        }
+        // On Death screen, Bandai manual p.29: only Status (0) can be opened, or tapping computer hatches new egg
+        if (state.active.dead && iconIdx != 0) {
+            eggCursor = 0;
+            mode = ScreenMode.EGG_SELECT;
+            sound.play("confirm");
+            return;
+        }
+
+        // If already inside a submenu and user taps the same highlighted icon -> close menu (Cancel / C)!
+        if (mode != ScreenMode.IDLE && selectedIcon == iconIdx) {
+            mode = ScreenMode.IDLE;
+            selectedIcon = -1;
+            sound.hapticClick(18);
+            sound.play("cancel");
+            return;
+        }
+
+        sound.hapticClick(20);
+        selectedIcon = iconIdx;
+        activateSelectedIcon(iconIdx);
+    }
+
+    public synchronized void registerShake() {
+        if (mode == ScreenMode.TRAIN_COUNT || mode == ScreenMode.BATTLE_COUNT) {
+            shakeCount++;
+            sound.hapticClick(14);
+            sound.play("click");
+        } else if (state.active.dying) {
+            state.active.dyingRescueShakes++;
+            sound.hapticClick(16);
+            sound.play("click");
+            if (state.active.dyingRescueShakes >= 50) {
+                state.active.dying = false;
+                state.active.injured = false;
+                state.active.sick = false;
+                state.active.afflictionElapsedSeconds = 0;
+                state.active.starvationCount = 0;
+                state.active.careMistakes = Math.min(state.active.careMistakes, 3);
+                state.active.hunger = Math.max(1, state.active.hunger);
+                sound.play("happy");
+                saveNow();
+            }
+        }
+    }
+
+    private void applyEditedClock() {
+        Calendar now = Calendar.getInstance();
+        Calendar target = (Calendar) now.clone();
+        target.set(Calendar.HOUR_OF_DAY, editHour);
+        target.set(Calendar.MINUTE, editMinute);
+        target.set(Calendar.SECOND, 0);
+        state.clockOffsetSeconds = (target.getTimeInMillis() - now.getTimeInMillis()) / 1000L;
+        lastCheckedClockMinute = -1;
+    }
+
+    private void openMenu(ScreenMode targetMode, String id, String title, String[] items) {
+        this.mode = targetMode;
+        this.menuId = id;
+        this.menuTitle = title;
+        this.menuItems = items;
+        this.menuCursor = 0;
+    }
+
+    public void openSettingsMenu() {
+        // Matches Bandai manual p.30-33 (+BG, BRIGHT, SOUND, POWER, RESET, plus SPEED)
+        String volStr = state.volumeLevel == SoundEngine.VOL_LOUD ? "SOUND:3"
+            : (state.volumeLevel == SoundEngine.VOL_LOW ? "SOUND:1" : "SOUND:0");
+        openMenu(ScreenMode.SETTINGS_MENU, "SETTINGS", "", new String[]{
+            "BG",
+            "BRIGHT:" + state.brightnessStep,
+            volStr,
+            "CLOCK",
+            "SPEED:" + state.timeMultiplier + "X",
+            "RESET",
+            "POWER"
+        });
+    }
+
+    private void handleSettingsConfirm() {
+        sound.play("confirm");
+        int cur = menuCursor;
+        if (cur == 0) {
+            List<String> unlocked = new ArrayList<>();
+            for (GameDatabase.BackgroundDef b : db.backgrounds) {
+                if (b.defaultUnlocked || state.unlockedBackgroundIds.contains(b.id)) {
+                    unlocked.add(b.id);
+                }
+            }
+            int idx = unlocked.indexOf(state.selectedBackgroundId);
+            state.selectedBackgroundId = unlocked.get((idx + 1) % unlocked.size());
+            saveNow();
+            mode = ScreenMode.IDLE;
+            return;
+        } else if (cur == 1) {
+            state.brightnessStep = (state.brightnessStep % 5) + 1;
+        } else if (cur == 2) {
+            int nextVol = (sound.getVolumeLevel() == SoundEngine.VOL_LOUD) ? SoundEngine.VOL_LOW
+                : (sound.getVolumeLevel() == SoundEngine.VOL_LOW ? SoundEngine.VOL_MUTE : SoundEngine.VOL_LOUD);
+            sound.setVolumeLevel(nextVol);
+            state.volumeLevel = nextVol;
+        } else if (cur == 3) {
+            enterClockSetFromView();
+            return;
+        } else if (cur == 4) {
+            if (state.timeMultiplier == 1) state.timeMultiplier = 60;
+            else if (state.timeMultiplier == 60) state.timeMultiplier = 360;
+            else state.timeMultiplier = 1;
+        } else if (cur == 5) {
+            openMenu(ScreenMode.LOAD_RESET_MENU, "LOAD_RESET", "", new String[]{"LOAD", "RESET"});
+            return;
+        } else if (cur == 6) {
+            saveNow();
+            mode = ScreenMode.POWER_OFF_SLEEP;
+            return;
+        }
+        saveNow();
+        openSettingsMenu();
+        menuCursor = cur;
+    }
+
+    private void disturbSleepIfNeeded() {
+        if (state.active.asleep) {
+            state.active.asleep = false;
+            state.active.lightsOff = false;
+            state.active.continuousSleepSeconds = 0;
+            state.active.disturbedAwakeSecondsLeft = 15 * 60;
+            state.active.lossInjuryRate = Math.min(50, state.active.lossInjuryRate + 2);
+        }
+    }
+
+    private void activateSelectedIcon(int icon) {
+        PetState.MonsterInstance m = state.active;
+        if (m.isEgg && icon != 0) {
+            sound.play("error");
+            return;
+        }
+        switch (icon) {
+            case 0: // A. Status
+                sound.play("confirm");
+                openMenu(ScreenMode.MENU_LIST, "STATUS_ROOT", "", new String[]{"STATUS", "ALBUM"});
+                break;
+            case 1: // B. Food (Visual Meat & Protein picker)
+                if (m.coldMode) { triggerRefuse(); return; }
+                disturbSleepIfNeeded();
+                sound.play("confirm");
+                openMenu(ScreenMode.MENU_LIST, "FOOD_ROOT", "", new String[]{"MEAT", "PROTEIN"});
+                break;
+            case 2: // C. Training
+                if (m.coldMode) { triggerRefuse(); return; }
+                disturbSleepIfNeeded();
+                startTrainingSession();
+                break;
+            case 3: // D. Battle (Original Bandai 2-row BATTLE / JOGRES picker!)
+                if (m.coldMode) { triggerRefuse(); return; }
+                disturbSleepIfNeeded();
+                sound.play("confirm");
+                openMenu(ScreenMode.MENU_LIST, "BATTLE_ROOT", "", new String[]{"BATTLE", "JOGRES"});
+                break;
+            case 4: // E. Toilet
+                if (m.coldMode) { triggerRefuse(); return; }
+                sound.play("wash");
+                mode = ScreenMode.WASH_ANIM;
+                animTimer = 0f;
+                break;
+            case 5: // F. Lights (LIGHT / COLD / CHANGE)
+                sound.play("confirm");
+                openMenu(ScreenMode.MENU_LIST, "SLEEP_ROOT", "", new String[]{"LIGHT", "COLD", "CHANGE"});
+                break;
+            case 6: // G. Heal (Original Bandai 2-icon Sickness Bubble / Injury Skull picker!)
+                if (m.coldMode) { triggerRefuse(); return; }
+                if (!m.injured && !m.sick) {
+                    triggerRefuse();
+                } else {
+                    healCursor = m.sick ? 0 : 1;
+                    mode = ScreenMode.HEAL_SELECT;
+                    sound.play("confirm");
+                }
+                break;
+        }
+    }
+
+    private void confirmHealChoice() {
+        PetState.MonsterInstance m = state.active;
+        if (healCursor == 0) {
+            // Sickness bubble selected
+            if (!m.sick) { triggerRefuse(); return; }
+            m.sick = false;
+        } else {
+            // Injury skull selected
+            if (!m.injured) { triggerRefuse(); return; }
+            m.injured = false;
+        }
+        if (!m.sick && !m.injured) {
+            m.afflictionElapsedSeconds = 0;
+        }
+        sound.play("confirm");
+        mode = ScreenMode.HEAL_ANIM;
+        animTimer = 0f;
+    }
+
+    private void triggerRefuse() {
+        sound.play("refuse");
+        mode = ScreenMode.REFUSE_ANIM;
+        animTimer = 0f;
+    }
+
+    private void navigateMenuBack() {
+        sound.play("cancel");
+        if ("BATTLE_SUB".equals(menuId) || "JOGRESS_SUB".equals(menuId)) {
+            openMenu(ScreenMode.MENU_LIST, "BATTLE_ROOT", "", new String[]{"BATTLE", "JOGRES"});
+        } else if ("CONNECT_SUB".equals(menuId)) {
+            openMenu(ScreenMode.MENU_LIST, "BATTLE_SUB", "", new String[]{"QUEST", "CONNECT"});
+        } else if ("CONNECT_PENC_HOW".equals(menuId) || "CONNECT_DMC_HOW".equals(menuId)) {
+            openMenu(ScreenMode.MENU_LIST, "CONNECT_SUB", "", new String[]{"PENDULUM", "DIGIMON"});
+        } else if ("JOGRESS_CONN_HOW".equals(menuId)) {
+            openMenu(ScreenMode.MENU_LIST, "JOGRESS_SUB", "", new String[]{"BACK UP", "CONNECT"});
+        } else {
+            mode = ScreenMode.IDLE;
+            selectedIcon = -1;
+        }
+    }
+
+    private void handleMenuConfirm() {
+        PetState.MonsterInstance m = state.active;
+        GameDatabase.MonsterDef def = getActiveDef();
+
+        if ("STATUS_ROOT".equals(menuId)) {
+            sound.play("confirm");
+            if (menuCursor == 0) {
+                statsPage = 0;
+                mode = ScreenMode.STATS_VIEW;
+            } else {
+                buildAlbumSlots();
+                albumIndex = 0;
+                mode = ScreenMode.ALBUM_LIST;
+            }
+        } else if ("FOOD_ROOT".equals(menuId)) {
+            if (menuCursor == 0) {
+                if (m.hunger >= 4) {
+                    triggerRefuse();
+                } else {
+                    feedingMeat = true;
+                    mode = ScreenMode.FEED_ANIM;
+                    animTimer = 0f;
+                    sound.play("eat");
+                }
+            } else {
+                feedingMeat = false;
+                mode = ScreenMode.FEED_ANIM;
+                animTimer = 0f;
+                sound.play("eat");
+            }
+        } else if ("BATTLE_ROOT".equals(menuId)) {
+            if (menuCursor == 0) {
+                // BATTLE -> QUEST / CONNECT (verbatim Bandai manual p.15!)
+                if (!def.canBattle || m.dp <= 0 || m.hunger <= 0) {
+                    triggerRefuse();
+                    return;
+                }
+                sound.play("confirm");
+                openMenu(ScreenMode.MENU_LIST, "BATTLE_SUB", "", new String[]{"QUEST", "CONNECT"});
+            } else {
+                // JOGRES -> BACK UP / CONNECT (verbatim Bandai manual p.20!)
+                if (!def.canJogress) {
+                    triggerRefuse();
+                    return;
+                }
+                sound.play("confirm");
+                openMenu(ScreenMode.MENU_LIST, "JOGRESS_SUB", "", new String[]{"BACK UP", "CONNECT"});
+            }
+        } else if ("BATTLE_SUB".equals(menuId)) {
+            if (menuCursor == 0) {
+                questIndex = Math.min(state.highestQuestCleared, getMaxSelectableQuestIndex());
+                mode = ScreenMode.QUEST_SELECT;
+                sound.play("confirm");
+            } else {
+                sound.play("confirm");
+                openMenu(ScreenMode.MENU_LIST, "CONNECT_SUB", "", new String[]{"PENDULUM", "DIGIMON"});
+            }
+        } else if ("CONNECT_SUB".equals(menuId)) {
+            sound.play("confirm");
+            if (menuCursor == 0) {
+                openMenu(ScreenMode.MENU_LIST, "CONNECT_PENC_HOW", "", new String[]{
+                    "WIFI", "CODE", "PENGZ", "PENC0-7"
+                });
+            } else {
+                openMenu(ScreenMode.MENU_LIST, "CONNECT_DMC_HOW", "", new String[]{
+                    "WIFI", "DMC70"
+                });
+            }
+        } else if ("CONNECT_PENC_HOW".equals(menuId)) {
+            if (menuCursor == 0) startWifiLinkSession("BATTLE_PENC");
+            else if (menuCursor == 1) startOfflineCodeMenu("BATTLE_PENC");
+            else if (menuCursor == 2) openSimPartnerPicker(false, false);
+            else openSimPartnerPicker(false, true);
+        } else if ("CONNECT_DMC_HOW".equals(menuId)) {
+            if (menuCursor == 0) startWifiLinkSession("BATTLE_DMC");
+            else startSimulatedDmcBattle();
+        } else if ("JOGRESS_SUB".equals(menuId)) {
+            if (menuCursor == 0) {
+                executeBackupJogress();
+            } else {
+                sound.play("confirm");
+                openMenu(ScreenMode.MENU_LIST, "JOGRESS_CONN_HOW", "", new String[]{
+                    "WIFI", "CODE", "PENC"
+                });
+            }
+        } else if ("JOGRESS_CONN_HOW".equals(menuId)) {
+            if (menuCursor == 0) startWifiLinkSession("JOGRESS");
+            else if (menuCursor == 1) startOfflineCodeMenu("JOGRESS");
+            else openSimPartnerPicker(true, false);
+        } else if ("CODE_HOW".equals(menuId)) {
+            if (menuCursor == 0) {
+                codeDigits = new int[]{0, 0, 0, 0};
+                codeCursor = 0;
+                mode = ScreenMode.CODE_ENTRY;
+                sound.play("confirm");
+            } else {
+                mode = ScreenMode.IDLE;
+                selectedIcon = -1;
+                sound.play("cancel");
+            }
+        } else if ("SLEEP_ROOT".equals(menuId)) {
+            if (menuCursor == 0) {
+                if (m.coldMode) { triggerRefuse(); return; }
+                m.lightsOff = !m.lightsOff;
+                if (m.lightsOff && m.callSleepActive) {
+                    m.callSleepActive = false;
+                } else if (!m.lightsOff && m.asleep) {
+                    disturbSleepIfNeeded();
+                }
+                sound.play("confirm");
+                mode = ScreenMode.IDLE;
+                selectedIcon = -1;
+                saveNow();
+            } else if (menuCursor == 1) {
+                m.coldMode = !m.coldMode;
+                m.encounterPointer = 0;
+                if (!m.coldMode) {
+                    m.hungerTimerSeconds = 0;
+                    m.strengthTimerSeconds = 0;
+                    m.poopTimerSeconds = 0;
+                }
+                sound.play("confirm");
+                mode = ScreenMode.IDLE;
+                selectedIcon = -1;
+                saveNow();
+            } else {
+                if (m.isEgg || "I".equals(def.stage)) {
+                    triggerRefuse();
+                    return;
+                }
+                performBackupSwap();
+            }
+        }
+    }
+
+    private void buildAlbumSlots() {
+        albumSlots.clear();
+        for (int num = 1; num <= 57; num++) {
+            GameDatabase.MonsterDef d = db.byLibraryNumber.get(num);
+            if (d == null) continue;
+            if ("Ghidorah".equals(d.egg) && !state.ghidorahEggUnlocked && !state.unlockedSlugs.contains(d.slug)) {
+                continue;
+            }
+            if ("VI+".equals(d.stage) && !state.unlockedSlugs.contains(d.slug)) {
+                continue;
+            }
+            albumSlots.add(num);
+        }
+    }
+
+    private void performBackupSwap() {
+        PetState.MonsterInstance current = state.active;
+        current.encounterPointer = 0;
+        if (state.backup == null) {
+            state.backup = current;
+            sound.play("confirm");
+            eggCursor = 0;
+            state.active = new PetState.MonsterInstance();
+            state.active.leftTraitedEgg = false;
+            mode = ScreenMode.EGG_SELECT;
+            saveNow();
+        } else {
+            PetState.MonsterInstance restored = state.backup;
+            restored.hunger = 0;
+            restored.strength = 0;
+            restored.coldMode = false;
+            restored.encounterPointer = 0;
+            restored.hungerTimerSeconds = 0;
+            restored.strengthTimerSeconds = 0;
+            restored.poopTimerSeconds = 0;
+            state.backup = current;
+            state.active = restored;
+            sound.play("confirm");
+            mode = ScreenMode.IDLE;
+            selectedIcon = -1;
+            saveNow();
+        }
+    }
+
+    private void finishFeeding() {
+        PetState.MonsterInstance m = state.active;
+        GameDatabase.MonsterDef def = getActiveDef();
+        boolean already99 = (m.weight >= 99);
+        if (feedingMeat) {
+            m.hunger = Math.min(4, m.hunger + 1);
+            m.starvationCount = 0;
+            m.callHungerActive = false;
+            if (!"I".equals(def.stage)) m.weight = Math.min(99, m.weight + 1);
+            if (m.hunger == 4) m.hungerPauseSecondsLeft = 3600;
+        } else {
+            if (!m.sick) {
+                m.strength = Math.min(4, m.strength + 1);
+                m.callStrengthActive = false;
+            }
+            if (!"I".equals(def.stage)) m.weight = Math.min(99, m.weight + 2);
+            adjustGCellPoints(-2);
+            m.proteinFedCount++;
+            if (m.proteinFedCount % 4 == 0) {
+                m.lossInjuryRate = Math.min(50, m.lossInjuryRate + 2);
+                if (!m.sick && !"I".equals(def.stage)) {
+                    m.dp = Math.min(def.dp, m.dp + 1);
+                }
+            }
+        }
+        sound.play("lastBite");
+        if (!"I".equals(def.stage) && (m.weight >= 99 || already99)) {
+            inflictSickness(false);
+        }
+        openMenu(ScreenMode.MENU_LIST, "FOOD_ROOT", "", new String[]{"MEAT", "PROTEIN"});
+        menuCursor = feedingMeat ? 0 : 1;
+        saveNow();
+    }
+
+    private void startTrainingSession() {
+        PetState.MonsterInstance m = state.active;
+        GameDatabase.MonsterDef def = getActiveDef();
+        if (def.opponentGroup >= 0 && def.opponentGroup < db.encounterOpponents.size()) {
+            int sz = db.encounterOpponents.get(def.opponentGroup).size();
+            if (sz > 0) m.encounterPointer = (m.encounterPointer + 1) % sz;
+        }
+        targetShakeColor = GameDatabase.getTargetShakeColor(def.attribute, getActiveVisibleGCells());
+        shakeCount = 0;
+        mode = ScreenMode.TRAIN_READY;
+        animTimer = 0f;
+        sound.play("confirm");
+    }
+
+    private void startTrainingVolley() {
+        PetState.MonsterInstance m = state.active;
+        GameDatabase.MonsterDef def = getActiveDef();
+        m.trainingCountTotal++;
+        anguirusAssist = (m.trainingCountTotal % 5 == 0);
+        computedSuperHits = GameDatabase.getSuperHits(def.attribute, getActiveVisibleGCells(), shakeCount);
+        mode = ScreenMode.TRAIN_PLAY;
+        animTimer = 0f;
+        sound.play(computedSuperHits >= 5 ? "strongAttack" : (computedSuperHits > 0 ? "trainhit" : "lose"));
+    }
+
+    private void applyTrainingOutcome() {
+        PetState.MonsterInstance m = state.active;
+        GameDatabase.MonsterDef def = getActiveDef();
+        int wtDrop;
+        int strGain;
+        int gDelta;
+        if (computedSuperHits >= 5) {
+            strGain = 2; wtDrop = 10; gDelta = anguirusAssist ? 8 : 2;
+            m.lossInjuryRate = Math.max(10, m.lossInjuryRate - 2);
+            sound.play("win");
+        } else if (computedSuperHits >= 3) {
+            strGain = 1; wtDrop = 5; gDelta = anguirusAssist ? 4 : 1;
+            m.lossInjuryRate = Math.max(10, m.lossInjuryRate - 2);
+            sound.play("happy");
+        } else if (computedSuperHits >= 1) {
+            strGain = 0; wtDrop = 2; gDelta = 0;
+            m.lossInjuryRate = Math.max(10, m.lossInjuryRate - 2);
+            sound.play("confirm");
+        } else {
+            strGain = 0; wtDrop = 2; gDelta = anguirusAssist ? -2 : -1;
+            sound.play("angry");
+        }
+        if (strGain > 0) {
+            m.strength = Math.min(4, m.strength + strGain);
+            m.callStrengthActive = false;
+        }
+        if (!"I".equals(def.stage)) {
+            m.weight = Math.max(def.minWeight, m.weight - wtDrop);
+        }
+        adjustGCellPoints(gDelta);
+    }
+
+    public int getMaxSelectableQuestIndex() {
+        int maxAllowed = Math.min(20, state.highestQuestCleared);
+        if (state.omegaObtained && state.highestQuestCleared >= 20) {
+            return Math.min(db.quests.size() - 1, 21);
+        }
+        return Math.min(20, maxAllowed);
+    }
+
+    private void startQuestArea(int qIdx) {
+        if (qIdx < 0 || qIdx >= db.quests.size()) return;
+        if (qIdx == 21 && !state.omegaObtained) {
+            sound.play("error");
+            return;
+        }
+        this.battleKind = BattleKind.QUEST;
+        this.questIndex = qIdx;
+        this.questRoundIndex = 0;
+        this.questGMonTriggerPending = false;
+        beginQuestRound();
+    }
+
+    private void beginQuestRound() {
+        if (state.active.dp <= 0) {
+            mode = ScreenMode.IDLE;
+            selectedIcon = -1;
+            sound.play("error");
+            return;
+        }
+        GameDatabase.QuestStage qs = db.quests.get(questIndex);
+        GameDatabase.QuestRound qr = qs.rounds.get(questRoundIndex);
+        this.enemySlug = qr.slug;
+        this.enemyAttr = qr.attribute;
+        this.enemyPower = qr.power;
+        this.enemyPattern = qr.pattern;
+        this.enemyHandicap = qr.handicap;
+        consumeBattleEntryCost();
+        battleDisplayPlayerSlug = state.active.slug;
+        modeChangedThisBattle = false;
+        animTimer = 0f;
+
+        // Bandai manual p.15-16 sequence: Final Boss round shows WARNING -> Boss Appear -> BATTLE!
+        boolean isBossRound = (questRoundIndex == qs.rounds.size() - 1);
+        if (isBossRound) {
+            mode = ScreenMode.QUEST_WARNING;
+            sound.play("alarm");
+        } else {
+            mode = ScreenMode.QUEST_ENEMY_APPEAR;
+            sound.play("confirm");
+        }
+    }
+
+    private void acceptRandomEncounter() {
+        GameDatabase.MonsterDef opp = db.monsters.get(pendingEncounterSlug);
+        if (opp == null) {
+            mode = ScreenMode.IDLE;
+            return;
+        }
+        this.battleKind = BattleKind.RANDOM_ENCOUNTER;
+        this.enemySlug = opp.slug;
+        this.enemyAttr = opp.attribute;
+        this.enemyPower = opp.power;
+        this.enemyPattern = "12121";
+        this.enemyHandicap = 0;
+        consumeBattleEntryCost();
+        enterPreBattleSequence();
+    }
+
+    private void consumeBattleEntryCost() {
+        PetState.MonsterInstance m = state.active;
+        GameDatabase.MonsterDef def = getActiveDef();
+        m.dp = Math.max(0, m.dp - 1);
+        if (!"I".equals(def.stage)) {
+            m.weight = Math.max(def.minWeight, m.weight - 4);
+        }
+    }
+
+    private void enterPreBattleSequence() {
+        battleDisplayPlayerSlug = state.active.slug;
+        modeChangedThisBattle = false;
+        mode = ScreenMode.BATTLE_START_BANNER;
+        animTimer = 0f;
+        sound.play("startBattle");
+    }
+
+    private void finishBattleShakePhase() {
+        GameDatabase.MonsterDef def = getActiveDef();
+        computedSuperHits = GameDatabase.getSuperHits(def.attribute, getActiveVisibleGCells(), shakeCount);
+        if ("mechagodzilla".equals(state.active.slug) && state.active.strength >= 4 && computedSuperHits == 5) {
+            modeChangedThisBattle = true;
+            mode = ScreenMode.BATTLE_MODE_CHANGE;
+            animTimer = 0f;
+            sound.play("evolve");
+            return;
+        }
+        prepareBattleSimulation();
+        mode = ScreenMode.BATTLE_PLAY;
+        animTimer = 0f;
+        sound.play("battle");
+    }
+
+    private void prepareBattleSimulation() {
+        playerHp = 3;
+        enemyHp = 3;
+        exchangeIndex = 0;
+
+        GameDatabase.MonsterDef def = getActiveDef();
+        boolean isDmc = (battleKind == BattleKind.CONNECT_DMC);
+        int myPwr = getActiveEffectivePower();
+        int adv = GameDatabase.getAttributeAdvantage(def.attribute, enemyAttr, isDmc);
+        int myHitrate = GameDatabase.calculateHitrate(myPwr, enemyPower, enemyHandicap, adv);
+        int oppHitrate = Math.max(1, 100 - myHitrate);
+
+        if (isDmc) {
+            for (int i = 0; i < 3; i++) {
+                playerExchangeHit[i] = true;
+                enemyExchangeHit[i] = true;
+                playerExchangeDmg[i] = 1;
+                enemyExchangeDmg[i] = 1;
+            }
+            boolean playerWins = rng.nextInt(100) < myHitrate;
+            playerExchangeHit[3] = playerWins;
+            enemyExchangeHit[3] = !playerWins;
+            playerExchangeDmg[3] = playerWins ? 2 : 0;
+            enemyExchangeDmg[3] = playerWins ? 0 : 2;
+            battleWon = playerWins;
+            return;
+        }
+
+        int simPHp = 3;
+        int simEHp = 3;
+        for (int i = 0; i < 5; i++) {
+            int pDmgType = (i < computedSuperHits) ? 2 : 1;
+            char patCh = (enemyPattern != null && i < enemyPattern.length()) ? enemyPattern.charAt(i) : '1';
+            int eDmgType = (patCh == '2') ? 2 : 1;
+
+            boolean pLand = rng.nextInt(100) < myHitrate;
+            boolean eLand = rng.nextInt(100) < oppHitrate;
+            if (pLand && eLand && (simEHp - pDmgType <= 0) && (simPHp - eDmgType <= 0)) {
+                if (rng.nextInt(100) < myHitrate) eLand = false;
+                else pLand = false;
+            }
+            playerExchangeHit[i] = pLand;
+            enemyExchangeHit[i] = eLand;
+            playerExchangeDmg[i] = pLand ? pDmgType : 0;
+            enemyExchangeDmg[i] = eLand ? eDmgType : 0;
+
+            if (pLand) simEHp -= pDmgType;
+            if (simEHp <= 0) break;
+            if (eLand) simPHp -= eDmgType;
+            if (simPHp <= 0) break;
+        }
+        if (simEHp > 0 && simPHp > 0) {
+            boolean pWin = (simEHp < simPHp) || (simEHp == simPHp && rng.nextInt(100) < myHitrate);
+            if (pWin) {
+                playerExchangeHit[4] = true;
+                playerExchangeDmg[4] = simEHp;
+                simEHp = 0;
+            } else {
+                enemyExchangeHit[4] = true;
+                enemyExchangeDmg[4] = simPHp;
+                simPHp = 0;
+            }
+        }
+        battleWon = (simEHp <= 0);
+    }
+
+    private void updateBattleAnimation() {
+        int maxExchanges = (battleKind == BattleKind.CONNECT_DMC) ? 4 : 5;
+        int stepIdx = (int) (animTimer / 0.90f);
+        if (stepIdx > exchangeIndex && exchangeIndex < maxExchanges) {
+            if (playerExchangeHit[exchangeIndex]) {
+                enemyHp = Math.max(0, enemyHp - playerExchangeDmg[exchangeIndex]);
+                sound.play(playerExchangeDmg[exchangeIndex] >= 2 ? "strongHit" : "attackHit");
+            } else {
+                sound.play("attack");
+            }
+            if (enemyHp > 0 && enemyExchangeHit[exchangeIndex]) {
+                playerHp = Math.max(0, playerHp - enemyExchangeDmg[exchangeIndex]);
+                sound.play(enemyExchangeDmg[exchangeIndex] >= 2 ? "strongHit" : "attackHit");
+            }
+            exchangeIndex++;
+            if (enemyHp <= 0 || playerHp <= 0 || exchangeIndex >= maxExchanges) {
+                recordBattleOutcome();
+                mode = ScreenMode.BATTLE_RESULT;
+                animTimer = 0f;
+            }
+        }
+    }
+
+    private void recordBattleOutcome() {
+        PetState.MonsterInstance m = state.active;
+        GameDatabase.MonsterDef def = getActiveDef();
+        m.stageBattles++;
+        m.lifetimeBattles++;
+        if (battleWon) {
+            m.lifetimeWins++;
+            m.lossInjuryRate = Math.max(10, m.lossInjuryRate - 2);
+            sound.play("win");
+        } else {
+            sound.play("lose");
+            if (rng.nextInt(100) < m.lossInjuryRate) {
+                inflictInjury(false);
+            }
+        }
+
+        if (battleKind == BattleKind.QUEST || battleKind == BattleKind.CONNECT_PENC_GZ) {
+            adjustGCellPoints(battleWon
+                ? GameDatabase.getPenGzBattleWinGCellDelta(def.stage)
+                : GameDatabase.getPenGzBattleLoseGCellDelta(def.stage));
+        } else if (battleKind == BattleKind.RANDOM_ENCOUNTER) {
+            adjustGCellPoints(battleWon
+                ? GameDatabase.getEncounterWinGCellDelta(def.stage)
+                : GameDatabase.getEncounterLoseGCellDelta(def.stage));
+        } else {
+            adjustGCellPoints(battleWon ? 6 : -4);
+        }
+
+        if (battleKind == BattleKind.CONNECT_PENC_GZ || battleKind == BattleKind.CONNECT_PENC_EXT || battleKind == BattleKind.CONNECT_DMC) {
+            if (battleWon) {
+                state.connectionWinsTotal++;
+                if (state.connectionWinsTotal >= 50) state.unlockedBackgroundIds.add("shobijin");
+            }
+            if (battleKind == BattleKind.CONNECT_PENC_EXT) {
+                state.nonIliadConnectionBattles++;
+                checkConnectionBackgroundUnlocks();
+            }
+        }
+
+        if (battleWon && "metalgaruru".equals(m.slug)
+            && (battleKind == BattleKind.QUEST || battleKind == BattleKind.CONNECT_PENC_GZ)) {
+            GameDatabase.MonsterDef eDef = db.monsters.get(enemySlug);
+            if (eDef != null && eDef.isGMon) {
+                m.defeatedGMons++;
+                if (m.defeatedGMons >= 10) questGMonTriggerPending = true;
+            }
+        }
+    }
+
+    private void checkConnectionBackgroundUnlocks() {
+        int c = state.nonIliadConnectionBattles;
+        if (c >= 3) state.unlockedBackgroundIds.add("lakeside");
+        if (c >= 5) state.unlockedBackgroundIds.add("underwater");
+        if (c >= 8) state.unlockedBackgroundIds.add("castle");
+        if (c >= 10) state.unlockedBackgroundIds.add("flower_field");
+        if (c >= 12) state.unlockedBackgroundIds.add("factories");
+        if (c >= 15) state.unlockedBackgroundIds.add("sky");
+        if (c >= 18) state.unlockedBackgroundIds.add("genshi");
+        if (c >= 20) state.unlockedBackgroundIds.add("ashino");
+    }
+
+    private void onBattleResultFinished() {
+        if (state.active.dying || state.active.dead) {
+            mode = ScreenMode.IDLE;
+            return;
+        }
+        if (battleKind == BattleKind.QUEST) {
+            GameDatabase.QuestStage qs = db.quests.get(questIndex);
+            if (battleWon) {
+                if (questRoundIndex + 1 < qs.rounds.size()) {
+                    questRoundIndex++;
+                    beginQuestRound();
+                    return;
+                } else {
+                    handleQuestAreaCleared(questIndex);
+                    mode = ScreenMode.QUEST_CLEAR;
+                    animTimer = 0f;
+                    sound.play("reward");
+                    return;
+                }
+            }
+        } else if (battleKind == BattleKind.CONNECT_PENC_GZ && battleWon && questGMonTriggerPending && "metalgaruru".equals(state.active.slug)) {
+            questGMonTriggerPending = false;
+            triggerEvolution("metalgaruru_g");
+            return;
+        }
+        mode = ScreenMode.IDLE;
+        selectedIcon = -1;
+        animTimer = 0f;
+        saveNow();
+    }
+
+    private void handleQuestAreaCleared(int qIdx) {
+        if (qIdx + 1 > state.highestQuestCleared) {
+            state.highestQuestCleared = qIdx + 1;
+        }
+        questUnlockBanner = "";
+        if (qIdx == 0) state.unlockedBackgroundIds.add("grid");
+        else if (qIdx == 4) state.unlockedBackgroundIds.add("godzilla_logo");
+        else if (qIdx == 9) {
+            state.ghidorahEggUnlocked = true;
+            state.unlockedBackgroundIds.add("gcell_2");
+        } else if (qIdx == 14) state.unlockedBackgroundIds.add("title_screen");
+        else if (qIdx == 20) state.unlockedBackgroundIds.add("godzilla_skin");
+        else if (qIdx == 21) state.unlockedBackgroundIds.add("omega_g_bg");
+        saveNow();
+    }
+
+    private void startWifiLinkSession(String linkMode) {
+        this.pendingLinkMode = linkMode;
+        GameDatabase.MonsterDef def = getActiveDef();
+        int idealShakes = GameDatabase.getMegahitIdealShakes(def.attribute, getActiveVisibleGCells());
+        int sh = GameDatabase.getSuperHits(def.attribute, getActiveVisibleGCells(), idealShakes);
+
+        ProngLinkManager.PeerPacket offer = new ProngLinkManager.PeerPacket();
+        offer.mode = linkMode;
+        offer.slug = state.active.slug;
+        offer.attribute = def.attribute;
+        offer.power = getActiveEffectivePower();
+        offer.superHits = sh;
+        offer.seed = System.currentTimeMillis();
+
+        int ordIdx = Math.max(0, db.order.indexOf(state.active.slug));
+        int bonus = Math.max(0, offer.power - def.power);
+        this.myOfflineCode = ProngLinkManager.encodeOfflineCode(ordIdx, bonus, 4);
+
+        mode = ScreenMode.CONNECT_LINK_WAIT;
+        animTimer = 0f;
+        sound.play("confirm");
+
+        prongLink.startSession(offer, peer -> {
+            synchronized (VPetEngine.this) {
+                if (mode != ScreenMode.CONNECT_LINK_WAIT) return;
+                applyConnectedPeer(peer);
+            }
+        });
+    }
+
+    private void startOfflineCodeMenu(String linkMode) {
+        this.pendingLinkMode = linkMode;
+        GameDatabase.MonsterDef def = getActiveDef();
+        int ordIdx = Math.max(0, db.order.indexOf(state.active.slug));
+        int bonus = Math.max(0, getActiveEffectivePower() - def.power);
+        this.myOfflineCode = ProngLinkManager.encodeOfflineCode(ordIdx, bonus, 4);
+        sound.play("confirm");
+        openMenu(ScreenMode.MENU_LIST, "CODE_HOW", "ID:" + myOfflineCode, new String[]{"INPUT", "BACK"});
+    }
+
+    private void submitEnteredCode() {
+        String hex = String.format("%X%X%X%X", codeDigits[0], codeDigits[1], codeDigits[2], codeDigits[3]);
+        ProngLinkManager.PeerPacket peer = ProngLinkManager.decodeOfflineCode(db, hex, pendingLinkMode);
+        if (peer == null) {
+            sound.play("error");
+            return;
+        }
+        applyConnectedPeer(peer);
+    }
+
+    private void applyConnectedPeer(ProngLinkManager.PeerPacket peer) {
+        if ("JOGRESS".equals(peer.mode)) {
+            String res = db.getJogressResult(state.active.slug, peer.slug);
+            if (res == null) res = db.getJogressResult(state.active.slug, "EXTERNAL_PENC");
+            if (res == null) {
+                triggerRefuse();
+                return;
+            }
+            startJogressSequence(peer.slug, res);
+        } else if ("BATTLE_DMC".equals(peer.mode)) {
+            this.battleKind = BattleKind.CONNECT_DMC;
+            this.enemySlug = peer.slug;
+            this.enemyAttr = peer.attribute;
+            this.enemyPower = peer.power;
+            this.enemyHandicap = 0;
+            consumeBattleEntryCost();
+            enterPreBattleSequence();
+        } else {
+            this.battleKind = BattleKind.CONNECT_PENC_GZ;
+            this.enemySlug = peer.slug;
+            this.enemyAttr = peer.attribute;
+            this.enemyPower = peer.power;
+            this.enemyPattern = peer.superHits >= 4 ? "22211" : "21211";
+            this.enemyHandicap = 0;
+            consumeBattleEntryCost();
+            enterPreBattleSequence();
+        }
+    }
+
+    private void openSimPartnerPicker(boolean forJogress, boolean externalPenC) {
+        this.simForJogress = forJogress;
+        simPartnerSlugs.clear();
+        GameDatabase.MonsterDef myDef = getActiveDef();
+
+        if (forJogress) {
+            java.util.Map<String, String> map = db.jogressMatrix.get(state.active.slug);
+            if (map != null) {
+                for (String slug : db.order) {
+                    if (map.containsKey(slug)) simPartnerSlugs.add(slug);
+                }
+                if (map.containsKey("EXTERNAL_PENC")) simPartnerSlugs.add("EXTERNAL_PENC");
+            }
+        } else if (externalPenC) {
+            String[] classicReps = {"agu", "gabu", "tyrano", "garuru", "fly", "weregaruru", "atlurkabuteri", "metalgaruru"};
+            for (String s : classicReps) {
+                if (db.monsters.containsKey(s)) simPartnerSlugs.add(s);
+            }
+            this.battleKind = BattleKind.CONNECT_PENC_EXT;
+        } else {
+            for (String slug : db.order) {
+                GameDatabase.MonsterDef d = db.monsters.get(slug);
+                if (d != null && d.canBattle) simPartnerSlugs.add(slug);
+            }
+            this.battleKind = BattleKind.CONNECT_PENC_GZ;
+        }
+
+        if (simPartnerSlugs.isEmpty()) {
+            triggerRefuse();
+            return;
+        }
+        simPartnerCursor = 0;
+        for (int i = 0; i < simPartnerSlugs.size(); i++) {
+            GameDatabase.MonsterDef d = db.monsters.get(simPartnerSlugs.get(i));
+            if (d != null && d.stage.equals(myDef.stage)) {
+                simPartnerCursor = i;
+                break;
+            }
+        }
+        mode = ScreenMode.SIM_PARTNER_SELECT;
+        sound.play("confirm");
+    }
+
+    private void confirmSimPartner() {
+        String picked = simPartnerSlugs.get(simPartnerCursor);
+        if (simForJogress) {
+            String res = db.getJogressResult(state.active.slug, picked);
+            if (res == null) { triggerRefuse(); return; }
+            String displayPartner = "EXTERNAL_PENC".equals(picked) ? "agu" : picked;
+            startJogressSequence(displayPartner, res);
+        } else {
+            GameDatabase.MonsterDef opp = db.monsters.get(picked);
+            if (opp == null) return;
+            this.enemySlug = opp.slug;
+            this.enemyAttr = opp.attribute;
+            this.enemyPower = opp.power;
+            this.enemyPattern = "21211";
+            this.enemyHandicap = 0;
+            consumeBattleEntryCost();
+            enterPreBattleSequence();
+        }
+    }
+
+    private void startSimulatedDmcBattle() {
+        String myStage = getActiveDef().stage;
+        List<GameDatabase.MonsterDef> pool = new ArrayList<>();
+        for (String slug : db.order) {
+            GameDatabase.MonsterDef d = db.monsters.get(slug);
+            if (d != null && d.stage.equals(myStage) && d.canBattle) pool.add(d);
+        }
+        if (pool.isEmpty()) pool.add(db.monsters.get("godzilla_1954"));
+        GameDatabase.MonsterDef opp = pool.get(rng.nextInt(pool.size()));
+        this.battleKind = BattleKind.CONNECT_DMC;
+        this.enemySlug = opp.slug;
+        this.enemyAttr = opp.attribute;
+        this.enemyPower = opp.power;
+        this.enemyHandicap = 0;
+        consumeBattleEntryCost();
+        enterPreBattleSequence();
+    }
+
+    private void executeBackupJogress() {
+        if (state.backup == null || state.backup.isEgg) {
+            triggerRefuse();
+            return;
+        }
+        String partnerSlug = state.backup.slug;
+        String resultSlug = db.getJogressResult(state.active.slug, partnerSlug);
+        if (resultSlug == null) {
+            triggerRefuse();
+            return;
+        }
+        state.backup = null;
+        startJogressSequence(partnerSlug, resultSlug);
+    }
+
+    private void startJogressSequence(String partnerSlug, String resultSlug) {
+        this.evolveFromSlug = state.active.slug;
+        this.jogressPartnerSlug = partnerSlug;
+        this.evolveToSlug = resultSlug;
+        this.mode = ScreenMode.JOGRESS_BANNER;
+        this.animTimer = 0f;
+        sound.play("compatible");
+        sound.hapticClick(130);
+    }
+}

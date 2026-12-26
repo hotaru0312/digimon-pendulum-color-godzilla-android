@@ -1,0 +1,4174 @@
+{
+  "order": [
+    "bota",
+    "puni",
+    "koro",
+    "tuno",
+    "babygodzilla",
+    "agu",
+    "mothra_l",
+    "dorat",
+    "monodra",
+    "gabu",
+    "minilla",
+    "littlegodzilla",
+    "grey_g",
+    "tyrano",
+    "fly",
+    "mothraleo",
+    "kingghidorah",
+    "gigan_2004",
+    "strikedra",
+    "raptordra",
+    "garuru",
+    "godzilla_1954",
+    "godzillajr",
+    "metalgrey_g",
+    "mastertyrano",
+    "battra",
+    "aquamothra",
+    "skullgrey_g",
+    "mechakingghidorah",
+    "monsterx",
+    "mechagodzilla_1974",
+    "baragon",
+    "weregaruru",
+    "metalgrey_vi_g",
+    "atlurkabuteri",
+    "godzilla_1999",
+    "godzilla_2004",
+    "godzilla_2022",
+    "wargrey_g",
+    "dino",
+    "armormothra",
+    "mugendra_m",
+    "mechagodzilla",
+    "supermechagodzilla",
+    "kingghidorah_2001",
+    "keizerghidorah",
+    "jetjaguar",
+    "kingcaesar",
+    "metalgaruru",
+    "metalgaruru_g",
+    "gatlinggigan",
+    "blackwargrey_g",
+    "megalon",
+    "orga",
+    "hedorah",
+    "supergodzilla",
+    "burninggodzilla_2025",
+    "omega_g"
+  ],
+  "monsters": {
+    "bota": {
+      "id": "00",
+      "slug": "bota",
+      "name": "Botamon",
+      "nameZh": "黑球獸",
+      "egg": "Godzilla",
+      "stage": "I",
+      "attribute": "Free",
+      "power": 0,
+      "minWeight": 5,
+      "sleepTime": "0:00",
+      "dp": 0,
+      "heartLossMinutes": 3,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 1,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "koro",
+          "rules": [
+            {
+              "type": "auto"
+            }
+          ]
+        }
+      ]
+    },
+    "puni": {
+      "id": "01",
+      "slug": "puni",
+      "name": "Punimon",
+      "nameZh": "布尼獸",
+      "egg": "Ghidorah",
+      "stage": "I",
+      "attribute": "Free",
+      "power": 0,
+      "minWeight": 5,
+      "sleepTime": "0:00",
+      "dp": 0,
+      "heartLossMinutes": 3,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 32,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tuno",
+          "rules": [
+            {
+              "type": "auto"
+            }
+          ]
+        }
+      ]
+    },
+    "koro": {
+      "id": "02",
+      "slug": "koro",
+      "name": "Koromon",
+      "nameZh": "滾球獸",
+      "egg": "Godzilla",
+      "stage": "II",
+      "attribute": "Free",
+      "power": 0,
+      "minWeight": 10,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 30,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 2,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "babygodzilla",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED"
+            }
+          ]
+        },
+        {
+          "target": "agu",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE"
+            },
+            {
+              "type": "timer",
+              "minCM": 3,
+              "maxCM": 999,
+              "gCells": "RED"
+            }
+          ]
+        },
+        {
+          "target": "mothra_l",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 3,
+              "maxCM": 999,
+              "gCells": "BLUE"
+            }
+          ]
+        }
+      ]
+    },
+    "tuno": {
+      "id": "03",
+      "slug": "tuno",
+      "name": "Tsunomon",
+      "nameZh": "獨角獸",
+      "egg": "Ghidorah",
+      "stage": "II",
+      "attribute": "Free",
+      "power": 0,
+      "minWeight": 10,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 30,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 33,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "dorat",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED"
+            }
+          ]
+        },
+        {
+          "target": "monodra",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE"
+            },
+            {
+              "type": "timer",
+              "minCM": 3,
+              "maxCM": 999,
+              "gCells": "RED"
+            }
+          ]
+        },
+        {
+          "target": "gabu",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 3,
+              "maxCM": 999,
+              "gCells": "BLUE"
+            }
+          ]
+        }
+      ]
+    },
+    "babygodzilla": {
+      "id": "04",
+      "slug": "babygodzilla",
+      "name": "Baby Godzilla",
+      "nameZh": "嬰兒哥斯拉",
+      "egg": "Godzilla",
+      "stage": "III",
+      "attribute": "Virus",
+      "power": 25,
+      "minWeight": 20,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 38,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 3,
+      "timeGroup": 0,
+      "opponentGroup": 0,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "minilla",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 3,
+              "gCells": "RED"
+            }
+          ]
+        },
+        {
+          "target": "littlegodzilla",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 3,
+              "gCells": "BLUE"
+            },
+            {
+              "type": "timer",
+              "minCM": 4,
+              "maxCM": 999
+            }
+          ]
+        }
+      ]
+    },
+    "agu": {
+      "id": "05",
+      "slug": "agu",
+      "name": "Agumon",
+      "nameZh": "亞古獸",
+      "egg": "Godzilla",
+      "stage": "III",
+      "attribute": "Vaccine",
+      "power": 20,
+      "minWeight": 13,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 48,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 4,
+      "timeGroup": 1,
+      "opponentGroup": 1,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "grey_g",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 3,
+              "gCells": "RED"
+            }
+          ]
+        },
+        {
+          "target": "tyrano",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 3,
+              "gCells": "BLUE"
+            },
+            {
+              "type": "timer",
+              "minCM": 4,
+              "maxCM": 999
+            }
+          ]
+        }
+      ]
+    },
+    "mothra_l": {
+      "id": "06",
+      "slug": "mothra_l",
+      "name": "Mothra (Larva)",
+      "nameZh": "摩斯拉(幼蟲)",
+      "egg": "Godzilla",
+      "stage": "III",
+      "attribute": "Data",
+      "power": 14,
+      "minWeight": 20,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 38,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 5,
+      "timeGroup": 1,
+      "opponentGroup": 2,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "fly",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 3,
+              "gCells": "RED"
+            }
+          ]
+        },
+        {
+          "target": "mothraleo",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 3,
+              "gCells": "BLUE"
+            },
+            {
+              "type": "timer",
+              "minCM": 4,
+              "maxCM": 999
+            }
+          ]
+        }
+      ]
+    },
+    "dorat": {
+      "id": "07",
+      "slug": "dorat",
+      "name": "Dorat",
+      "nameZh": "多拉特",
+      "egg": "Ghidorah",
+      "stage": "III",
+      "attribute": "Data",
+      "power": 22,
+      "minWeight": 13,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 38,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 34,
+      "timeGroup": 1,
+      "opponentGroup": 1,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "kingghidorah",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 3,
+              "gCells": "RED"
+            }
+          ]
+        },
+        {
+          "target": "raptordra",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 3,
+              "gCells": "BLUE"
+            },
+            {
+              "type": "timer",
+              "minCM": 4,
+              "maxCM": 999
+            }
+          ]
+        }
+      ]
+    },
+    "monodra": {
+      "id": "08",
+      "slug": "monodra",
+      "name": "Monodramon",
+      "nameZh": "小龍獸",
+      "egg": "Ghidorah",
+      "stage": "III",
+      "attribute": "Vaccine",
+      "power": 18,
+      "minWeight": 40,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 48,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 35,
+      "timeGroup": 0,
+      "opponentGroup": 2,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "gigan_2004",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 3,
+              "gCells": "RED"
+            }
+          ]
+        },
+        {
+          "target": "strikedra",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 3,
+              "gCells": "BLUE"
+            },
+            {
+              "type": "timer",
+              "minCM": 4,
+              "maxCM": 999,
+              "gCells": "RED"
+            }
+          ]
+        },
+        {
+          "target": "raptordra",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 4,
+              "maxCM": 999,
+              "gCells": "BLUE"
+            }
+          ]
+        }
+      ]
+    },
+    "gabu": {
+      "id": "09",
+      "slug": "gabu",
+      "name": "Gabumon",
+      "nameZh": "加布獸",
+      "egg": "Ghidorah",
+      "stage": "III",
+      "attribute": "Vaccine",
+      "power": 14,
+      "minWeight": 15,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 48,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 36,
+      "timeGroup": 0,
+      "opponentGroup": 0,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "raptordra",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 3,
+              "gCells": "RED"
+            }
+          ]
+        },
+        {
+          "target": "garuru",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 3,
+              "gCells": "BLUE"
+            },
+            {
+              "type": "timer",
+              "minCM": 4,
+              "maxCM": 999
+            }
+          ]
+        }
+      ]
+    },
+    "minilla": {
+      "id": "10",
+      "slug": "minilla",
+      "name": "Minilla",
+      "nameZh": "迷你拉",
+      "egg": "Godzilla",
+      "stage": "IV",
+      "attribute": "Virus",
+      "power": 55,
+      "minWeight": 15,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 38,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 6,
+      "timeGroup": 3,
+      "opponentGroup": 3,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "godzilla_1954",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            },
+            {
+              "type": "timer",
+              "gCells": "RED",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "godzillajr",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            },
+            {
+              "type": "timer",
+              "gCells": "BLUE",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "littlegodzilla": {
+      "id": "11",
+      "slug": "littlegodzilla",
+      "name": "Little Godzilla",
+      "nameZh": "小哥斯拉",
+      "egg": "Godzilla",
+      "stage": "IV",
+      "attribute": "Virus",
+      "power": 48,
+      "minWeight": 40,
+      "sleepTime": "22:00",
+      "dp": 50,
+      "heartLossMinutes": 48,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 7,
+      "timeGroup": 2,
+      "opponentGroup": 5,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "godzilla_1954",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            },
+            {
+              "type": "timer",
+              "gCells": "RED",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "godzillajr",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            },
+            {
+              "type": "timer",
+              "gCells": "BLUE",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "grey_g": {
+      "id": "12",
+      "slug": "grey_g",
+      "name": "Greymon: G-Erosion Mode",
+      "nameZh": "暴龍獸:G侵食",
+      "egg": "Godzilla",
+      "stage": "IV",
+      "attribute": "Vaccine",
+      "power": 50,
+      "minWeight": 30,
+      "sleepTime": "23:00",
+      "dp": 50,
+      "heartLossMinutes": 48,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 8,
+      "timeGroup": 4,
+      "opponentGroup": 4,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "godzilla_1954",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            },
+            {
+              "type": "timer",
+              "gCells": "RED",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "metalgrey_g",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            },
+            {
+              "type": "timer",
+              "gCells": "BLUE",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "tyrano": {
+      "id": "13",
+      "slug": "tyrano",
+      "name": "Tyranomon",
+      "nameZh": "巨龍獸",
+      "egg": "Godzilla",
+      "stage": "IV",
+      "attribute": "Vaccine",
+      "power": 40,
+      "minWeight": 20,
+      "sleepTime": "22:00",
+      "dp": 50,
+      "heartLossMinutes": 58,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 9,
+      "timeGroup": 3,
+      "opponentGroup": 3,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "metalgrey_g",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            },
+            {
+              "type": "timer",
+              "gCells": "RED",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "mastertyrano",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            },
+            {
+              "type": "timer",
+              "gCells": "BLUE",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "fly": {
+      "id": "14",
+      "slug": "fly",
+      "name": "Flymon",
+      "nameZh": "飛蟲獸",
+      "egg": "Godzilla",
+      "stage": "IV",
+      "attribute": "Vaccine",
+      "power": 36,
+      "minWeight": 20,
+      "sleepTime": "22:00",
+      "dp": 50,
+      "heartLossMinutes": 38,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 10,
+      "timeGroup": 2,
+      "opponentGroup": 3,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "battra",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            },
+            {
+              "type": "timer",
+              "gCells": "RED",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "atlurkabuteri",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            },
+            {
+              "type": "timer",
+              "gCells": "BLUE",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "mothraleo": {
+      "id": "15",
+      "slug": "mothraleo",
+      "name": "Mothra Leo",
+      "nameZh": "摩斯拉雷歐",
+      "egg": "Godzilla",
+      "stage": "IV",
+      "attribute": "Data",
+      "power": 44,
+      "minWeight": 20,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 48,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 11,
+      "timeGroup": 1,
+      "opponentGroup": 4,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "aquamothra",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            },
+            {
+              "type": "timer",
+              "gCells": "RED",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "battra",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            },
+            {
+              "type": "timer",
+              "gCells": "BLUE",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "kingghidorah": {
+      "id": "16",
+      "slug": "kingghidorah",
+      "name": "King Ghidorah (1991)",
+      "nameZh": "王者基多拉(91)",
+      "egg": "Ghidorah",
+      "stage": "IV",
+      "attribute": "Data",
+      "power": 48,
+      "minWeight": 60,
+      "sleepTime": "22:00",
+      "dp": 50,
+      "heartLossMinutes": 58,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 37,
+      "timeGroup": 3,
+      "opponentGroup": 4,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "mechakingghidorah",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            },
+            {
+              "type": "timer",
+              "gCells": "RED",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "monsterx",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            },
+            {
+              "type": "timer",
+              "gCells": "BLUE",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "gigan_2004": {
+      "id": "17",
+      "slug": "gigan_2004",
+      "name": "Gigan (2004)",
+      "nameZh": "蓋剛(2004)",
+      "egg": "Ghidorah",
+      "stage": "IV",
+      "attribute": "Data",
+      "power": 40,
+      "minWeight": 60,
+      "sleepTime": "22:00",
+      "dp": 50,
+      "heartLossMinutes": 48,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 38,
+      "timeGroup": 4,
+      "opponentGroup": 5,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "gatlinggigan",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "minStageBattles": 15,
+              "minLifetimeBattles": 50,
+              "needsWinRatio": true
+            },
+            {
+              "type": "timer",
+              "poops8": true,
+              "minLifetimeBattles": 50,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "monsterx",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            },
+            {
+              "type": "timer",
+              "gCells": "RED",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "mechagodzilla_1974",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            },
+            {
+              "type": "timer",
+              "gCells": "BLUE",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "strikedra": {
+      "id": "18",
+      "slug": "strikedra",
+      "name": "Strikedramon",
+      "nameZh": "強襲龍獸",
+      "egg": "Ghidorah",
+      "stage": "IV",
+      "attribute": "Vaccine",
+      "power": 36,
+      "minWeight": 15,
+      "sleepTime": "22:00",
+      "dp": 50,
+      "heartLossMinutes": 48,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 39,
+      "timeGroup": 7,
+      "opponentGroup": 4,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "monsterx",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            },
+            {
+              "type": "timer",
+              "gCells": "RED",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "mechagodzilla_1974",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            },
+            {
+              "type": "timer",
+              "gCells": "BLUE",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "raptordra": {
+      "id": "19",
+      "slug": "raptordra",
+      "name": "Raptordramon",
+      "nameZh": "猛禽龍獸",
+      "egg": "Ghidorah",
+      "stage": "IV",
+      "attribute": "Vaccine",
+      "power": 36,
+      "minWeight": 30,
+      "sleepTime": "22:00",
+      "dp": 50,
+      "heartLossMinutes": 58,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 40,
+      "timeGroup": 6,
+      "opponentGroup": 3,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "mechagodzilla_1974",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            },
+            {
+              "type": "timer",
+              "gCells": "RED",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "baragon",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            },
+            {
+              "type": "timer",
+              "gCells": "BLUE",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "garuru": {
+      "id": "20",
+      "slug": "garuru",
+      "name": "Garurumon",
+      "nameZh": "加魯魯獸",
+      "egg": "Ghidorah",
+      "stage": "IV",
+      "attribute": "Vaccine",
+      "power": 44,
+      "minWeight": 20,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 48,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 41,
+      "timeGroup": 3,
+      "opponentGroup": 5,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "baragon",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            },
+            {
+              "type": "timer",
+              "gCells": "RED",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "weregaruru",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            },
+            {
+              "type": "timer",
+              "gCells": "BLUE",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "godzilla_1954": {
+      "id": "21",
+      "slug": "godzilla_1954",
+      "name": "Godzilla (1954)",
+      "nameZh": "哥斯拉(1954)",
+      "egg": "Godzilla",
+      "stage": "V",
+      "attribute": "Virus",
+      "power": 88,
+      "minWeight": 50,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 66,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 12,
+      "timeGroup": 5,
+      "opponentGroup": 6,
+      "isGMon": true,
+      "naturalEvos": [
+        {
+          "target": "skullgrey_g",
+          "rules": [
+            {
+              "type": "death_30"
+            }
+          ]
+        },
+        {
+          "target": "hedorah",
+          "rules": [
+            {
+              "type": "timer",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "godzilla_2004",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "wargrey_g",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "godzillajr": {
+      "id": "22",
+      "slug": "godzillajr",
+      "name": "Godzilla Jr",
+      "nameZh": "哥斯拉Jr",
+      "egg": "Godzilla",
+      "stage": "V",
+      "attribute": "Virus",
+      "power": 92,
+      "minWeight": 50,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 48,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 13,
+      "timeGroup": 4,
+      "opponentGroup": 7,
+      "isGMon": true,
+      "naturalEvos": [
+        {
+          "target": "skullgrey_g",
+          "rules": [
+            {
+              "type": "death_30"
+            }
+          ]
+        },
+        {
+          "target": "hedorah",
+          "rules": [
+            {
+              "type": "timer",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "godzilla_2022",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "godzilla_2004",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "metalgrey_g": {
+      "id": "23",
+      "slug": "metalgrey_g",
+      "name": "Metal Greymon (Vaccine): G-Erosion Mode",
+      "nameZh": "機械暴龍獸:G侵食",
+      "egg": "Godzilla",
+      "stage": "V",
+      "attribute": "Vaccine",
+      "power": 110,
+      "minWeight": 40,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 58,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 14,
+      "timeGroup": 7,
+      "opponentGroup": 8,
+      "isGMon": true,
+      "naturalEvos": [
+        {
+          "target": "skullgrey_g",
+          "rules": [
+            {
+              "type": "death_30"
+            }
+          ]
+        },
+        {
+          "target": "hedorah",
+          "rules": [
+            {
+              "type": "timer",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "wargrey_g",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "dino",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "mastertyrano": {
+      "id": "24",
+      "slug": "mastertyrano",
+      "name": "Master Tyranomon",
+      "nameZh": "大師巨龍獸",
+      "egg": "Godzilla",
+      "stage": "V",
+      "attribute": "Vaccine",
+      "power": 88,
+      "minWeight": 40,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 48,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 15,
+      "timeGroup": 4,
+      "opponentGroup": 7,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "hedorah",
+          "rules": [
+            {
+              "type": "timer",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "wargrey_g",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "dino",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "battra": {
+      "id": "25",
+      "slug": "battra",
+      "name": "Battra",
+      "nameZh": "巴特拉",
+      "egg": "Godzilla",
+      "stage": "V",
+      "attribute": "Data",
+      "power": 84,
+      "minWeight": 40,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 58,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 16,
+      "timeGroup": 3,
+      "opponentGroup": 8,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "hedorah",
+          "rules": [
+            {
+              "type": "timer",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "armormothra",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "megalon",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "aquamothra": {
+      "id": "26",
+      "slug": "aquamothra",
+      "name": "Aqua Mothra",
+      "nameZh": "水中摩斯拉",
+      "egg": "Godzilla",
+      "stage": "V",
+      "attribute": "Data",
+      "power": 92,
+      "minWeight": 20,
+      "sleepTime": "21:00",
+      "dp": 60,
+      "heartLossMinutes": 48,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 17,
+      "timeGroup": 3,
+      "opponentGroup": 6,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "hedorah",
+          "rules": [
+            {
+              "type": "timer",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "armormothra",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "megalon",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "skullgrey_g": {
+      "id": "27",
+      "slug": "skullgrey_g",
+      "name": "Skull Greymon: G-Erosion Mode",
+      "nameZh": "喪屍暴龍獸:G侵食",
+      "egg": "Godzilla",
+      "stage": "V",
+      "attribute": "Vaccine",
+      "power": 100,
+      "minWeight": 40,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 58,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 18,
+      "timeGroup": 7,
+      "opponentGroup": 7,
+      "isGMon": true,
+      "naturalEvos": [
+        {
+          "target": "hedorah",
+          "rules": [
+            {
+              "type": "timer",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "blackwargrey_g",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "mugendra_m",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "mechakingghidorah": {
+      "id": "28",
+      "slug": "mechakingghidorah",
+      "name": "Mecha-King Ghidorah",
+      "nameZh": "機械王者基多拉",
+      "egg": "Ghidorah",
+      "stage": "V",
+      "attribute": "Data",
+      "power": 80,
+      "minWeight": 65,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 48,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 42,
+      "timeGroup": 5,
+      "opponentGroup": 8,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "hedorah",
+          "rules": [
+            {
+              "type": "timer",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "kingghidorah_2001",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "mechagodzilla",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "monsterx": {
+      "id": "29",
+      "slug": "monsterx",
+      "name": "Monster X",
+      "nameZh": "怪獸X",
+      "egg": "Ghidorah",
+      "stage": "V",
+      "attribute": "Data",
+      "power": 100,
+      "minWeight": 60,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 58,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 43,
+      "timeGroup": 4,
+      "opponentGroup": 6,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "hedorah",
+          "rules": [
+            {
+              "type": "timer",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "keizerghidorah",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "jetjaguar",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "mechagodzilla_1974": {
+      "id": "30",
+      "slug": "mechagodzilla_1974",
+      "name": "Mechagodzilla (1974)",
+      "nameZh": "機械哥斯拉(74)",
+      "egg": "Ghidorah",
+      "stage": "V",
+      "attribute": "Data",
+      "power": 110,
+      "minWeight": 50,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 58,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 44,
+      "timeGroup": 3,
+      "opponentGroup": 7,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "hedorah",
+          "rules": [
+            {
+              "type": "timer",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "mechagodzilla",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "jetjaguar",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "baragon": {
+      "id": "31",
+      "slug": "baragon",
+      "name": "Baragon",
+      "nameZh": "巴拉剛",
+      "egg": "Ghidorah",
+      "stage": "V",
+      "attribute": "Data",
+      "power": 80,
+      "minWeight": 30,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 38,
+      "canBattle": false,
+      "canJogress": true,
+      "libraryNumber": 45,
+      "timeGroup": 2,
+      "opponentGroup": 8,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "hedorah",
+          "rules": [
+            {
+              "type": "timer",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "kingcaesar",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "metalgaruru",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "weregaruru": {
+      "id": "32",
+      "slug": "weregaruru",
+      "name": "Were Garurumon",
+      "nameZh": "獸人加魯魯",
+      "egg": "Ghidorah",
+      "stage": "V",
+      "attribute": "Vaccine",
+      "power": 96,
+      "minWeight": 18,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 58,
+      "canBattle": false,
+      "canJogress": true,
+      "libraryNumber": 46,
+      "timeGroup": 3,
+      "opponentGroup": 6,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "hedorah",
+          "rules": [
+            {
+              "type": "timer",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "metalgaruru",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "kingcaesar",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "metalgrey_vi_g": {
+      "id": "33",
+      "slug": "metalgrey_vi_g",
+      "name": "Metal Greymon (Virus): G-Erosion Mode",
+      "nameZh": "機械暴龍(病毒):G",
+      "egg": "Godzilla",
+      "stage": "V",
+      "attribute": "Virus",
+      "power": 105,
+      "minWeight": 40,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 58,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 19,
+      "timeGroup": 5,
+      "opponentGroup": 6,
+      "isGMon": true,
+      "naturalEvos": [
+        {
+          "target": "hedorah",
+          "rules": [
+            {
+              "type": "timer",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "blackwargrey_g",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "dino",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "atlurkabuteri": {
+      "id": "34",
+      "slug": "atlurkabuteri",
+      "name": "Atlur Kabuterimon",
+      "nameZh": "超比多獸",
+      "egg": "Godzilla",
+      "stage": "V",
+      "attribute": "Vaccine",
+      "power": 96,
+      "minWeight": 30,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 58,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 20,
+      "timeGroup": 4,
+      "opponentGroup": 7,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "hedorah",
+          "rules": [
+            {
+              "type": "timer",
+              "poops8": true,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "megalon",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "dino",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "BLUE",
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "godzilla_1999": {
+      "id": "35",
+      "slug": "godzilla_1999",
+      "name": "Godzilla (1999)",
+      "nameZh": "哥斯拉(1999)",
+      "egg": "Godzilla",
+      "stage": "VI",
+      "attribute": "Virus",
+      "power": 175,
+      "minWeight": 70,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 58,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 21,
+      "timeGroup": 6,
+      "opponentGroup": 9,
+      "isGMon": true,
+      "naturalEvos": [
+        {
+          "target": "burninggodzilla_2025",
+          "rules": [
+            {
+              "type": "timer",
+              "minCM": 0,
+              "maxCM": 2,
+              "gCells": "RED",
+              "minStageBattles": 15,
+              "minLifetimeBattles": 30,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "godzilla_2004": {
+      "id": "36",
+      "slug": "godzilla_2004",
+      "name": "Godzilla (2004)",
+      "nameZh": "哥斯拉(2004)",
+      "egg": "Godzilla",
+      "stage": "VI",
+      "attribute": "Virus",
+      "power": 180,
+      "minWeight": 50,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 66,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 22,
+      "timeGroup": 7,
+      "opponentGroup": 10,
+      "isGMon": true,
+      "naturalEvos": []
+    },
+    "godzilla_2022": {
+      "id": "37",
+      "slug": "godzilla_2022",
+      "name": "Godzilla (2022)",
+      "nameZh": "哥斯拉(2022)",
+      "egg": "Godzilla",
+      "stage": "VI",
+      "attribute": "Virus",
+      "power": 170,
+      "minWeight": 60,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 58,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 23,
+      "timeGroup": 6,
+      "opponentGroup": 11,
+      "isGMon": true,
+      "naturalEvos": []
+    },
+    "wargrey_g": {
+      "id": "38",
+      "slug": "wargrey_g",
+      "name": "War Greymon: G-Erosion Mode",
+      "nameZh": "戰鬥暴龍獸:G侵食",
+      "egg": "Godzilla",
+      "stage": "VI",
+      "attribute": "Vaccine",
+      "power": 185,
+      "minWeight": 20,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 58,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 24,
+      "timeGroup": 7,
+      "opponentGroup": 11,
+      "isGMon": true,
+      "naturalEvos": []
+    },
+    "dino": {
+      "id": "39",
+      "slug": "dino",
+      "name": "Dinomon",
+      "nameZh": "恐龍獸",
+      "egg": "Godzilla",
+      "stage": "VI",
+      "attribute": "Vaccine",
+      "power": 150,
+      "minWeight": 30,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 58,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 25,
+      "timeGroup": 5,
+      "opponentGroup": 9,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "armormothra": {
+      "id": "40",
+      "slug": "armormothra",
+      "name": "Armor Mothra",
+      "nameZh": "鎧甲摩斯拉",
+      "egg": "Godzilla",
+      "stage": "VI",
+      "attribute": "Data",
+      "power": 155,
+      "minWeight": 30,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 48,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 26,
+      "timeGroup": 3,
+      "opponentGroup": 10,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "mugendra_m": {
+      "id": "41",
+      "slug": "mugendra_m",
+      "name": "Mugendramon: MFS-3",
+      "nameZh": "無限龍獸:3式改",
+      "egg": "Godzilla",
+      "stage": "VI",
+      "attribute": "Vaccine",
+      "power": 185,
+      "minWeight": 50,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 48,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 27,
+      "timeGroup": 6,
+      "opponentGroup": 10,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "mechagodzilla": {
+      "id": "42",
+      "slug": "mechagodzilla",
+      "name": "Mechagodzilla (1993)",
+      "nameZh": "機械哥斯拉(93)",
+      "egg": "Ghidorah",
+      "stage": "VI",
+      "attribute": "Data",
+      "power": 160,
+      "minWeight": 40,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 48,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 47,
+      "timeGroup": 7,
+      "opponentGroup": 10,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "supermechagodzilla",
+          "rules": [
+            {
+              "type": "mode_change"
+            }
+          ]
+        }
+      ]
+    },
+    "supermechagodzilla": {
+      "id": "42+",
+      "slug": "supermechagodzilla",
+      "name": "Super Mechagodzilla",
+      "nameZh": "超級機械哥斯拉",
+      "egg": "Ghidorah",
+      "stage": "M",
+      "attribute": "Data",
+      "power": 0,
+      "minWeight": 0,
+      "sleepTime": "21:00",
+      "dp": 0,
+      "heartLossMinutes": 0,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 0,
+      "timeGroup": -1,
+      "opponentGroup": -1,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "kingghidorah_2001": {
+      "id": "43",
+      "slug": "kingghidorah_2001",
+      "name": "King Ghidorah (2001)",
+      "nameZh": "千年龍王基多拉",
+      "egg": "Ghidorah",
+      "stage": "VI",
+      "attribute": "Data",
+      "power": 175,
+      "minWeight": 40,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 58,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 48,
+      "timeGroup": 6,
+      "opponentGroup": 9,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "keizerghidorah": {
+      "id": "44",
+      "slug": "keizerghidorah",
+      "name": "Keizer Ghidorah",
+      "nameZh": "凱撒基多拉",
+      "egg": "Ghidorah",
+      "stage": "VI",
+      "attribute": "Data",
+      "power": 160,
+      "minWeight": 70,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 66,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 49,
+      "timeGroup": 7,
+      "opponentGroup": 11,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "jetjaguar": {
+      "id": "45",
+      "slug": "jetjaguar",
+      "name": "Jet Jaguar",
+      "nameZh": "噴射積格",
+      "egg": "Ghidorah",
+      "stage": "VI",
+      "attribute": "Data",
+      "power": 150,
+      "minWeight": 40,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 58,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 50,
+      "timeGroup": 5,
+      "opponentGroup": 10,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "kingcaesar": {
+      "id": "46",
+      "slug": "kingcaesar",
+      "name": "King Caesar",
+      "nameZh": "西薩王",
+      "egg": "Ghidorah",
+      "stage": "VI",
+      "attribute": "Data",
+      "power": 140,
+      "minWeight": 40,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 48,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 51,
+      "timeGroup": 6,
+      "opponentGroup": 9,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "metalgaruru": {
+      "id": "47",
+      "slug": "metalgaruru",
+      "name": "Metal Garurumon",
+      "nameZh": "鋼鐵加魯魯",
+      "egg": "Ghidorah",
+      "stage": "VI",
+      "attribute": "Vaccine",
+      "power": 150,
+      "minWeight": 28,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 58,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 52,
+      "timeGroup": 5,
+      "opponentGroup": 11,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "metalgaruru_g",
+          "rules": [
+            {
+              "type": "defeat_10_gmons"
+            }
+          ]
+        }
+      ]
+    },
+    "metalgaruru_g": {
+      "id": "48",
+      "slug": "metalgaruru_g",
+      "name": "Metal Garurumon: G-Erosion Mode",
+      "nameZh": "鋼鐵加魯魯:G侵食",
+      "egg": "Ghidorah",
+      "stage": "VI",
+      "attribute": "Vaccine",
+      "power": 170,
+      "minWeight": 28,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 58,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 53,
+      "timeGroup": 7,
+      "opponentGroup": 9,
+      "isGMon": true,
+      "naturalEvos": []
+    },
+    "gatlinggigan": {
+      "id": "49",
+      "slug": "gatlinggigan",
+      "name": "Gatling Gigan",
+      "nameZh": "格林蓋剛",
+      "egg": "Ghidorah",
+      "stage": "VI",
+      "attribute": "Data",
+      "power": 155,
+      "minWeight": 60,
+      "sleepTime": "21:00",
+      "dp": 60,
+      "heartLossMinutes": 66,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 54,
+      "timeGroup": 3,
+      "opponentGroup": 11,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "blackwargrey_g": {
+      "id": "50",
+      "slug": "blackwargrey_g",
+      "name": "Black War Greymon: G-Erosion Mode",
+      "nameZh": "黑暗戰鬥暴龍:G",
+      "egg": "Godzilla",
+      "stage": "VI",
+      "attribute": "Virus",
+      "power": 175,
+      "minWeight": 20,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 58,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 28,
+      "timeGroup": 6,
+      "opponentGroup": 9,
+      "isGMon": true,
+      "naturalEvos": []
+    },
+    "megalon": {
+      "id": "51",
+      "slug": "megalon",
+      "name": "Megalon",
+      "nameZh": "梅加洛",
+      "egg": "Godzilla",
+      "stage": "VI",
+      "attribute": "Data",
+      "power": 145,
+      "minWeight": 50,
+      "sleepTime": "21:00",
+      "dp": 60,
+      "heartLossMinutes": 48,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 29,
+      "timeGroup": 2,
+      "opponentGroup": 10,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "orga": {
+      "id": "52",
+      "slug": "orga",
+      "name": "Orga",
+      "nameZh": "奧加",
+      "egg": "Godzilla",
+      "stage": "VI",
+      "attribute": "Virus",
+      "power": 150,
+      "minWeight": 60,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 58,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 30,
+      "timeGroup": 4,
+      "opponentGroup": 10,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "hedorah": {
+      "id": "53",
+      "slug": "hedorah",
+      "name": "Hedorah",
+      "nameZh": "黑多拉",
+      "egg": "Godzilla",
+      "stage": "VI",
+      "attribute": "Data",
+      "power": 170,
+      "minWeight": 50,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 66,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 31,
+      "timeGroup": 6,
+      "opponentGroup": 11,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "supergodzilla": {
+      "id": "54",
+      "slug": "supergodzilla",
+      "name": "Super Godzilla",
+      "nameZh": "超級哥斯拉",
+      "egg": "Ghidorah",
+      "stage": "VI",
+      "attribute": "Virus",
+      "power": 185,
+      "minWeight": 60,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 48,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 55,
+      "timeGroup": 4,
+      "opponentGroup": 9,
+      "isGMon": true,
+      "naturalEvos": []
+    },
+    "burninggodzilla_2025": {
+      "id": "55",
+      "slug": "burninggodzilla_2025",
+      "name": "Burning Godzilla (2025)",
+      "nameZh": "紅蓮哥斯拉(25)",
+      "egg": "Godzilla",
+      "stage": "VI+",
+      "attribute": "Virus",
+      "power": 200,
+      "minWeight": 70,
+      "sleepTime": "23:00",
+      "dp": 70,
+      "heartLossMinutes": 58,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 56,
+      "timeGroup": 5,
+      "opponentGroup": 10,
+      "isGMon": true,
+      "naturalEvos": []
+    },
+    "omega_g": {
+      "id": "56",
+      "slug": "omega_g",
+      "name": "Omegamon: G-Fusion Mode",
+      "nameZh": "奧米加獸:G融合",
+      "egg": "Godzilla",
+      "stage": "VI+",
+      "attribute": "Vaccine",
+      "power": 200,
+      "minWeight": 40,
+      "sleepTime": "23:00",
+      "dp": 70,
+      "heartLossMinutes": 66,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 57,
+      "timeGroup": 7,
+      "opponentGroup": 12,
+      "isGMon": true,
+      "naturalEvos": []
+    }
+  },
+  "jogressMatrix": {
+    "minilla": {
+      "minilla": "godzilla_1954",
+      "littlegodzilla": "godzillajr",
+      "grey_g": "godzilla_1954",
+      "tyrano": "metalgrey_g",
+      "fly": "battra",
+      "mothraleo": "battra",
+      "kingghidorah": "monsterx",
+      "gigan_2004": "mechagodzilla_1974",
+      "strikedra": "metalgrey_vi_g",
+      "raptordra": "metalgrey_vi_g",
+      "garuru": "monsterx",
+      "EXTERNAL_PENC": "metalgrey_vi_g"
+    },
+    "littlegodzilla": {
+      "minilla": "godzillajr",
+      "littlegodzilla": "godzillajr",
+      "grey_g": "metalgrey_g",
+      "tyrano": "metalgrey_g",
+      "fly": "battra",
+      "mothraleo": "battra",
+      "kingghidorah": "monsterx",
+      "gigan_2004": "mechagodzilla_1974",
+      "strikedra": "metalgrey_vi_g",
+      "raptordra": "metalgrey_vi_g",
+      "garuru": "monsterx",
+      "EXTERNAL_PENC": "metalgrey_vi_g"
+    },
+    "grey_g": {
+      "minilla": "godzilla_1954",
+      "littlegodzilla": "metalgrey_g",
+      "grey_g": "metalgrey_g",
+      "tyrano": "mastertyrano",
+      "fly": "mastertyrano",
+      "mothraleo": "atlurkabuteri",
+      "kingghidorah": "monsterx",
+      "gigan_2004": "mechagodzilla_1974",
+      "strikedra": "metalgrey_vi_g",
+      "raptordra": "metalgrey_vi_g",
+      "garuru": "monsterx",
+      "EXTERNAL_PENC": "metalgrey_vi_g"
+    },
+    "tyrano": {
+      "minilla": "metalgrey_g",
+      "littlegodzilla": "metalgrey_g",
+      "grey_g": "mastertyrano",
+      "tyrano": "mastertyrano",
+      "fly": "mastertyrano",
+      "mothraleo": "battra",
+      "kingghidorah": "baragon",
+      "gigan_2004": "baragon",
+      "strikedra": "mastertyrano",
+      "raptordra": "weregaruru",
+      "garuru": "atlurkabuteri",
+      "EXTERNAL_PENC": "mastertyrano"
+    },
+    "fly": {
+      "minilla": "battra",
+      "littlegodzilla": "battra",
+      "grey_g": "mastertyrano",
+      "tyrano": "mastertyrano",
+      "fly": "battra",
+      "mothraleo": "battra",
+      "kingghidorah": "atlurkabuteri",
+      "gigan_2004": "atlurkabuteri",
+      "strikedra": "mastertyrano",
+      "raptordra": "weregaruru",
+      "garuru": "atlurkabuteri",
+      "EXTERNAL_PENC": "atlurkabuteri"
+    },
+    "mothraleo": {
+      "minilla": "battra",
+      "littlegodzilla": "battra",
+      "grey_g": "atlurkabuteri",
+      "tyrano": "battra",
+      "fly": "battra",
+      "mothraleo": "aquamothra",
+      "kingghidorah": "aquamothra",
+      "gigan_2004": "aquamothra",
+      "strikedra": "atlurkabuteri",
+      "raptordra": "atlurkabuteri",
+      "garuru": "atlurkabuteri",
+      "EXTERNAL_PENC": "atlurkabuteri"
+    },
+    "kingghidorah": {
+      "minilla": "monsterx",
+      "littlegodzilla": "monsterx",
+      "grey_g": "monsterx",
+      "tyrano": "baragon",
+      "fly": "atlurkabuteri",
+      "mothraleo": "aquamothra",
+      "kingghidorah": "mechakingghidorah",
+      "gigan_2004": "mechakingghidorah",
+      "strikedra": "baragon",
+      "raptordra": "baragon",
+      "garuru": "baragon",
+      "EXTERNAL_PENC": "atlurkabuteri",
+      "godzilla_1954": "supergodzilla",
+      "godzillajr": "supergodzilla"
+    },
+    "gigan_2004": {
+      "minilla": "mechagodzilla_1974",
+      "littlegodzilla": "mechagodzilla_1974",
+      "grey_g": "mechagodzilla_1974",
+      "tyrano": "baragon",
+      "fly": "atlurkabuteri",
+      "mothraleo": "aquamothra",
+      "kingghidorah": "mechakingghidorah",
+      "gigan_2004": "monsterx",
+      "strikedra": "baragon",
+      "raptordra": "baragon",
+      "garuru": "baragon",
+      "EXTERNAL_PENC": "atlurkabuteri"
+    },
+    "strikedra": {
+      "minilla": "metalgrey_vi_g",
+      "littlegodzilla": "metalgrey_vi_g",
+      "grey_g": "metalgrey_vi_g",
+      "tyrano": "mastertyrano",
+      "fly": "mastertyrano",
+      "mothraleo": "atlurkabuteri",
+      "kingghidorah": "baragon",
+      "gigan_2004": "baragon",
+      "strikedra": "mechagodzilla_1974",
+      "raptordra": "weregaruru",
+      "garuru": "weregaruru",
+      "EXTERNAL_PENC": "weregaruru"
+    },
+    "raptordra": {
+      "minilla": "metalgrey_vi_g",
+      "littlegodzilla": "metalgrey_vi_g",
+      "grey_g": "metalgrey_vi_g",
+      "tyrano": "weregaruru",
+      "fly": "weregaruru",
+      "mothraleo": "atlurkabuteri",
+      "kingghidorah": "baragon",
+      "gigan_2004": "baragon",
+      "strikedra": "weregaruru",
+      "raptordra": "weregaruru",
+      "garuru": "weregaruru",
+      "EXTERNAL_PENC": "weregaruru"
+    },
+    "garuru": {
+      "minilla": "monsterx",
+      "littlegodzilla": "monsterx",
+      "grey_g": "monsterx",
+      "tyrano": "atlurkabuteri",
+      "fly": "atlurkabuteri",
+      "mothraleo": "atlurkabuteri",
+      "kingghidorah": "baragon",
+      "gigan_2004": "baragon",
+      "strikedra": "weregaruru",
+      "raptordra": "weregaruru",
+      "garuru": "weregaruru",
+      "EXTERNAL_PENC": "weregaruru"
+    },
+    "godzilla_1954": {
+      "godzilla_1954": "godzilla_2004",
+      "godzillajr": "godzilla_1999",
+      "metalgrey_g": "wargrey_g",
+      "mastertyrano": "blackwargrey_g",
+      "battra": "orga",
+      "aquamothra": "orga",
+      "skullgrey_g": "godzilla_2022",
+      "metalgrey_vi_g": "blackwargrey_g",
+      "atlurkabuteri": "blackwargrey_g",
+      "mechakingghidorah": "supergodzilla",
+      "monsterx": "orga",
+      "mechagodzilla_1974": "mugendra_m",
+      "baragon": "orga",
+      "weregaruru": "metalgaruru_g",
+      "EXTERNAL_PENC": "blackwargrey_g",
+      "kingghidorah": "supergodzilla",
+      "kingghidorah_2001": "supergodzilla"
+    },
+    "godzillajr": {
+      "godzilla_1954": "godzilla_1999",
+      "godzillajr": "godzilla_2022",
+      "metalgrey_g": "wargrey_g",
+      "mastertyrano": "blackwargrey_g",
+      "battra": "orga",
+      "aquamothra": "orga",
+      "skullgrey_g": "godzilla_2004",
+      "metalgrey_vi_g": "blackwargrey_g",
+      "atlurkabuteri": "blackwargrey_g",
+      "mechakingghidorah": "supergodzilla",
+      "monsterx": "orga",
+      "mechagodzilla_1974": "mugendra_m",
+      "baragon": "orga",
+      "weregaruru": "metalgaruru_g",
+      "EXTERNAL_PENC": "blackwargrey_g",
+      "kingghidorah": "supergodzilla",
+      "kingghidorah_2001": "supergodzilla"
+    },
+    "metalgrey_g": {
+      "godzilla_1954": "wargrey_g",
+      "godzillajr": "wargrey_g",
+      "metalgrey_g": "wargrey_g",
+      "mastertyrano": "blackwargrey_g",
+      "battra": "orga",
+      "aquamothra": "orga",
+      "skullgrey_g": "blackwargrey_g",
+      "metalgrey_vi_g": "wargrey_g",
+      "atlurkabuteri": "blackwargrey_g",
+      "mechakingghidorah": "mechagodzilla",
+      "monsterx": "orga",
+      "mechagodzilla_1974": "mugendra_m",
+      "baragon": "orga",
+      "weregaruru": "metalgaruru_g",
+      "EXTERNAL_PENC": "blackwargrey_g"
+    },
+    "mastertyrano": {
+      "godzilla_1954": "blackwargrey_g",
+      "godzillajr": "blackwargrey_g",
+      "metalgrey_g": "blackwargrey_g",
+      "mastertyrano": "dino",
+      "battra": "armormothra",
+      "aquamothra": "armormothra",
+      "skullgrey_g": "blackwargrey_g",
+      "metalgrey_vi_g": "blackwargrey_g",
+      "atlurkabuteri": "dino",
+      "mechakingghidorah": "mechagodzilla",
+      "monsterx": "jetjaguar",
+      "mechagodzilla_1974": "metalgaruru",
+      "baragon": "metalgaruru",
+      "weregaruru": "dino",
+      "EXTERNAL_PENC": "dino"
+    },
+    "battra": {
+      "godzilla_1954": "orga",
+      "godzillajr": "orga",
+      "metalgrey_g": "orga",
+      "mastertyrano": "armormothra",
+      "battra": "megalon",
+      "aquamothra": "armormothra",
+      "skullgrey_g": "orga",
+      "metalgrey_vi_g": "orga",
+      "atlurkabuteri": "megalon",
+      "mechakingghidorah": "keizerghidorah",
+      "monsterx": "kingghidorah_2001",
+      "mechagodzilla_1974": "kingcaesar",
+      "baragon": "megalon",
+      "weregaruru": "megalon",
+      "EXTERNAL_PENC": "megalon"
+    },
+    "aquamothra": {
+      "godzilla_1954": "orga",
+      "godzillajr": "orga",
+      "metalgrey_g": "orga",
+      "mastertyrano": "armormothra",
+      "battra": "armormothra",
+      "aquamothra": "armormothra",
+      "skullgrey_g": "orga",
+      "metalgrey_vi_g": "orga",
+      "atlurkabuteri": "megalon",
+      "mechakingghidorah": "keizerghidorah",
+      "monsterx": "kingghidorah_2001",
+      "mechagodzilla_1974": "kingcaesar",
+      "baragon": "megalon",
+      "weregaruru": "megalon",
+      "EXTERNAL_PENC": "megalon"
+    },
+    "skullgrey_g": {
+      "godzilla_1954": "godzilla_2022",
+      "godzillajr": "godzilla_2004",
+      "metalgrey_g": "blackwargrey_g",
+      "mastertyrano": "blackwargrey_g",
+      "battra": "orga",
+      "aquamothra": "orga",
+      "skullgrey_g": "mugendra_m",
+      "metalgrey_vi_g": "mugendra_m",
+      "atlurkabuteri": "blackwargrey_g",
+      "mechakingghidorah": "mechagodzilla",
+      "monsterx": "orga",
+      "mechagodzilla_1974": "mechagodzilla",
+      "baragon": "orga",
+      "weregaruru": "metalgaruru_g",
+      "EXTERNAL_PENC": "blackwargrey_g"
+    },
+    "metalgrey_vi_g": {
+      "godzilla_1954": "blackwargrey_g",
+      "godzillajr": "blackwargrey_g",
+      "metalgrey_g": "wargrey_g",
+      "mastertyrano": "blackwargrey_g",
+      "battra": "orga",
+      "aquamothra": "orga",
+      "skullgrey_g": "mugendra_m",
+      "metalgrey_vi_g": "wargrey_g",
+      "atlurkabuteri": "blackwargrey_g",
+      "mechakingghidorah": "orga",
+      "monsterx": "orga",
+      "mechagodzilla_1974": "mugendra_m",
+      "baragon": "orga",
+      "weregaruru": "metalgaruru_g",
+      "EXTERNAL_PENC": "metalgaruru"
+    },
+    "atlurkabuteri": {
+      "godzilla_1954": "blackwargrey_g",
+      "godzillajr": "blackwargrey_g",
+      "metalgrey_g": "blackwargrey_g",
+      "mastertyrano": "dino",
+      "battra": "megalon",
+      "aquamothra": "megalon",
+      "skullgrey_g": "blackwargrey_g",
+      "metalgrey_vi_g": "blackwargrey_g",
+      "atlurkabuteri": "megalon",
+      "mechakingghidorah": "armormothra",
+      "monsterx": "armormothra",
+      "mechagodzilla_1974": "metalgaruru",
+      "baragon": "metalgaruru",
+      "weregaruru": "dino",
+      "EXTERNAL_PENC": "metalgaruru"
+    },
+    "mechakingghidorah": {
+      "godzilla_1954": "supergodzilla",
+      "godzillajr": "supergodzilla",
+      "metalgrey_g": "mechagodzilla",
+      "mastertyrano": "mechagodzilla",
+      "battra": "keizerghidorah",
+      "aquamothra": "keizerghidorah",
+      "skullgrey_g": "mechagodzilla",
+      "metalgrey_vi_g": "orga",
+      "atlurkabuteri": "armormothra",
+      "mechakingghidorah": "kingghidorah_2001",
+      "monsterx": "kingghidorah_2001",
+      "mechagodzilla_1974": "keizerghidorah",
+      "baragon": "keizerghidorah",
+      "weregaruru": "jetjaguar",
+      "EXTERNAL_PENC": "metalgaruru"
+    },
+    "monsterx": {
+      "godzilla_1954": "orga",
+      "godzillajr": "orga",
+      "metalgrey_g": "orga",
+      "mastertyrano": "jetjaguar",
+      "battra": "kingghidorah_2001",
+      "aquamothra": "kingghidorah_2001",
+      "skullgrey_g": "orga",
+      "metalgrey_vi_g": "orga",
+      "atlurkabuteri": "armormothra",
+      "mechakingghidorah": "kingghidorah_2001",
+      "monsterx": "keizerghidorah",
+      "mechagodzilla_1974": "mechagodzilla",
+      "baragon": "kingcaesar",
+      "weregaruru": "jetjaguar",
+      "EXTERNAL_PENC": "metalgaruru"
+    },
+    "mechagodzilla_1974": {
+      "godzilla_1954": "mugendra_m",
+      "godzillajr": "mugendra_m",
+      "metalgrey_g": "mugendra_m",
+      "mastertyrano": "metalgaruru",
+      "battra": "kingcaesar",
+      "aquamothra": "kingcaesar",
+      "skullgrey_g": "mechagodzilla",
+      "metalgrey_vi_g": "mugendra_m",
+      "atlurkabuteri": "metalgaruru",
+      "mechakingghidorah": "keizerghidorah",
+      "monsterx": "mechagodzilla",
+      "mechagodzilla_1974": "mechagodzilla",
+      "baragon": "jetjaguar",
+      "weregaruru": "metalgaruru",
+      "EXTERNAL_PENC": "metalgaruru"
+    },
+    "baragon": {
+      "godzilla_1954": "orga",
+      "godzillajr": "orga",
+      "metalgrey_g": "orga",
+      "mastertyrano": "metalgaruru",
+      "battra": "megalon",
+      "aquamothra": "megalon",
+      "skullgrey_g": "orga",
+      "metalgrey_vi_g": "orga",
+      "atlurkabuteri": "metalgaruru",
+      "mechakingghidorah": "keizerghidorah",
+      "monsterx": "kingcaesar",
+      "mechagodzilla_1974": "jetjaguar",
+      "baragon": "kingcaesar",
+      "weregaruru": "kingcaesar",
+      "EXTERNAL_PENC": "metalgaruru"
+    },
+    "weregaruru": {
+      "godzilla_1954": "metalgaruru_g",
+      "godzillajr": "metalgaruru_g",
+      "metalgrey_g": "metalgaruru_g",
+      "mastertyrano": "dino",
+      "battra": "megalon",
+      "aquamothra": "megalon",
+      "skullgrey_g": "metalgaruru_g",
+      "metalgrey_vi_g": "metalgaruru_g",
+      "atlurkabuteri": "dino",
+      "mechakingghidorah": "jetjaguar",
+      "monsterx": "jetjaguar",
+      "mechagodzilla_1974": "metalgaruru",
+      "baragon": "kingcaesar",
+      "weregaruru": "metalgaruru",
+      "EXTERNAL_PENC": "metalgaruru"
+    },
+    "wargrey_g": {
+      "metalgaruru_g": "omega_g"
+    },
+    "kingghidorah_2001": {
+      "godzilla_1954": "supergodzilla",
+      "godzillajr": "supergodzilla"
+    },
+    "metalgaruru_g": {
+      "wargrey_g": "omega_g"
+    }
+  },
+  "quests": [
+    {
+      "stage": "Stage 1",
+      "rounds": [
+        {
+          "slug": "monodra",
+          "name": "Monodramon",
+          "attribute": "Vaccine",
+          "power": 10,
+          "pattern": "11111",
+          "handicap": 0
+        },
+        {
+          "slug": "agu",
+          "name": "Agumon",
+          "attribute": "Vaccine",
+          "power": 13,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "mothra_l",
+          "name": "Mothra (Larva)",
+          "attribute": "Data",
+          "power": 17,
+          "pattern": "12111",
+          "handicap": 0
+        }
+      ],
+      "unlock": "Corrupted Grid"
+    },
+    {
+      "stage": "Stage 2",
+      "rounds": [
+        {
+          "slug": "gabu",
+          "name": "Gabumon",
+          "attribute": "Vaccine",
+          "power": 13,
+          "pattern": "11211",
+          "handicap": 0
+        },
+        {
+          "slug": "dorat",
+          "name": "Dorat",
+          "attribute": "Data",
+          "power": 15,
+          "pattern": "12111",
+          "handicap": 0
+        },
+        {
+          "slug": "garuru",
+          "name": "Garurumon",
+          "attribute": "Vaccine",
+          "power": 22,
+          "pattern": "21111",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 3",
+      "rounds": [
+        {
+          "slug": "agu",
+          "name": "Agumon",
+          "attribute": "Vaccine",
+          "power": 17,
+          "pattern": "12111",
+          "handicap": 0
+        },
+        {
+          "slug": "babygodzilla",
+          "name": "Baby Godzilla",
+          "attribute": "Virus",
+          "power": 22,
+          "pattern": "21111",
+          "handicap": 0
+        },
+        {
+          "slug": "grey_g",
+          "name": "Greymon: G-Erosion Mode",
+          "attribute": "Vaccine",
+          "power": 28,
+          "pattern": "12121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 4",
+      "rounds": [
+        {
+          "slug": "dorat",
+          "name": "Dorat",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "strikedra",
+          "name": "Strikedramon",
+          "attribute": "Vaccine",
+          "power": 28,
+          "pattern": "11221",
+          "handicap": 0
+        },
+        {
+          "slug": "kingghidorah",
+          "name": "King Ghidorah (1991)",
+          "attribute": "Data",
+          "power": 36,
+          "pattern": "21121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 5",
+      "rounds": [
+        {
+          "slug": "minilla",
+          "name": "Minilla",
+          "attribute": "Virus",
+          "power": 26,
+          "pattern": "21111",
+          "handicap": 0
+        },
+        {
+          "slug": "mothraleo",
+          "name": "Mothra Leo",
+          "attribute": "Data",
+          "power": 32,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "gigan_2004",
+          "name": "Gigan (2004)",
+          "attribute": "Data",
+          "power": 38,
+          "pattern": "11221",
+          "handicap": 0
+        },
+        {
+          "slug": "godzilla_1954",
+          "name": "Godzilla (1954)",
+          "attribute": "Virus",
+          "power": 50,
+          "pattern": "21211",
+          "handicap": 0
+        }
+      ],
+      "unlock": "Godzilla Logo"
+    },
+    {
+      "stage": "Stage 6",
+      "rounds": [
+        {
+          "slug": "babygodzilla",
+          "name": "Baby Godzilla",
+          "attribute": "Virus",
+          "power": 32,
+          "pattern": "11221",
+          "handicap": 0
+        },
+        {
+          "slug": "littlegodzilla",
+          "name": "Little Godzilla",
+          "attribute": "Virus",
+          "power": 42,
+          "pattern": "12121",
+          "handicap": 0
+        },
+        {
+          "slug": "godzillajr",
+          "name": "Godzilla Jr",
+          "attribute": "Virus",
+          "power": 56,
+          "pattern": "11222",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 7",
+      "rounds": [
+        {
+          "slug": "raptordra",
+          "name": "Raptordramon",
+          "attribute": "Vaccine",
+          "power": 40,
+          "pattern": "12111",
+          "handicap": 0
+        },
+        {
+          "slug": "mastertyrano",
+          "name": "Master Tyranomon",
+          "attribute": "Vaccine",
+          "power": 50,
+          "pattern": "21121",
+          "handicap": 0
+        },
+        {
+          "slug": "metalgrey_g",
+          "name": "Metal Greymon (Vaccine): G-Erosion Mode",
+          "attribute": "Vaccine",
+          "power": 66,
+          "pattern": "12121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 8",
+      "rounds": [
+        {
+          "slug": "godzilla_1954",
+          "name": "Godzilla (1954)",
+          "attribute": "Virus",
+          "power": 48,
+          "pattern": "11211",
+          "handicap": 0
+        },
+        {
+          "slug": "kingcaesar",
+          "name": "King Caesar",
+          "attribute": "Data",
+          "power": 66,
+          "pattern": "11221",
+          "handicap": 0
+        },
+        {
+          "slug": "mechagodzilla_1974",
+          "name": "Mechagodzilla (1974)",
+          "attribute": "Data",
+          "power": 80,
+          "pattern": "21211",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 9",
+      "rounds": [
+        {
+          "slug": "fly",
+          "name": "Flymon",
+          "attribute": "Vaccine",
+          "power": 42,
+          "pattern": "11221",
+          "handicap": 0
+        },
+        {
+          "slug": "mothraleo",
+          "name": "Mothra Leo",
+          "attribute": "Data",
+          "power": 50,
+          "pattern": "12121",
+          "handicap": 0
+        },
+        {
+          "slug": "atlurkabuteri",
+          "name": "Atlur Kabuterimon",
+          "attribute": "Vaccine",
+          "power": 68,
+          "pattern": "21121",
+          "handicap": 0
+        },
+        {
+          "slug": "aquamothra",
+          "name": "Aqua Mothra",
+          "attribute": "Data",
+          "power": 88,
+          "pattern": "11222",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 10",
+      "rounds": [
+        {
+          "slug": "gigan_2004",
+          "name": "Gigan (2004)",
+          "attribute": "Data",
+          "power": 52,
+          "pattern": "21121",
+          "handicap": 0
+        },
+        {
+          "slug": "monsterx",
+          "name": "Monster X",
+          "attribute": "Data",
+          "power": 70,
+          "pattern": "12121",
+          "handicap": 0
+        },
+        {
+          "slug": "keizerghidorah",
+          "name": "Keizer Ghidorah",
+          "attribute": "Data",
+          "power": 100,
+          "pattern": "12122",
+          "handicap": 0
+        }
+      ],
+      "unlock": "Ghidorah Digitama, G-Cell Background 2"
+    },
+    {
+      "stage": "Stage 11",
+      "rounds": [
+        {
+          "slug": "weregaruru",
+          "name": "Were Garurumon",
+          "attribute": "Vaccine",
+          "power": 66,
+          "pattern": "11221",
+          "handicap": 0
+        },
+        {
+          "slug": "baragon",
+          "name": "Baragon",
+          "attribute": "Data",
+          "power": 78,
+          "pattern": "21211",
+          "handicap": 0
+        },
+        {
+          "slug": "metalgaruru",
+          "name": "Metal Garurumon",
+          "attribute": "Vaccine",
+          "power": 110,
+          "pattern": "11222",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 12",
+      "rounds": [
+        {
+          "slug": "tyrano",
+          "name": "Tyranomon",
+          "attribute": "Vaccine",
+          "power": 72,
+          "pattern": "21211",
+          "handicap": 0
+        },
+        {
+          "slug": "mastertyrano",
+          "name": "Master Tyranomon",
+          "attribute": "Vaccine",
+          "power": 88,
+          "pattern": "12121",
+          "handicap": 0
+        },
+        {
+          "slug": "dino",
+          "name": "Dinomon",
+          "attribute": "Vaccine",
+          "power": 122,
+          "pattern": "12122",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 13",
+      "rounds": [
+        {
+          "slug": "battra",
+          "name": "Battra",
+          "attribute": "Data",
+          "power": 76,
+          "pattern": "11221",
+          "handicap": 0
+        },
+        {
+          "slug": "megalon",
+          "name": "Megalon",
+          "attribute": "Data",
+          "power": 84,
+          "pattern": "21211",
+          "handicap": 0
+        },
+        {
+          "slug": "aquamothra",
+          "name": "Aqua Mothra",
+          "attribute": "Data",
+          "power": 96,
+          "pattern": "21121",
+          "handicap": 0
+        },
+        {
+          "slug": "armormothra",
+          "name": "Armor Mothra",
+          "attribute": "Data",
+          "power": 128,
+          "pattern": "12122",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 14",
+      "rounds": [
+        {
+          "slug": "mechagodzilla_1974",
+          "name": "Mechagodzilla (1974)",
+          "attribute": "Data",
+          "power": 80,
+          "pattern": "12121",
+          "handicap": 0
+        },
+        {
+          "slug": "mechakingghidorah",
+          "name": "Mecha-King Ghidorah",
+          "attribute": "Data",
+          "power": 98,
+          "pattern": "21121",
+          "handicap": 0
+        },
+        {
+          "slug": "mechagodzilla",
+          "name": "Mechagodzilla (1993)",
+          "attribute": "Data",
+          "power": 142,
+          "pattern": "11222",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 15",
+      "rounds": [
+        {
+          "slug": "mothraleo",
+          "name": "Mothra Leo",
+          "attribute": "Data",
+          "power": 88,
+          "pattern": "11221",
+          "handicap": 0
+        },
+        {
+          "slug": "baragon",
+          "name": "Baragon",
+          "attribute": "Data",
+          "power": 110,
+          "pattern": "11222",
+          "handicap": 0
+        },
+        {
+          "slug": "godzilla_2004",
+          "name": "Godzilla (2004)",
+          "attribute": "Virus",
+          "power": 150,
+          "pattern": "21212",
+          "handicap": 0
+        }
+      ],
+      "unlock": "Title Screen"
+    },
+    {
+      "stage": "Stage 16",
+      "rounds": [
+        {
+          "slug": "godzilla_2022",
+          "name": "Godzilla (2022)",
+          "attribute": "Virus",
+          "power": 98,
+          "pattern": "21121",
+          "handicap": 0
+        },
+        {
+          "slug": "hedorah",
+          "name": "Hedorah",
+          "attribute": "Data",
+          "power": 120,
+          "pattern": "21212",
+          "handicap": 0
+        },
+        {
+          "slug": "gatlinggigan",
+          "name": "Gatling Gigan",
+          "attribute": "Data",
+          "power": 156,
+          "pattern": "12122",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 17",
+      "rounds": [
+        {
+          "slug": "skullgrey_g",
+          "name": "Skull Greymon: G-Erosion Mode",
+          "attribute": "Vaccine",
+          "power": 106,
+          "pattern": "21211",
+          "handicap": 0
+        },
+        {
+          "slug": "metalgrey_vi_g",
+          "name": "Metal Greymon (Virus): G-Erosion Mode",
+          "attribute": "Virus",
+          "power": 124,
+          "pattern": "12122",
+          "handicap": 0
+        },
+        {
+          "slug": "mugendra_m",
+          "name": "Mugendramon: MFS-3",
+          "attribute": "Vaccine",
+          "power": 132,
+          "pattern": "11222",
+          "handicap": 5
+        },
+        {
+          "slug": "blackwargrey_g",
+          "name": "Black War Greymon: G-Erosion Mode",
+          "attribute": "Virus",
+          "power": 160,
+          "pattern": "21212",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 18",
+      "rounds": [
+        {
+          "slug": "gigan_2004",
+          "name": "Gigan (2004)",
+          "attribute": "Data",
+          "power": 108,
+          "pattern": "12122",
+          "handicap": 0
+        },
+        {
+          "slug": "megalon",
+          "name": "Megalon",
+          "attribute": "Data",
+          "power": 132,
+          "pattern": "11222",
+          "handicap": 5
+        },
+        {
+          "slug": "godzilla_2022",
+          "name": "Godzilla (2022)",
+          "attribute": "Virus",
+          "power": 164,
+          "pattern": "21212",
+          "handicap": 5
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 19",
+      "rounds": [
+        {
+          "slug": "orga",
+          "name": "Orga",
+          "attribute": "Virus",
+          "power": 112,
+          "pattern": "21211",
+          "handicap": 0
+        },
+        {
+          "slug": "godzilla_1999",
+          "name": "Godzilla (1999)",
+          "attribute": "Virus",
+          "power": 146,
+          "pattern": "21212",
+          "handicap": 0
+        },
+        {
+          "slug": "supergodzilla",
+          "name": "Super Godzilla",
+          "attribute": "Virus",
+          "power": 170,
+          "pattern": "12222",
+          "handicap": 10
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 20",
+      "rounds": [
+        {
+          "slug": "hedorah",
+          "name": "Hedorah",
+          "attribute": "Data",
+          "power": 122,
+          "pattern": "21212",
+          "handicap": 0
+        },
+        {
+          "slug": "gigan_2004",
+          "name": "Gigan (2004)",
+          "attribute": "Data",
+          "power": 148,
+          "pattern": "21222",
+          "handicap": 0
+        },
+        {
+          "slug": "jetjaguar",
+          "name": "Jet Jaguar",
+          "attribute": "Data",
+          "power": 156,
+          "pattern": "12222",
+          "handicap": 10
+        },
+        {
+          "slug": "kingghidorah_2001",
+          "name": "King Ghidorah (2001)",
+          "attribute": "Data",
+          "power": 176,
+          "pattern": "22222",
+          "handicap": 10
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage F",
+      "rounds": [
+        {
+          "slug": "godzilla_1999",
+          "name": "Godzilla (1999)",
+          "attribute": "Virus",
+          "power": 136,
+          "pattern": "21212",
+          "handicap": 0
+        },
+        {
+          "slug": "godzilla_2022",
+          "name": "Godzilla (2022)",
+          "attribute": "Virus",
+          "power": 150,
+          "pattern": "21222",
+          "handicap": 5
+        },
+        {
+          "slug": "godzilla_2004",
+          "name": "Godzilla (2004)",
+          "attribute": "Virus",
+          "power": 166,
+          "pattern": "12222",
+          "handicap": 10
+        },
+        {
+          "slug": "burninggodzilla_2025",
+          "name": "Burning Godzilla (2025)",
+          "attribute": "Virus",
+          "power": 190,
+          "pattern": "22222",
+          "handicap": 10
+        }
+      ],
+      "unlock": "Godzilla Skin"
+    },
+    {
+      "stage": "Stage Ω",
+      "rounds": [
+        {
+          "slug": "metalgaruru_g",
+          "name": "Metal Garurumon: G-Erosion Mode",
+          "attribute": "Vaccine",
+          "power": 166,
+          "pattern": "12122",
+          "handicap": 5
+        },
+        {
+          "slug": "wargrey_g",
+          "name": "War Greymon: G-Erosion Mode",
+          "attribute": "Vaccine",
+          "power": 180,
+          "pattern": "12222",
+          "handicap": 5
+        },
+        {
+          "slug": "omega_g",
+          "name": "Omegamon: G-Fusion Mode",
+          "attribute": "Vaccine",
+          "power": 200,
+          "pattern": "22222",
+          "handicap": 10
+        }
+      ],
+      "unlock": "Omegamon: G-Fusion Mode Background"
+    }
+  ],
+  "encounterTimes": [
+    [
+      "11:19",
+      "13:12",
+      "16:04",
+      "18:27"
+    ],
+    [
+      "10:43",
+      "14:27",
+      "16:55",
+      "19:04"
+    ],
+    [
+      "11:47",
+      "13:19",
+      "15:37",
+      "17:26",
+      "19:51"
+    ],
+    [
+      "09:47",
+      "12:10",
+      "14:44",
+      "18:03",
+      "20:20"
+    ],
+    [
+      "11:19",
+      "14:07",
+      "16:29",
+      "18:09",
+      "20:48"
+    ],
+    [
+      "10:12",
+      "13:12",
+      "15:09",
+      "17:06",
+      "19:04",
+      "21:12"
+    ],
+    [
+      "09:47",
+      "12:10",
+      "13:52",
+      "16:04",
+      "17:46",
+      "20:20"
+    ],
+    [
+      "10:43",
+      "12:33",
+      "14:27",
+      "16:55",
+      "18:27",
+      "20:48"
+    ]
+  ],
+  "encounterOpponents": [
+    [
+      "agu",
+      "mothra_l",
+      "",
+      "minilla",
+      "monodra",
+      "",
+      "dorat",
+      "mothra_l",
+      "strikedra",
+      "",
+      "monodra",
+      "dorat",
+      "",
+      "tyrano",
+      "agu",
+      ""
+    ],
+    [
+      "gabu",
+      "",
+      "monodra",
+      "garuru",
+      "babygodzilla",
+      "mothra_l",
+      "",
+      "monodra",
+      "mothraleo",
+      "babygodzilla",
+      "",
+      "gabu",
+      "mothra_l",
+      "gigan_2004",
+      "",
+      "gabu"
+    ],
+    [
+      "babygodzilla",
+      "dorat",
+      "",
+      "littlegodzilla",
+      "gabu",
+      "agu",
+      "",
+      "dorat",
+      "grey_g",
+      "gabu",
+      "babygodzilla",
+      "",
+      "dorat",
+      "kingghidorah",
+      "",
+      "agu"
+    ],
+    [
+      "gigan_2004",
+      "",
+      "mothraleo",
+      "strikedra",
+      "godzilla_1954",
+      "",
+      "grey_g",
+      "kingghidorah",
+      "aquamothra",
+      "garuru",
+      "",
+      "kingghidorah",
+      "mechakingghidorah",
+      "mothraleo",
+      "littlegodzilla",
+      ""
+    ],
+    [
+      "fly",
+      "minilla",
+      "",
+      "mastertyrano",
+      "littlegodzilla",
+      "",
+      "tyrano",
+      "mechakingghidorah",
+      "gigan_2004",
+      "",
+      "minilla",
+      "gigan_2004",
+      "garuru",
+      "raptordra",
+      "godzillajr",
+      ""
+    ],
+    [
+      "raptordra",
+      "",
+      "battra",
+      "kingghidorah",
+      "tyrano",
+      "mothraleo",
+      "",
+      "metalgrey_g",
+      "strikedra",
+      "mothraleo",
+      "",
+      "fly",
+      "baragon",
+      "",
+      "grey_g",
+      "minilla"
+    ],
+    [
+      "mastertyrano",
+      "baragon",
+      "",
+      "mechakingghidorah",
+      "megalon",
+      "godzillajr",
+      "skullgrey_g",
+      "jetjaguar",
+      "",
+      "mechagodzilla_1974",
+      "mechakingghidorah",
+      "battra",
+      "metalgrey_g",
+      "",
+      "godzilla_2022",
+      "atlurkabuteri"
+    ],
+    [
+      "metalgrey_g",
+      "godzilla_1954",
+      "",
+      "godzilla_2004",
+      "weregaruru",
+      "monsterx",
+      "battra",
+      "mechakingghidorah",
+      "keizerghidorah",
+      "metalgrey_vi_g",
+      "",
+      "aquamothra",
+      "armormothra",
+      "baragon",
+      "",
+      "monsterx"
+    ],
+    [
+      "weregaruru",
+      "kingghidorah_2001",
+      "skullgrey_g",
+      "",
+      "aquamothra",
+      "atlurkabuteri",
+      "godzilla_1954",
+      "",
+      "godzilla_1999",
+      "godzillajr",
+      "monsterx",
+      "mechagodzilla_1974",
+      "mastertyrano",
+      "orga",
+      "",
+      "metalgrey_vi_g"
+    ],
+    [
+      "jetjaguar",
+      "orga",
+      "",
+      "wargrey_g",
+      "armormothra",
+      "hedorah",
+      "gatlinggigan",
+      "",
+      "godzilla_2022",
+      "keizerghidorah",
+      "megalon",
+      "metalgaruru",
+      "godzilla_2004",
+      "",
+      "mechagodzilla",
+      "mugendra_m"
+    ],
+    [
+      "hedorah",
+      "supergodzilla",
+      "",
+      "godzilla_1999",
+      "godzilla_2022",
+      "kingghidorah_2001",
+      "blackwargrey_g",
+      "",
+      "dino",
+      "kingcaesar",
+      "metalgaruru_g",
+      "keizerghidorah",
+      "wargrey_g",
+      "",
+      "gatlinggigan",
+      "metalgaruru"
+    ],
+    [
+      "kingghidorah_2001",
+      "kingcaesar",
+      "",
+      "blackwargrey_g",
+      "jetjaguar",
+      "godzilla_2004",
+      "mugendra_m",
+      "mechagodzilla",
+      "",
+      "armormothra",
+      "godzilla_1999",
+      "metalgaruru_g",
+      "megalon",
+      "",
+      "dino",
+      "supergodzilla"
+    ],
+    [
+      "godzilla_2004",
+      "kingghidorah_2001",
+      "",
+      "mugendra_m",
+      "supergodzilla",
+      "gatlinggigan",
+      "dino",
+      "burninggodzilla_2025",
+      "",
+      "hedorah",
+      "keizerghidorah",
+      "supergodzilla",
+      "jetjaguar",
+      "",
+      "godzilla_2022",
+      "armormothra"
+    ]
+  ],
+  "backgrounds": [
+    {
+      "id": "gcell_1",
+      "name": "G-CELL 1",
+      "nameZh": "G細胞背景1",
+      "day": "bg01_day.png",
+      "dusk": "bg01_dusk.png",
+      "night": "bg01_night.png",
+      "erodedDay": "bg02_day.png",
+      "erodedDusk": "bg02_dusk.png",
+      "erodedNight": "bg02_night.png",
+      "defaultUnlocked": true
+    },
+    {
+      "id": "gcell_2",
+      "name": "G-CELL 2",
+      "nameZh": "G細胞背景2",
+      "day": "bg03_day.png",
+      "dusk": "bg03_dusk.png",
+      "night": "bg03_night.png",
+      "erodedDay": "bg04_day.png",
+      "erodedDusk": "bg04_dusk.png",
+      "erodedNight": "bg04_night.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "grid",
+      "name": "CORRUPT GRID",
+      "nameZh": "侵食網格",
+      "day": "bg_grid.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "godzilla_logo",
+      "name": "GODZILLA LOGO",
+      "nameZh": "哥斯拉標誌",
+      "day": "bg_godzilla.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "title_screen",
+      "name": "TITLE SCREEN",
+      "nameZh": "標題畫面",
+      "day": "bg_logo.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "godzilla_skin",
+      "name": "GODZILLA SKIN",
+      "nameZh": "哥斯拉皮膚",
+      "day": "bg_closeup.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "omega_g_bg",
+      "name": "OMEGAMON:G",
+      "nameZh": "奧米加獸:G",
+      "day": "bg_omega_g.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "wilderness",
+      "name": "WILDERNESS",
+      "nameZh": "荒野",
+      "day": "bg05_day.png",
+      "dusk": "bg05_dusk.png",
+      "night": "bg05_night.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "ocean",
+      "name": "OCEAN",
+      "nameZh": "海洋",
+      "day": "bg06_day.png",
+      "dusk": "bg06_dusk.png",
+      "night": "bg06_night.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "city_seaside",
+      "name": "CITY SEASIDE",
+      "nameZh": "海濱都市",
+      "day": "bg07_day.png",
+      "dusk": "bg07_dusk.png",
+      "night": "bg07_night.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "inside_city",
+      "name": "INSIDE CITY",
+      "nameZh": "都市內部",
+      "day": "bg08_day.png",
+      "dusk": "bg08_dusk.png",
+      "night": "bg08_night.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "bridge",
+      "name": "KACHIDOKI",
+      "nameZh": "勝鬨橋",
+      "day": "bg_bridge_day.png",
+      "dusk": "bg_bridge_dusk.png",
+      "night": "bg_bridge_night.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "shinjuku",
+      "name": "SHINJUKU FIRE",
+      "nameZh": "燃燒新宿",
+      "day": "bg_gate.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "shobijin",
+      "name": "SHOBIJIN",
+      "nameZh": "小美人",
+      "day": "bg_shobijin.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "lakeside",
+      "name": "LAKESIDE",
+      "nameZh": "湖畔(NSp)",
+      "day": "bg_nsp.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "underwater",
+      "name": "UNDERWATER",
+      "nameZh": "海底(DS)",
+      "day": "bg_dsa.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "castle",
+      "name": "CASTLE",
+      "nameZh": "古堡(NSo)",
+      "day": "bg_nso.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "flower_field",
+      "name": "FLOWER FIELD",
+      "nameZh": "花田(WG)",
+      "day": "bg_wgu.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "factories",
+      "name": "FACTORIES",
+      "nameZh": "工廠(ME)",
+      "day": "bg_mem.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "sky",
+      "name": "SKY",
+      "nameZh": "天空(VB)",
+      "day": "bg_vbu.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "genshi",
+      "name": "GENSHI",
+      "nameZh": "原始大陸(SW)",
+      "day": "bg_swa.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "ashino",
+      "name": "ASHINO ISLAND",
+      "nameZh": "葦野島(TB)",
+      "day": "bg_tbr.png",
+      "defaultUnlocked": false
+    }
+  ]
+}
