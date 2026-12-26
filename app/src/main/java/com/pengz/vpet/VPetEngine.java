@@ -2,6 +2,8 @@ package com.pengz.vpet;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -12,8 +14,104 @@ public class VPetEngine {
 
     public static final String PREFS_NAME = "pengz_vpet_prefs";
     public static final String KEY_SAVE = "save_json_v1";
+    public static final String KEY_FOLLOW_PHONE_ROLE = "device_follow_phone_master";
+    public static final String KEY_WATCH_DIRTY_PUSH = "watch_dirty_pending_push";
 
     public static volatile boolean foregroundActive = false;
+
+    public interface LocalSaveListener {
+        void onLocalUserSave(String saveJson, long savedMs);
+    }
+
+    public LocalSaveListener localSaveListener = null;
+
+    public static int getNotifyTargetMode(Context ctx) {
+        if (ctx == null) return 0;
+        try {
+            String saved = ctx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).getString(KEY_SAVE, null);
+            if (saved != null && !saved.isEmpty()) {
+                return new JSONObject(saved).optInt("notifyTargetMode", 0);
+            }
+        } catch (Exception ignored) {
+        }
+        return 0;
+    }
+
+    public static boolean isWatchDirty(Context ctx) {
+        if (ctx == null) return false;
+        return ctx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .getBoolean(KEY_WATCH_DIRTY_PUSH, false);
+    }
+
+    public static void setWatchDirty(Context ctx, boolean dirty) {
+        if (ctx == null) return;
+        ctx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .putBoolean(KEY_WATCH_DIRTY_PUSH, dirty)
+            .apply();
+    }
+
+    /**
+     * Applies an incoming synced save directly to SharedPreferences while preserving this
+     * device's local display/volume/brightness settings, and immediately refreshes 2x2 widgets.
+     */
+    public static boolean applySyncedSaveToPrefs(Context ctx, String saveJson) {
+        if (ctx == null || saveJson == null || saveJson.isEmpty()) return false;
+        try {
+            SharedPreferences prefs = ctx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+            String existingStr = prefs.getString(KEY_SAVE, null);
+            int keepScale = 0;
+            int keepLayout = 0;
+            int keepBright = 5;
+            int keepVol = SoundEngine.VOL_LOUD;
+            if (existingStr != null && !existingStr.isEmpty()) {
+                PetState existing = PetState.fromJson(new JSONObject(existingStr));
+                keepScale = existing.displayScaleMode;
+                keepLayout = existing.uiLayoutMode;
+                keepBright = existing.brightnessStep;
+                keepVol = existing.volumeLevel;
+            }
+            PetState incoming = PetState.fromJson(new JSONObject(saveJson));
+            incoming.displayScaleMode = keepScale;
+            incoming.uiLayoutMode = keepLayout;
+            incoming.brightnessStep = keepBright;
+            incoming.volumeLevel = keepVol;
+
+            prefs.edit().putString(KEY_SAVE, incoming.toJson().toString()).apply();
+            VPetWidgetProvider.updateAllWidgets(ctx);
+            return true;
+        } catch (Exception ignored) {
+            return false;
+        }
+    }
+
+    public static boolean isHardwareWatch(Context ctx) {
+        if (ctx == null) return false;
+        int uiType = ctx.getResources().getConfiguration().uiMode & Configuration.UI_MODE_TYPE_MASK;
+        return (uiType == Configuration.UI_MODE_TYPE_WATCH)
+            || ctx.getPackageManager().hasSystemFeature(PackageManager.FEATURE_WATCH);
+    }
+
+    /**
+     * When true, this device (default: Galaxy Watch Ultra) strictly mirrors the Phone Master:
+     * it does NOT simulate independent hunger/poop aging and does NOT emit duplicate care notifications.
+     */
+    public static boolean isFollowPhoneRole(Context ctx) {
+        if (ctx == null) return false;
+        SharedPreferences prefs = ctx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        if (!prefs.contains(KEY_FOLLOW_PHONE_ROLE)) {
+            return isHardwareWatch(ctx);
+        }
+        return prefs.getBoolean(KEY_FOLLOW_PHONE_ROLE, false);
+    }
+
+    public static void setFollowPhoneRole(Context ctx, boolean follow) {
+        if (ctx == null) return;
+        ctx.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .putBoolean(KEY_FOLLOW_PHONE_ROLE, follow)
+            .apply();
+    }
 
     public enum ScreenMode {
         BOOT_SPLASH,
@@ -254,15 +352,27 @@ public class VPetEngine {
     }
 
     public synchronized void saveNow() {
+        saveNowInternal(true);
+    }
+
+    public synchronized void saveNowInternal(boolean notifyWatchPush) {
         try {
             if (!headless) {
                 state.volumeLevel = sound.getVolumeLevel();
             }
+            long nowMs = System.currentTimeMillis();
+            state.lastSavedEpochMs = nowMs;
             String json = state.toJson().toString();
             context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
                 .edit()
                 .putString(KEY_SAVE, json)
                 .apply();
+            if (!headless) {
+                VPetWidgetProvider.updateAllWidgets(context);
+                if (notifyWatchPush && localSaveListener != null) {
+                    localSaveListener.onLocalUserSave(json, nowMs);
+                }
+            }
         } catch (Exception ignored) {
         }
     }
@@ -275,6 +385,10 @@ public class VPetEngine {
         BgTickReport rep = new BgTickReport();
         if (foregroundActive) {
             return null;
+        }
+        // Watch-Follow mode: NEVER emit duplicate care notifications or simulate independently!
+        if (isFollowPhoneRole(context)) {
+            return rep;
         }
         SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         String saved = prefs.getString(KEY_SAVE, null);
@@ -403,6 +517,9 @@ public class VPetEngine {
     }
 
     public synchronized void catchUpOfflineTime() {
+        if (isFollowPhoneRole(context)) {
+            return;
+        }
         long now = System.currentTimeMillis();
         long elapsedRealSec = Math.max(0L, (now - state.lastSavedEpochMs) / 1000L);
         state.lastSavedEpochMs = now;
@@ -1514,8 +1631,52 @@ public class VPetEngine {
         this.menuCursor = 0;
     }
 
+    public volatile boolean syncDialogRequested = false;
+
+    public synchronized String buildSyncSummary() {
+        PetState.MonsterInstance m = state.active;
+        String name;
+        if (m.isEgg) {
+            name = "EGG (" + m.eggType + ")";
+        } else {
+            GameDatabase.MonsterDef def = getActiveDef();
+            name = (def != null && def.name != null) ? def.name : m.slug;
+        }
+        if (m.poopCount > 0) {
+            return name + " (💩×" + m.poopCount + ")";
+        }
+        return name;
+    }
+
+    public synchronized boolean applySyncedSave(String saveJson) {
+        if (saveJson == null || saveJson.isEmpty()) return false;
+        try {
+            int keepScale = state.displayScaleMode;
+            int keepLayout = state.uiLayoutMode;
+            int keepBright = state.brightnessStep;
+            int keepVol = state.volumeLevel;
+
+            PetState incoming = PetState.fromJson(new JSONObject(saveJson));
+            incoming.displayScaleMode = keepScale;
+            incoming.uiLayoutMode = keepLayout;
+            incoming.brightnessStep = keepBright;
+            incoming.volumeLevel = keepVol;
+
+            state = incoming;
+            sound.setVolumeLevel(state.volumeLevel);
+            mode = ScreenMode.IDLE;
+            selectedIcon = -1;
+            setWatchDirty(context, false);
+            saveNowInternal(false);
+            sound.play("confirm");
+            return true;
+        } catch (Exception ignored) {
+            return false;
+        }
+    }
+
     public void openSettingsMenu() {
-        // Matches Bandai manual p.30-33 (+BG, BRIGHT, SOUND, POWER, RESET, plus SPEED)
+        // Matches Bandai manual p.30-33 (+BG, BRIGHT, SOUND, POWER, RESET, plus SPEED & SYNC)
         String volStr = state.volumeLevel == SoundEngine.VOL_LOUD ? "SOUND:3"
             : (state.volumeLevel == SoundEngine.VOL_LOW ? "SOUND:1" : "SOUND:0");
         openMenu(ScreenMode.SETTINGS_MENU, "SETTINGS", "", new String[]{
@@ -1524,6 +1685,7 @@ public class VPetEngine {
             volStr,
             "CLOCK",
             "SPEED:" + state.timeMultiplier + "X",
+            "SYNC",
             "RESET",
             "POWER"
         });
@@ -1559,9 +1721,14 @@ public class VPetEngine {
             else if (state.timeMultiplier == 60) state.timeMultiplier = 360;
             else state.timeMultiplier = 1;
         } else if (cur == 5) {
-            openMenu(ScreenMode.LOAD_RESET_MENU, "LOAD_RESET", "", new String[]{"LOAD", "RESET"});
+            syncDialogRequested = true;
+            mode = ScreenMode.IDLE;
+            selectedIcon = -1;
             return;
         } else if (cur == 6) {
+            openMenu(ScreenMode.LOAD_RESET_MENU, "LOAD_RESET", "", new String[]{"LOAD", "RESET"});
+            return;
+        } else if (cur == 7) {
             saveNow();
             mode = ScreenMode.POWER_OFF_SLEEP;
             return;

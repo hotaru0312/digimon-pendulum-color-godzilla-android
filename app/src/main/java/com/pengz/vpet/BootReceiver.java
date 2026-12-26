@@ -54,7 +54,7 @@ public class BootReceiver extends BroadcastReceiver {
         String action = intent.getAction();
         if (ACTION_ALARM_TICK.equals(action)) {
             scheduleNextWakeup(context);
-            if (!VPetEngine.foregroundActive) {
+            if (!VPetEngine.foregroundActive && !VPetEngine.isFollowPhoneRole(context)) {
                 VPetEngine engine = new VPetEngine(context, true);
                 VPetEngine.BgTickReport rep = engine.tickBackgroundSimulation();
                 if (rep != null && rep.hasSave) {

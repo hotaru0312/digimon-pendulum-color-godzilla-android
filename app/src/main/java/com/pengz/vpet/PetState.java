@@ -223,6 +223,7 @@ public class PetState {
     public int timeMultiplier = 1; // 1 = 100% Authentic Real-Time, optional 60 / 360 in settings
     public int uiLayoutMode = 0;   // 0 = Auto (Watch on Watch Ultra, Handheld on S25 Ultra), 1 = Watch, 2 = Handheld
     public int displayScaleMode = 0; // Phone LCD scale: 0=AutoInt, 1=Fit, 2=1x(96), 3=2x, 4=3x, 5=4x, 6=5x, 7=6x, 8=8x, 9=10x
+    public int notifyTargetMode = 0; // 0=Phone Only, 1=Watch Only, 2=Both
     public boolean showHelperHud = true;
 
     public long lastSavedEpochMs = System.currentTimeMillis();
@@ -259,6 +260,7 @@ public class PetState {
         root.put("timeMultiplier", timeMultiplier);
         root.put("uiLayoutMode", uiLayoutMode);
         root.put("displayScaleMode", displayScaleMode);
+        root.put("notifyTargetMode", notifyTargetMode);
         root.put("showHelperHud", showHelperHud);
         root.put("lastSavedEpochMs", System.currentTimeMillis());
         return root;
@@ -294,6 +296,7 @@ public class PetState {
         st.timeMultiplier = root.optInt("timeMultiplier", 1);
         st.uiLayoutMode = root.optInt("uiLayoutMode", 0);
         st.displayScaleMode = root.optInt("displayScaleMode", 0);
+        st.notifyTargetMode = root.optInt("notifyTargetMode", 0);
         st.showHelperHud = root.optBoolean("showHelperHud", true);
         st.lastSavedEpochMs = root.optLong("lastSavedEpochMs", System.currentTimeMillis());
         return st;

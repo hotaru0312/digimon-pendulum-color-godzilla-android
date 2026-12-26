@@ -238,7 +238,42 @@ public class VPetNotificationHelper {
         }
     }
 
+    public static boolean shouldNotifyHere(Context ctx, int notifyTargetMode) {
+        boolean isWatch = VPetEngine.isHardwareWatch(ctx);
+        if (notifyTargetMode == 1) return isWatch;       // Watch Only
+        if (notifyTargetMode == 2) return true;          // Both
+        return !isWatch;                                 // 0 = Phone Only (default)
+    }
+
+    public static void postRemoteAlert(Context ctx, int notifId, String title, String body, String spriteAsset) {
+        if (ctx == null || !canPostNotifications(ctx)) return;
+        int mode = VPetEngine.getNotifyTargetMode(ctx);
+        if (mode == 0) return; // Phone Only -> Watch stays quiet
+        ensureChannels(ctx);
+        NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm == null) return;
+        deliverNotification(ctx, nm, notifId, title, body, spriteAsset);
+    }
+
     private static void postCareAlert(
+        Context ctx,
+        NotificationManager nm,
+        int notifId,
+        String title,
+        String body,
+        String largeSpriteAsset
+    ) {
+        int mode = VPetEngine.getNotifyTargetMode(ctx);
+        if (shouldNotifyHere(ctx, mode)) {
+            deliverNotification(ctx, nm, notifId, title, body, largeSpriteAsset);
+        }
+        // When running on Phone Master and user chose Watch Only (1) or Both (2), forward to Watch!
+        if (!VPetEngine.isHardwareWatch(ctx) && (mode == 1 || mode == 2)) {
+            PetSyncManager.broadcastCareAlert(notifId, title, body, largeSpriteAsset);
+        }
+    }
+
+    private static void deliverNotification(
         Context ctx,
         NotificationManager nm,
         int notifId,
