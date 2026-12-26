@@ -101,6 +101,51 @@ public class PendulumShellView extends View {
         return (minDim <= 560 && (maxDim / (float) Math.max(1, minDim)) < 1.15f);
     }
 
+    public static final String[] SCALE_LABELS = new String[]{
+        "Auto 整數倍 (推薦)",
+        "Fit 拉滿寬度",
+        "1× 原生 (96×96 px)",
+        "2× (192×192 px)",
+        "3× (288×288 px)",
+        "4× (384×384 px)",
+        "5× (480×480 px)",
+        "6× (576×576 px)",
+        "8× (768×768 px)",
+        "10× (960×960 px)"
+    };
+
+    private static final int[] SCALE_MULTIPLIERS = new int[]{
+        0, 0, 1, 2, 3, 4, 5, 6, 8, 10
+    };
+
+    public static float computePhoneSide(float maxSide, int scaleMode) {
+        if (scaleMode == 1) {
+            return maxSide;
+        }
+        if (scaleMode >= 2 && scaleMode < SCALE_MULTIPLIERS.length) {
+            float target = PendulumLcdRenderer.LCD_SIZE * SCALE_MULTIPLIERS[scaleMode];
+            return Math.min(maxSide, target);
+        }
+        // Default 0: largest integer multiple of 96px that fits (zero mixels)
+        int maxIntMult = Math.max(1, (int) Math.floor(maxSide / PendulumLcdRenderer.LCD_SIZE));
+        return Math.min(maxSide, maxIntMult * (float) PendulumLcdRenderer.LCD_SIZE);
+    }
+
+    public int getRenderedLcdSize() {
+        return Math.round(dstLcd.width());
+    }
+
+    public int getSafeTopInset() {
+        return safeTopInset;
+    }
+
+    public boolean isCurrentRoundWatch() {
+        int w = getWidth();
+        int h = getHeight();
+        if (w <= 0 || h <= 0) return hardwareIsWatch || windowIsRound;
+        return isCircularWatchScreen(w, h);
+    }
+
     @Override
     protected void onDraw(Canvas canvas) {
         super.onDraw(canvas);
@@ -126,7 +171,8 @@ public class PendulumShellView extends View {
             dstLcd.set((w - side) / 2f, (h - side) / 2f, (w + side) / 2f, (h + side) / 2f);
         } else {
             float usableH = Math.max(1f, h - safeTopInset - safeBottomInset);
-            float side = Math.min((float) w, usableH);
+            float maxSide = Math.min((float) w, usableH);
+            float side = computePhoneSide(maxSide, engine.state.displayScaleMode);
             float cx = w / 2f;
             float cy = safeTopInset + usableH * 0.50f;
             dstLcd.set(cx - side / 2f, cy - side / 2f, cx + side / 2f, cy + side / 2f);
