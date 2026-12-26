@@ -28,8 +28,8 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
     private boolean running = false;
     private long lastFrameNanos = 0L;
 
-    // Pendulum Accelerometer Shake Detector (tuned for both Galaxy Watch Ultra wrist shakes & S25 Ultra handheld shakes!)
-    private float filteredAccel = 0f;
+    // Pendulum Accelerometer Shake Detector (peak-valley hysteresis: 1 physical swing = 1 exact count!)
+    private boolean shakeArmed = true;
     private long lastShakeMs = 0L;
 
     @Override
@@ -129,18 +129,28 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
     @Override
     public void onSensorChanged(SensorEvent event) {
         if (event.sensor.getType() != Sensor.TYPE_ACCELEROMETER) return;
+        long now = System.currentTimeMillis();
+        // Suppress accelerometer jiggle while user is actively tapping the touchscreen during COUNT!
+        if (engine != null && (now - engine.lastTapShakeMs) < 450L) {
+            return;
+        }
         float ax = event.values[0];
         float ay = event.values[1];
         float az = event.values[2];
         float mag = (float) Math.sqrt(ax * ax + ay * ay + az * az);
-        float delta = Math.abs(mag - SensorManager.GRAVITY_EARTH);
-        filteredAccel = filteredAccel * 0.6f + delta * 0.4f;
+        float signedDelta = mag - SensorManager.GRAVITY_EARTH;
 
-        long now = System.currentTimeMillis();
-        // 6.8 m/s^2 net linear spike with 145ms debounce matches natural Pendulum clack cadence!
-        if (filteredAccel > 6.8f && (now - lastShakeMs) > 145L) {
+        if (!shakeArmed) {
+            // Re-arm only after swing decelerates / reverses below +1.1 m/s^2
+            if (signedDelta < 1.1f) {
+                shakeArmed = true;
+            }
+        } else if (signedDelta > 4.2f && (now - lastShakeMs) >= 180L) {
+            shakeArmed = false;
             lastShakeMs = now;
-            engine.registerShake();
+            if (engine != null) {
+                engine.registerShake();
+            }
         }
     }
 

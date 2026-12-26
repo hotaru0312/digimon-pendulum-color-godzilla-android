@@ -32,6 +32,10 @@ public class SpriteBank {
             Bitmap bmp = BitmapFactory.decodeStream(is, null, opts);
             is.close();
             if (bmp != null) {
+                if ((relPath.startsWith("monsters/") || relPath.startsWith("eggs/"))
+                    && bmp.getWidth() == 36 && bmp.getHeight() == 36) {
+                    bmp = expand2xDotsTo3x(bmp);
+                }
                 bmp.setDensity(Bitmap.DENSITY_NONE);
                 cache.put(relPath, bmp);
                 return bmp;
@@ -40,6 +44,32 @@ public class SpriteBank {
             missingCache.put(relPath, Boolean.TRUE);
         }
         return null;
+    }
+
+    /**
+     * Converts a 36x36 (2px border + 32x32 = 16x16 dots @ 2x2 px) Humulos sprite into exact 48x48
+     * (16x16 dots @ 3x3 px), matching Bandai Pendulum COLOR hardware ROM 48x48 character sprites.
+     */
+    private static Bitmap expand2xDotsTo3x(Bitmap src36) {
+        int[] inPx = new int[36 * 36];
+        src36.getPixels(inPx, 0, 36, 0, 0, 36, 36);
+        int[] outPx = new int[48 * 48];
+        for (int dy = 0; dy < 16; dy++) {
+            int sy = 2 + dy * 2;
+            for (int dx = 0; dx < 16; dx++) {
+                int sx = 2 + dx * 2;
+                int c = inPx[sy * 36 + sx];
+                int ox = dx * 3;
+                int oy = dy * 3;
+                for (int py = 0; py < 3; py++) {
+                    int rowBase = (oy + py) * 48 + ox;
+                    outPx[rowBase] = c;
+                    outPx[rowBase + 1] = c;
+                    outPx[rowBase + 2] = c;
+                }
+            }
+        }
+        return Bitmap.createBitmap(outPx, 48, 48, Bitmap.Config.ARGB_8888);
     }
 
     public Bitmap getFlipped(String relPath) {

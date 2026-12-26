@@ -114,6 +114,7 @@ public class VPetEngine {
     public int shakeCount = 0;
     public int computedSuperHits = 0;
     public boolean anguirusAssist = false;
+    public volatile long lastTapShakeMs = 0L;
 
     // Battle / Quest state
     public enum BattleKind { QUEST, CONNECT_PENC_GZ, CONNECT_PENC_EXT, CONNECT_DMC, RANDOM_ENCOUNTER }
@@ -138,6 +139,8 @@ public class VPetEngine {
     public boolean[] enemyExchangeHit = new boolean[5];
     public int[] playerExchangeDmg = new int[5];
     public int[] enemyExchangeDmg = new int[5];
+    public boolean[] playerExchangeSuper = new boolean[5];
+    public boolean[] enemyExchangeSuper = new boolean[5];
     public boolean battleWon = false;
 
     // Watch <-> Phone Link & Code Entry state
@@ -707,9 +710,9 @@ public class VPetEngine {
             roamMoveAccum = 0f;
             animStep = (animStep + 1) % 2;
             petX += petDir * 3.0f;
-            float maxRight = (m.poopCount > 0) ? 40f : 56f;
-            if (petX <= 6f) {
-                petX = 6f;
+            float maxRight = (m.poopCount > 0) ? 34f : 50f;
+            if (petX <= 8f) {
+                petX = 8f;
                 petDir = 1;
             } else if (petX >= maxRight) {
                 petX = maxRight;
@@ -1465,6 +1468,11 @@ public class VPetEngine {
         activateSelectedIcon(iconIdx);
     }
 
+    public synchronized void registerTapShake() {
+        lastTapShakeMs = System.currentTimeMillis();
+        registerShake();
+    }
+
     public synchronized void registerShake() {
         if (mode == ScreenMode.TRAIN_COUNT || mode == ScreenMode.BATTLE_COUNT) {
             shakeCount++;
@@ -2053,12 +2061,16 @@ public class VPetEngine {
                 enemyExchangeHit[i] = true;
                 playerExchangeDmg[i] = 1;
                 enemyExchangeDmg[i] = 1;
+                playerExchangeSuper[i] = false;
+                enemyExchangeSuper[i] = false;
             }
             boolean playerWins = rng.nextInt(100) < myHitrate;
             playerExchangeHit[3] = playerWins;
             enemyExchangeHit[3] = !playerWins;
             playerExchangeDmg[3] = playerWins ? 2 : 0;
             enemyExchangeDmg[3] = playerWins ? 0 : 2;
+            playerExchangeSuper[3] = playerWins;
+            enemyExchangeSuper[3] = !playerWins;
             battleWon = playerWins;
             return;
         }
@@ -2069,6 +2081,9 @@ public class VPetEngine {
             int pDmgType = (i < computedSuperHits) ? 2 : 1;
             char patCh = (enemyPattern != null && i < enemyPattern.length()) ? enemyPattern.charAt(i) : '1';
             int eDmgType = (patCh == '2') ? 2 : 1;
+
+            playerExchangeSuper[i] = (pDmgType >= 2);
+            enemyExchangeSuper[i] = (eDmgType >= 2);
 
             boolean pLand = rng.nextInt(100) < myHitrate;
             boolean eLand = rng.nextInt(100) < oppHitrate;

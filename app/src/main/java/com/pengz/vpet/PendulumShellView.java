@@ -18,12 +18,12 @@ import android.view.InputDevice;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowInsets;
-import java.util.Calendar;
 
 /**
- * Full-Bleed Edge-to-Edge Touch Screen View for BOTH:
- * 1) Samsung Galaxy Watch Ultra (480x480 Circular Display — full-bleed circular background + curved top/bottom arcs of 8 original Bandai icons)
- * 2) Samsung Galaxy S25 Ultra (Full-bleed full-screen pixel background + top/bottom floating 8 original Bandai icons, ZERO outer toy frame, ZERO bottom stats card)
+ * Displays the unified 96x96 Bandai hardware TFT framebuffer at a strictly locked 1:1 square
+ * pixel ratio — circular edge-to-edge on Galaxy Watch Ultra (480x480 = exact 5x integer scale)
+ * and full-width 1:1 square on Galaxy S25 Ultra (zero outer toy frame, zero bottom stats box,
+ * zero mixels or background stretching).
  */
 public class PendulumShellView extends View {
 
@@ -34,21 +34,15 @@ public class PendulumShellView extends View {
     private final Paint dimPaint = new Paint();
     private final Path circleClipPath = new Path();
 
-    private final Rect srcBg = new Rect();
-    private final RectF dstBg = new RectF();
-    private final Rect srcStage = new Rect(0, 0, PendulumLcdRenderer.LCD_SIZE, PendulumLcdRenderer.LCD_SIZE);
-    private final RectF dstStage = new RectF();
-    private final Rect srcIcon = new Rect();
-    private final RectF dstIcon = new RectF();
+    private final Rect srcLcd = new Rect(0, 0, PendulumLcdRenderer.LCD_SIZE, PendulumLcdRenderer.LCD_SIZE);
+    private final RectF dstLcd = new RectF();
 
     private boolean hardwareIsWatch = false;
     private boolean windowIsRound = false;
     private int safeTopInset = 0;
     private int safeBottomInset = 0;
+    private boolean currentRoundWatch = false;
 
-    private final RectF[] iconHitRects = new RectF[8];
-
-    // Touch gesture tracking (tap vs swipe vs long-press)
     private float downX = 0f;
     private float downY = 0f;
     private boolean movedTooFar = false;
@@ -75,10 +69,6 @@ public class PendulumShellView extends View {
         pixelPaint.setAntiAlias(false);
         pixelPaint.setFilterBitmap(false);
         pixelPaint.setDither(false);
-
-        for (int i = 0; i < 8; i++) {
-            iconHitRects[i] = new RectF();
-        }
 
         int uiType = context.getResources().getConfiguration().uiMode & Configuration.UI_MODE_TYPE_MASK;
         hardwareIsWatch = (uiType == Configuration.UI_MODE_TYPE_WATCH)
@@ -118,167 +108,92 @@ public class PendulumShellView extends View {
         int h = getHeight();
         if (w <= 0 || h <= 0) return;
 
-        boolean roundWatch = isCircularWatchScreen(w, h);
+        currentRoundWatch = isCircularWatchScreen(w, h);
         canvas.save();
 
-        if (roundWatch) {
+        if (currentRoundWatch) {
             float r = Math.min(w, h) / 2f;
             circleClipPath.reset();
             circleClipPath.addCircle(w / 2f, h / 2f, r, Path.Direction.CW);
             canvas.clipPath(circleClipPath);
         }
 
-        // 1. Full-Bleed Edge-to-Edge Official Bandai 96x96 Background Scene!
-        if (engine.mode == VPetEngine.ScreenMode.POWER_OFF_SLEEP) {
-            canvas.drawColor(Color.BLACK);
-        } else {
-            Calendar cal = engine.getDeviceClock();
-            Bitmap bg = engine.sprites.getBackground(
-                engine.getCurrentBackgroundDef(),
-                cal.get(Calendar.HOUR_OF_DAY),
-                engine.isActiveRedGCells()
-            );
-            if (bg != null) {
-                drawCenterCropPixelBackground(canvas, bg, w, h);
-            } else {
-                canvas.drawColor(Color.rgb(24, 34, 48));
-            }
-        }
+        canvas.drawColor(Color.BLACK);
 
-        // 2. Render 96x96 Transparent Gameplay & Original Bandai UI Stage in the Center
-        Bitmap stageBmp = lcdRenderer.renderOverlay(engine);
-        if (roundWatch) {
-            // On 480x480 Round Watch Ultra: large 360x360 center stage (leaving clean radial arc for the 8 original icons)
-            float side = Math.min(w, h) * 0.78f;
-            dstStage.set((w - side) / 2f, (h - side) / 2f, (w + side) / 2f, (h + side) / 2f);
+        // Strictly lock 96x96 framebuffer to 1:1 square aspect ratio!
+        if (currentRoundWatch) {
+            float side = Math.min(w, h);
+            dstLcd.set((w - side) / 2f, (h - side) / 2f, (w + side) / 2f, (h + side) / 2f);
         } else {
-            // On Galaxy S25 Ultra Full-Screen: huge square pixel stage spanning full screen width!
-            float usableH = h - safeTopInset - safeBottomInset;
-            float side = Math.min(w * 0.96f, usableH * 0.72f);
+            float usableH = Math.max(1f, h - safeTopInset - safeBottomInset);
+            float side = Math.min((float) w, usableH);
             float cx = w / 2f;
             float cy = safeTopInset + usableH * 0.50f;
-            dstStage.set(cx - side / 2f, cy - side / 2f, cx + side / 2f, cy + side / 2f);
-        }
-        canvas.drawBitmap(stageBmp, srcStage, dstStage, pixelPaint);
-
-        // 3. Draw All 8 Authentic Original Bandai Function Icons Directly Over the Background!
-        if (engine.mode != VPetEngine.ScreenMode.POWER_OFF_SLEEP && engine.mode != VPetEngine.ScreenMode.BOOT_SPLASH) {
-            if (roundWatch) {
-                drawCircularWatchIcons(canvas, w, h);
-            } else {
-                drawFullScreenPhoneIcons(canvas, w, h);
-            }
+            dstLcd.set(cx - side / 2f, cy - side / 2f, cx + side / 2f, cy + side / 2f);
         }
 
-        // 4. Brightness step dimming (1..5)
+        Bitmap frame = lcdRenderer.renderFrame(engine, currentRoundWatch);
+        canvas.drawBitmap(frame, srcLcd, dstLcd, pixelPaint);
+
         if (engine.state.brightnessStep < 5 && engine.mode != VPetEngine.ScreenMode.POWER_OFF_SLEEP) {
             int alpha = (5 - engine.state.brightnessStep) * 34;
             dimPaint.setColor(Color.argb(alpha, 0, 0, 0));
-            canvas.drawRect(0, 0, w, h, dimPaint);
+            canvas.drawRect(dstLcd, dimPaint);
         }
 
         canvas.restore();
     }
 
-    private void drawCenterCropPixelBackground(Canvas canvas, Bitmap bg, int viewW, int viewH) {
-        int bw = bg.getWidth();
-        int bh = bg.getHeight();
-        srcBg.set(0, 0, bw, bh);
-        float scale = Math.max(viewW / (float) bw, viewH / (float) bh);
-        float sw = bw * scale;
-        float sh = bh * scale;
-        // Anchor slightly toward bottom (0.62) so city ground/horizon aligns with monster feet
-        float left = (viewW - sw) * 0.5f;
-        float top = (viewH - sh) * 0.58f;
-        dstBg.set(left, top, left + sw, top + sh);
-        canvas.drawBitmap(bg, srcBg, dstBg, pixelPaint);
+    private boolean isCountOrRescueTapMode() {
+        return engine.mode == VPetEngine.ScreenMode.TRAIN_COUNT
+            || engine.mode == VPetEngine.ScreenMode.BATTLE_COUNT
+            || engine.state.active.dying;
     }
-
-    private void drawCircularWatchIcons(Canvas canvas, int w, int h) {
-        float cx = w / 2f;
-        float cy = h / 2f;
-        float radius = Math.min(w, h) / 2f;
-        float arcR = radius * 0.77f;
-        float iconSz = radius * 0.21f;
-
-        // Top 4 icons along upper circular arc (-129°, -103°, -77°, -51°)
-        float[] topAnglesDeg = {-129f, -103f, -77f, -51f};
-        // Bottom 4 icons along lower circular arc (+129°, +103°, +77°, +51°)
-        float[] botAnglesDeg = {129f, 103f, 77f, 51f};
-
-        for (int i = 0; i < 8; i++) {
-            float deg = (i < 4) ? topAnglesDeg[i] : botAnglesDeg[i - 4];
-            double rad = Math.toRadians(deg);
-            float ix = cx + (float) (arcR * Math.cos(rad));
-            float iy = cy + (float) (arcR * Math.sin(rad));
-            drawSingleFunctionIcon(canvas, i, ix, iy, iconSz);
-        }
-    }
-
-    private void drawFullScreenPhoneIcons(Canvas canvas, int w, int h) {
-        int topPad = Math.max(safeTopInset + 18, (int) (h * 0.045f));
-        int botPad = Math.max(safeBottomInset + 24, (int) (h * 0.050f));
-
-        float cellW = w / 4f;
-        float iconSz = Math.min(cellW * 0.54f, h * 0.075f);
-
-        float topCy = topPad + iconSz * 0.55f;
-        float botCy = h - botPad - iconSz * 0.55f;
-
-        for (int i = 0; i < 8; i++) {
-            int col = i % 4;
-            float ix = col * cellW + cellW * 0.5f;
-            float iy = (i < 4) ? topCy : botCy;
-            drawSingleFunctionIcon(canvas, i, ix, iy, iconSz);
-        }
-    }
-
-    private void drawSingleFunctionIcon(Canvas canvas, int idx, float cx, float cy, float size) {
-        boolean lit;
-        if (idx == 7) {
-            boolean blink = ((int) (engine.animTimer * 4f)) % 2 == 0;
-            lit = engine.state.active.isCallLightOn() && blink;
-        } else {
-            lit = (engine.selectedIcon == idx);
-        }
-
-        Bitmap bmp = engine.sprites.getFunctionIcon(idx, lit);
-        if (bmp != null) {
-            srcIcon.set(0, 0, bmp.getWidth(), bmp.getHeight());
-            dstIcon.set(cx - size / 2f, cy - size / 2f, cx + size / 2f, cy + size / 2f);
-            canvas.drawBitmap(bmp, srcIcon, dstIcon, pixelPaint);
-        }
-        // Generous touch hitbox around each icon
-        float hitPad = size * 0.68f;
-        iconHitRects[idx].set(cx - hitPad, cy - hitPad, cx + hitPad, cy + hitPad);
-    }
-
-    // --- Pure Full-Screen Direct Touch & Gesture Input ---
 
     @Override
     public boolean onTouchEvent(MotionEvent event) {
         int action = event.getActionMasked();
         float x = event.getX();
         float y = event.getY();
+        float density = Math.max(1f, getResources().getDisplayMetrics().density);
+        float moveSlop = 16f * density;
+        float swipeThreshold = 34f * density;
 
         if (action == MotionEvent.ACTION_DOWN) {
+            if (isCountOrRescueTapMode()) {
+                handler.removeCallbacks(longPressRunnable);
+                movedTooFar = true;
+                longPressTriggered = false;
+                engine.registerTapShake();
+                invalidate();
+                return true;
+            }
             downX = x;
             downY = y;
             movedTooFar = false;
             longPressTriggered = false;
             handler.postDelayed(longPressRunnable, 950L);
             return true;
+        } else if (action == MotionEvent.ACTION_POINTER_DOWN) {
+            if (isCountOrRescueTapMode()) {
+                engine.registerTapShake();
+                invalidate();
+                return true;
+            }
         } else if (action == MotionEvent.ACTION_MOVE) {
+            if (isCountOrRescueTapMode()) {
+                return true;
+            }
             float dx = x - downX;
             float dy = y - downY;
-            if (Math.hypot(dx, dy) > 36f) {
+            if (Math.hypot(dx, dy) > moveSlop) {
                 movedTooFar = true;
                 handler.removeCallbacks(longPressRunnable);
             }
             return true;
         } else if (action == MotionEvent.ACTION_UP) {
             handler.removeCallbacks(longPressRunnable);
-            if (longPressTriggered) {
+            if (isCountOrRescueTapMode() || longPressTriggered) {
                 return true;
             }
 
@@ -286,14 +201,12 @@ public class PendulumShellView extends View {
             float dy = y - downY;
             float dist = (float) Math.hypot(dx, dy);
 
-            // Handle swipe gestures
-            if (dist > 60f) {
+            if (dist > swipeThreshold) {
                 handleSwipe(dx, dy);
                 invalidate();
                 return true;
             }
 
-            // Handle direct tap
             handleDirectTap(x, y);
             invalidate();
             return true;
@@ -307,7 +220,6 @@ public class PendulumShellView extends View {
     private void handleSwipe(float dx, float dy) {
         if (Math.abs(dx) > Math.abs(dy)) {
             if (dx > 0) {
-                // Swipe Right: Back / Cancel (or previous page in paged views if horizontal)
                 if (engine.mode == VPetEngine.ScreenMode.STATS_VIEW
                     || engine.mode == VPetEngine.ScreenMode.ALBUM_LIST
                     || engine.mode == VPetEngine.ScreenMode.QUEST_SELECT
@@ -317,18 +229,35 @@ public class PendulumShellView extends View {
                     engine.pressC();
                 }
             } else {
-                // Swipe Left: Next page / cycle option
                 engine.pressA();
             }
         } else {
             if (dy > 0) {
-                // Swipe Down: Back / Close submenu to Idle
                 engine.pressC();
             } else {
-                // Swipe Up: Cycle / Next
                 engine.pressA();
             }
         }
+    }
+
+    private int hitTestFunctionIcon(float lx, float ly) {
+        int[] xs = currentRoundWatch ? PendulumLcdRenderer.WATCH_ICON_X : PendulumLcdRenderer.RECT_ICON_X;
+        int[] ys = currentRoundWatch ? PendulumLcdRenderer.WATCH_ICON_Y : PendulumLcdRenderer.RECT_ICON_Y;
+        int bestIdx = -1;
+        float bestDistSq = Float.MAX_VALUE;
+        for (int i = 0; i < 8; i++) {
+            float icx = xs[i] + 12f;
+            float icy = ys[i] + 9f;
+            // Generous 24x22 touch zone around each 24x18 icon (including slightly above top / below bottom edge on phone)
+            if (Math.abs(lx - icx) <= 13f && Math.abs(ly - icy) <= 13f) {
+                float d2 = (lx - icx) * (lx - icx) + (ly - icy) * (ly - icy);
+                if (d2 < bestDistSq) {
+                    bestDistSq = d2;
+                    bestIdx = i;
+                }
+            }
+        }
+        return bestIdx;
     }
 
     private void handleDirectTap(float x, float y) {
@@ -336,43 +265,42 @@ public class PendulumShellView extends View {
             engine.pressB();
             return;
         }
-
-        // During COUNT! or DYING rescue, ANY screen tap registers an immediate Pendulum shake!
-        if (engine.mode == VPetEngine.ScreenMode.TRAIN_COUNT
-            || engine.mode == VPetEngine.ScreenMode.BATTLE_COUNT
-            || engine.state.active.dying) {
-            engine.registerShake();
+        if (isCountOrRescueTapMode()) {
+            engine.registerTapShake();
             return;
         }
 
-        // 1. Check direct tap on any of the 8 Function Icons
-        for (int i = 0; i < 8; i++) {
-            if (iconHitRects[i].contains(x, y)) {
-                engine.tapIconDirectly(i);
+        // Map screen tap (x, y) into unified 96x96 hardware framebuffer coordinates (lx, ly)
+        float lx = ((x - dstLcd.left) / Math.max(1f, dstLcd.width())) * 96f;
+        float ly = ((y - dstLcd.top) / Math.max(1f, dstLcd.height())) * 96f;
+
+        // 1. Check direct tap on any of the 8 genuine 24x18 Function Icons
+        if (engine.mode != VPetEngine.ScreenMode.BOOT_SPLASH && engine.mode != VPetEngine.ScreenMode.CLOCK_SET) {
+            int hitIcon = hitTestFunctionIcon(lx, ly);
+            if (hitIcon >= 0) {
+                engine.tapIconDirectly(hitIcon);
                 return;
             }
         }
 
-        // Map tap (x, y) into 96x96 virtual stage coordinates (lx, ly)
-        float lx = ((x - dstStage.left) / Math.max(1f, dstStage.width())) * 96f;
-        float ly = ((y - dstStage.top) / Math.max(1f, dstStage.height())) * 96f;
-
-        // Tapping outside the active center band (16..80) while inside a menu cancels back to Idle!
-        boolean outsideCenterBand = (ly < 14f || ly > 82f);
+        // Tapping outside the 96x96 square on tall phones cancels back to Idle if inside a submenu
+        boolean outsideLcd = (lx < -4f || lx > 100f || ly < -4f || ly > 100f);
+        if (outsideLcd) {
+            if (engine.mode != VPetEngine.ScreenMode.IDLE) {
+                engine.pressC();
+            }
+            return;
+        }
 
         switch (engine.mode) {
             case IDLE:
-                engine.pressB(); // Tapping monster/scene shows Clock (or Egg Select if Dead Computer)
+                engine.pressB();
                 break;
 
             case CLOCK_VIEW:
-                if (outsideCenterBand) {
-                    engine.pressC();
-                } else if (lx >= 50f && ly >= 46f) {
-                    // Tapped "SET" button on bottom-right!
+                if (lx >= 48f && ly >= 46f) {
                     engine.enterClockSetFromView();
-                } else if (ly >= 46f && lx < 50f) {
-                    // Tapped "AM/PM / 24H" on bottom-left -> toggle 12H/24H!
+                } else if (ly >= 46f && lx < 48f) {
                     engine.pressA();
                 } else {
                     engine.pressC();
@@ -380,38 +308,30 @@ public class PendulumShellView extends View {
                 break;
 
             case CLOCK_SET:
-                if (ly >= 46f && lx >= 46f) {
-                    // Tapped "SET" -> confirm clock!
+                if (ly >= 46f && lx >= 48f) {
                     engine.pressC();
-                } else if (ly >= 46f && lx < 46f) {
+                } else if (ly >= 46f && lx < 48f) {
                     engine.state.clock24Hour = !engine.state.clock24Hour;
                     engine.sound.play("select");
-                } else if (lx < 42f) {
-                    // Tapped Hours (HH)
+                } else if (lx < 38f) {
                     engine.pressA();
                 } else {
-                    // Tapped Minutes (MM)
                     engine.pressB();
                 }
                 break;
 
             case MENU_LIST:
             case SETTINGS_MENU:
-            case LOAD_RESET_MENU:
-            case RESET_CONFIRM: {
-                if (outsideCenterBand) {
-                    engine.pressC();
-                    return;
-                }
+            case LOAD_RESET_MENU: {
                 int total = engine.menuItems.length;
                 int pageSize = (total <= 2) ? 2 : 3;
                 int pageStart = (engine.menuCursor / pageSize) * pageSize;
                 int clickedRow;
                 if (pageSize == 2) {
-                    clickedRow = (ly < 46f) ? 0 : 1;
+                    clickedRow = (ly < 48f) ? 0 : 1;
                 } else {
-                    if (ly < 38f) clickedRow = 0;
-                    else if (ly < 56f) clickedRow = 1;
+                    if (ly < 39f) clickedRow = 0;
+                    else if (ly < 57f) clickedRow = 1;
                     else clickedRow = 2;
                 }
                 int targetIdx = pageStart + clickedRow;
@@ -423,18 +343,17 @@ public class PendulumShellView extends View {
                 break;
             }
 
+            case RESET_CONFIRM:
+                // Visual menu_ok_ng.png has OK (YES = index 1) on top row and NG (NO = index 0) on bottom row!
+                engine.selectMenuRowDirectly(ly < 48f ? 1 : 0);
+                break;
+
             case HEAL_SELECT:
-                if (outsideCenterBand) {
-                    engine.pressC();
-                } else {
-                    engine.selectMenuRowDirectly(ly < 46f ? 0 : 1);
-                }
+                engine.selectMenuRowDirectly(ly < 48f ? 0 : 1);
                 break;
 
             case STATS_VIEW:
-                if (outsideCenterBand) {
-                    engine.pressC();
-                } else if (lx < 32f) {
+                if (lx < 32f) {
                     engine.stepBackward();
                 } else {
                     engine.pressA();
@@ -444,13 +363,9 @@ public class PendulumShellView extends View {
             case ALBUM_LIST:
             case EGG_SELECT:
             case SIM_PARTNER_SELECT:
-                if (outsideCenterBand) {
-                    engine.pressC();
-                } else if (lx >= 56f) {
-                    // Tapped '+' arrow / number on right -> cycle next!
+                if (lx >= 52f) {
                     engine.pressA();
                 } else {
-                    // Tapped monster / egg on left -> Confirm (Cut-In / Hatch / Fight)!
                     engine.pressB();
                 }
                 break;
@@ -460,25 +375,17 @@ public class PendulumShellView extends View {
                 break;
 
             case QUEST_SELECT:
-                if (outsideCenterBand) {
-                    engine.pressC();
-                } else if (lx >= 64f) {
-                    // Tapped '+' right arrow -> Next Stage!
+                if (lx >= 62f) {
                     engine.pressA();
                 } else if (lx <= 24f) {
-                    // Tapped left edge -> Previous Stage!
                     engine.stepBackward();
                 } else {
-                    // Tapped center "STAGE X" -> Launch Stage!
                     engine.pressB();
                 }
                 break;
 
             case CODE_ENTRY:
-                if (outsideCenterBand) {
-                    engine.pressC();
-                } else if (ly >= 53f) {
-                    // Tapped "OK" button
+                if (ly >= 53f) {
                     engine.codeCursor = 3;
                     engine.pressB();
                 } else {
@@ -493,11 +400,7 @@ public class PendulumShellView extends View {
                 break;
 
             case ENCOUNTER_ALERT:
-                if (outsideCenterBand) {
-                    engine.pressC();
-                } else {
-                    engine.pressB(); // Tap monster/alert to fight!
-                }
+                engine.pressB();
                 break;
 
             default:
