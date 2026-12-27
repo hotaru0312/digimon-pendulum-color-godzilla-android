@@ -24,6 +24,7 @@ public class VPetBackgroundService extends Service {
     private Handler handler;
     private boolean loopScheduled = false;
     private final PetSyncManager bgSyncResponder = new PetSyncManager();
+    private final BluetoothSyncManager bgBtServer = new BluetoothSyncManager();
 
     private final Runnable tickRunnable = new Runnable() {
         @Override
@@ -90,7 +91,7 @@ public class VPetBackgroundService extends Service {
         // (while in foreground, MainActivity owns the responder ports cleanly without EADDRINUSE).
         if (!followPhone && !VPetEngine.foregroundActive && headlessEngine != null) {
             bgSyncResponder.stopWatchAlertListener();
-            bgSyncResponder.startMasterResponder(new PetSyncManager.MasterStateProvider() {
+            PetSyncManager.MasterStateProvider provider = new PetSyncManager.MasterStateProvider() {
                 @Override
                 public String getSaveJson() {
                     return getSharedPreferences(VPetEngine.PREFS_NAME, Context.MODE_PRIVATE)
@@ -115,9 +116,12 @@ public class VPetBackgroundService extends Service {
                         }
                     }
                 }
-            });
+            };
+            bgSyncResponder.startMasterResponder(provider);
+            bgBtServer.startServer(this, provider);
         } else {
             bgSyncResponder.stopMasterResponder();
+            bgBtServer.stopServer();
             bgSyncResponder.startWatchAlertListener(this);
         }
 
@@ -153,6 +157,7 @@ public class VPetBackgroundService extends Service {
         }
         if (VPetEngine.isFollowPhoneRole(this)) {
             bgSyncResponder.stopMasterResponder();
+            bgBtServer.stopServer();
             return;
         }
         VPetEngine.BgTickReport rep = headlessEngine.tickBackgroundSimulation();
@@ -175,6 +180,7 @@ public class VPetBackgroundService extends Service {
     @Override
     public void onDestroy() {
         bgSyncResponder.stopMasterResponder();
+        bgBtServer.stopServer();
         bgSyncResponder.stopWatchAlertListener();
         if (handler != null) {
             handler.removeCallbacks(tickRunnable);

@@ -52,13 +52,14 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
     private boolean evoPanelCollapsed = false;
     private String lastEvoSig = "";
     private final PetSyncManager syncManager = new PetSyncManager();
+    private final BluetoothSyncManager btSyncManager = new BluetoothSyncManager();
     private AlertDialog activeSyncDialog;
     private final android.os.Handler uiHandler = new android.os.Handler(android.os.Looper.getMainLooper());
     private volatile String pendingPushJson = null;
     private final Runnable debouncedPushRunnable = () -> {
         final String json = pendingPushJson;
         if (json == null || !VPetEngine.isFollowPhoneRole(MainActivity.this)) return;
-        syncManager.pushToMasterOnce(json, 3500L, new PetSyncManager.SyncCallback() {
+        PetSyncManager.SyncCallback doneCb = new PetSyncManager.SyncCallback() {
             @Override public void onStatus(String message) {}
             @Override public void onAlreadyUpToDate(String peerName) {}
             @Override public void onSaveReceived(String peerName, String summary, String saveJson, long peerSavedMs) {}
@@ -67,7 +68,24 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
                 VPetEngine.setWatchDirty(MainActivity.this, false);
             }
             @Override public void onError(String message) {}
-        });
+        };
+        if (BluetoothSyncManager.isBluetoothReady(MainActivity.this)) {
+            btSyncManager.pushToMaster(MainActivity.this, json, new PetSyncManager.SyncCallback() {
+                @Override public void onStatus(String message) {}
+                @Override public void onAlreadyUpToDate(String peerName) {}
+                @Override public void onSaveReceived(String peerName, String summary, String saveJson, long peerSavedMs) {}
+                @Override
+                public void onSentSuccess(String peerName) {
+                    VPetEngine.setWatchDirty(MainActivity.this, false);
+                }
+                @Override
+                public void onError(String message) {
+                    syncManager.pushToMasterOnce(json, 3500L, doneCb);
+                }
+            });
+        } else {
+            syncManager.pushToMasterOnce(json, 3500L, doneCb);
+        }
     };
     private SensorManager sensorManager;
     private Sensor accelerometer;
@@ -88,10 +106,17 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
         applyImmersiveFullscreen();
 
         VPetNotificationHelper.ensureChannels(this);
-        if (Build.VERSION.SDK_INT >= 33) {
-            if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-                requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_POST_NOTIFICATIONS);
-            }
+        java.util.List<String> perms = new java.util.ArrayList<>();
+        if (Build.VERSION.SDK_INT >= 33
+            && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+            perms.add(Manifest.permission.POST_NOTIFICATIONS);
+        }
+        if (Build.VERSION.SDK_INT >= 31
+            && checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+            perms.add(Manifest.permission.BLUETOOTH_CONNECT);
+        }
+        if (!perms.isEmpty()) {
+            requestPermissions(perms.toArray(new String[0]), REQ_POST_NOTIFICATIONS);
         }
 
         VPetEngine.foregroundActive = true;
@@ -646,7 +671,7 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
 
         Context ctx = new ContextThemeWrapper(this, android.R.style.Theme_DeviceDefault_Dialog_Alert);
         activeSyncDialog = new AlertDialog.Builder(ctx)
-            .setTitle("超數碼暴龍合集 • 同步與備份\n角色：" + roleText + "\n" + summary + " (" + ip + ")")
+            .setTitle("超數碼暴龍合集 • 同步與備份\n角色：" + roleText + "\n" + summary + "\n" + BluetoothSyncManager.getStatusText(this) + " | Wi-Fi: " + ip)
             .setItems(options, (d, which) -> {
                 if (which == 0) {
                     showNotifyTargetDialog();
@@ -718,8 +743,8 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
             Toast.makeText(this, "讀取存檔失敗：" + e.getMessage(), Toast.LENGTH_SHORT).show();
             return;
         }
-        Toast.makeText(this, "正在傳送最新進度返手機主體...", Toast.LENGTH_SHORT).show();
-        syncManager.pushToMasterOnce(json, 6000L, new PetSyncManager.SyncCallback() {
+        Toast.makeText(this, "正在傳送最新進度返手機主體（藍牙／Wi-Fi）...", Toast.LENGTH_SHORT).show();
+        PetSyncManager.SyncCallback wifiCb = new PetSyncManager.SyncCallback() {
             @Override public void onStatus(String message) {}
             @Override public void onAlreadyUpToDate(String peerName) {}
             @Override public void onSaveReceived(String peerName, String summary, String saveJson, long peerSavedMs) {}
@@ -733,7 +758,25 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
                 VPetEngine.setWatchDirty(MainActivity.this, true);
                 runOnUiThread(() -> Toast.makeText(MainActivity.this, message, Toast.LENGTH_LONG).show());
             }
-        });
+        };
+        if (BluetoothSyncManager.isBluetoothReady(this)) {
+            btSyncManager.pushToMaster(this, json, new PetSyncManager.SyncCallback() {
+                @Override public void onStatus(String message) {}
+                @Override public void onAlreadyUpToDate(String peerName) {}
+                @Override public void onSaveReceived(String peerName, String summary, String saveJson, long peerSavedMs) {}
+                @Override
+                public void onSentSuccess(String peerName) {
+                    VPetEngine.setWatchDirty(MainActivity.this, false);
+                    runOnUiThread(() -> Toast.makeText(MainActivity.this, "已成功透過藍牙傳送返 " + peerName + "！", Toast.LENGTH_LONG).show());
+                }
+                @Override
+                public void onError(String message) {
+                    syncManager.pushToMasterOnce(json, 6000L, wifiCb);
+                }
+            });
+        } else {
+            syncManager.pushToMasterOnce(json, 6000L, wifiCb);
+        }
     }
 
     private void restartMasterIfNeeded() {
@@ -744,7 +787,7 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
 
     private void startPhoneMasterResponder() {
         if (engine == null || VPetEngine.isFollowPhoneRole(this)) return;
-        syncManager.startMasterResponder(new PetSyncManager.MasterStateProvider() {
+        PetSyncManager.MasterStateProvider provider = new PetSyncManager.MasterStateProvider() {
             @Override
             public String getSaveJson() {
                 try {
@@ -772,7 +815,9 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
                     }
                 });
             }
-        });
+        };
+        syncManager.startMasterResponder(provider);
+        btSyncManager.startServer(this, provider);
     }
 
     private void autoPullFromPhoneMaster(boolean showFeedback) {
@@ -784,9 +829,9 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
                 .getString(VPetEngine.KEY_SAVE, null);
             if (json != null && !json.isEmpty()) {
                 if (showFeedback) {
-                    Toast.makeText(this, "正在將手錶進度同步返手機主體...", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "正在將手錶進度同步返手機主體（藍牙／Wi-Fi）...", Toast.LENGTH_SHORT).show();
                 }
-                syncManager.pushToMasterOnce(json, showFeedback ? 6000L : 3500L, new PetSyncManager.SyncCallback() {
+                PetSyncManager.SyncCallback wifiPushCb = new PetSyncManager.SyncCallback() {
                     @Override public void onStatus(String message) {}
                     @Override public void onAlreadyUpToDate(String peerName) {}
                     @Override public void onSaveReceived(String peerName, String summary, String saveJson, long peerSavedMs) {}
@@ -803,23 +848,37 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
                             runOnUiThread(() -> Toast.makeText(MainActivity.this, message, Toast.LENGTH_SHORT).show());
                         }
                     }
-                });
+                };
+                if (BluetoothSyncManager.isBluetoothReady(this)) {
+                    btSyncManager.pushToMaster(this, json, new PetSyncManager.SyncCallback() {
+                        @Override public void onStatus(String message) {}
+                        @Override public void onAlreadyUpToDate(String peerName) {}
+                        @Override public void onSaveReceived(String peerName, String summary, String saveJson, long peerSavedMs) {}
+                        @Override
+                        public void onSentSuccess(String peerName) {
+                            VPetEngine.setWatchDirty(MainActivity.this, false);
+                            if (showFeedback) {
+                                runOnUiThread(() -> Toast.makeText(MainActivity.this, "已將手錶最新進度同步返 " + peerName + "！", Toast.LENGTH_SHORT).show());
+                            }
+                        }
+                        @Override
+                        public void onError(String message) {
+                            syncManager.pushToMasterOnce(json, showFeedback ? 6000L : 3500L, wifiPushCb);
+                        }
+                    });
+                } else {
+                    syncManager.pushToMasterOnce(json, showFeedback ? 6000L : 3500L, wifiPushCb);
+                }
                 return;
             }
         }
         if (showFeedback) {
-            Toast.makeText(this, "正在由手機主體同步...", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "正在由手機主體同步（藍牙／Wi-Fi）...", Toast.LENGTH_SHORT).show();
         }
-        syncManager.pullFromMasterOnce(showFeedback ? 6000L : 3500L, new PetSyncManager.SyncCallback() {
-            @Override
-            public void onStatus(String message) {}
-
-            @Override
-            public void onSentSuccess(String peerName) {}
-
-            @Override
-            public void onAlreadyUpToDate(String peerName) {}
-
+        PetSyncManager.SyncCallback wifiPullCb = new PetSyncManager.SyncCallback() {
+            @Override public void onStatus(String message) {}
+            @Override public void onSentSuccess(String peerName) {}
+            @Override public void onAlreadyUpToDate(String peerName) {}
             @Override
             public void onSaveReceived(String peerName, String summary, String saveJson, long peerSavedMs) {
                 runOnUiThread(() -> {
@@ -830,14 +889,36 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
                     }
                 });
             }
-
             @Override
             public void onError(String message) {
                 if (showFeedback) {
                     runOnUiThread(() -> Toast.makeText(MainActivity.this, message, Toast.LENGTH_SHORT).show());
                 }
             }
-        });
+        };
+        if (BluetoothSyncManager.isBluetoothReady(this)) {
+            btSyncManager.pullFromMaster(this, new PetSyncManager.SyncCallback() {
+                @Override public void onStatus(String message) {}
+                @Override public void onSentSuccess(String peerName) {}
+                @Override public void onAlreadyUpToDate(String peerName) {}
+                @Override
+                public void onSaveReceived(String peerName, String summary, String saveJson, long peerSavedMs) {
+                    runOnUiThread(() -> {
+                        boolean ok = engine.applySyncedSave(saveJson);
+                        if (shellView != null) shellView.invalidate();
+                        if (ok && showFeedback) {
+                            Toast.makeText(MainActivity.this, "已透過藍牙同步：" + summary, Toast.LENGTH_SHORT).show();
+                        }
+                    });
+                }
+                @Override
+                public void onError(String message) {
+                    syncManager.pullFromMasterOnce(showFeedback ? 6000L : 3500L, wifiPullCb);
+                }
+            });
+        } else {
+            syncManager.pullFromMasterOnce(showFeedback ? 6000L : 3500L, wifiPullCb);
+        }
     }
 
     private void startSyncFlow(int choice) {
@@ -966,6 +1047,7 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
         VPetNotificationHelper.clearCareAlerts(this);
         if (VPetEngine.isFollowPhoneRole(this)) {
             syncManager.stopMasterResponder();
+            btSyncManager.stopServer();
             autoPullFromPhoneMaster(false);
         } else {
             startPhoneMasterResponder();
@@ -988,6 +1070,7 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
         engine.prongLink.stopSession();
         syncManager.cancel();
         syncManager.stopMasterResponder();
+        btSyncManager.stopServer();
         dismissActiveSyncDialog();
         engine.saveNowInternal(false);
         VPetEngine.foregroundActive = false;
@@ -1001,6 +1084,7 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
         engine.prongLink.stopSession();
         syncManager.cancel();
         syncManager.stopMasterResponder();
+        btSyncManager.stopServer();
         dismissActiveSyncDialog();
         engine.saveNowInternal(false);
         VPetEngine.foregroundActive = false;
