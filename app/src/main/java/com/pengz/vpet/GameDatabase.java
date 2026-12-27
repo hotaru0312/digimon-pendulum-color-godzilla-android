@@ -31,6 +31,8 @@ public class GameDatabase {
         public int maxCond = -1;
         public int minEffort = -1;
         public int maxEffort = -1;
+        public int minTraining = -1;
+        public int maxTraining = -1;
         public Boolean slot6 = null;
     }
 
@@ -108,6 +110,8 @@ public class GameDatabase {
     public final List<String> memcOrder = new ArrayList<>();
     public final List<String> swacOrder = new ArrayList<>();
     public final List<String> tbrcOrder = new ArrayList<>();
+    public final List<String> cwacOrder = new ArrayList<>();
+    public final List<String> asecOrder = new ArrayList<>();
     public final Map<String, MonsterDef> monsters = new LinkedHashMap<>();
     public final Map<Integer, MonsterDef> byLibraryNumber = new HashMap<>();
     public final Map<String, Map<String, String>> jogressMatrix = new HashMap<>();
@@ -121,6 +125,8 @@ public class GameDatabase {
     public final List<QuestStage> memcQuests = new ArrayList<>();
     public final List<QuestStage> swacQuests = new ArrayList<>();
     public final List<QuestStage> tbrcQuests = new ArrayList<>();
+    public final List<QuestStage> cwacQuests = new ArrayList<>();
+    public final List<QuestStage> asecQuests = new ArrayList<>();
     public final List<List<String>> encounterTimes = new ArrayList<>();
     public final List<List<String>> encounterOpponents = new ArrayList<>();
     public final List<BackgroundDef> backgrounds = new ArrayList<>();
@@ -192,6 +198,8 @@ public class GameDatabase {
                             r.maxCond = rObj.optInt("maxCond", -1);
                             r.minEffort = rObj.optInt("minEffort", -1);
                             r.maxEffort = rObj.optInt("maxEffort", -1);
+                            r.minTraining = rObj.optInt("minTraining", -1);
+                            r.maxTraining = rObj.optInt("maxTraining", -1);
                             if (rObj.has("slot6")) r.slot6 = rObj.getBoolean("slot6");
                             grp.rules.add(r);
                         }
@@ -239,6 +247,14 @@ public class GameDatabase {
             JSONArray tbrOrdArr = root.optJSONArray("tbrcOrder");
             if (tbrOrdArr != null) {
                 for (int i = 0; i < tbrOrdArr.length(); i++) tbrcOrder.add(tbrOrdArr.getString(i));
+            }
+            JSONArray cwaOrdArr = root.optJSONArray("cwacOrder");
+            if (cwaOrdArr != null) {
+                for (int i = 0; i < cwaOrdArr.length(); i++) cwacOrder.add(cwaOrdArr.getString(i));
+            }
+            JSONArray aseOrdArr = root.optJSONArray("asecOrder");
+            if (aseOrdArr != null) {
+                for (int i = 0; i < aseOrdArr.length(); i++) asecOrder.add(aseOrdArr.getString(i));
             }
 
             JSONObject jmObj = root.getJSONObject("jogressMatrix");
@@ -300,6 +316,10 @@ public class GameDatabase {
             if (swaqArr != null) parseQuestArray(swaqArr, swacQuests);
             JSONArray tbrqArr = root.optJSONArray("tbrcQuests");
             if (tbrqArr != null) parseQuestArray(tbrqArr, tbrcQuests);
+            JSONArray cwaqArr = root.optJSONArray("cwacQuests");
+            if (cwaqArr != null) parseQuestArray(cwaqArr, cwacQuests);
+            JSONArray aseqArr = root.optJSONArray("asecQuests");
+            if (aseqArr != null) parseQuestArray(aseqArr, asecQuests);
 
             JSONArray etArr = root.getJSONArray("encounterTimes");
             for (int i = 0; i < etArr.length(); i++) {
@@ -366,7 +386,8 @@ public class GameDatabase {
         if (d != null) return !"gz".equals(d.version);
         return slug.startsWith("vb_") || slug.startsWith("nsp_") || slug.startsWith("dsa_")
             || slug.startsWith("nso_") || slug.startsWith("wgu_") || slug.startsWith("mem_")
-            || slug.startsWith("swa_") || slug.startsWith("tbr_");
+            || slug.startsWith("swa_") || slug.startsWith("tbr_")
+            || slug.startsWith("cwa_") || slug.startsWith("ase_");
     }
 
     public List<QuestStage> getQuestsForVersion(String version) {
@@ -378,6 +399,8 @@ public class GameDatabase {
         if ("memc".equals(version) && !memcQuests.isEmpty()) return memcQuests;
         if ("swac".equals(version) && !swacQuests.isEmpty()) return swacQuests;
         if ("tbrc".equals(version) && !tbrcQuests.isEmpty()) return tbrcQuests;
+        if ("cwac".equals(version) && !cwacQuests.isEmpty()) return cwacQuests;
+        if ("asec".equals(version) && !asecQuests.isEmpty()) return asecQuests;
         return quests;
     }
 

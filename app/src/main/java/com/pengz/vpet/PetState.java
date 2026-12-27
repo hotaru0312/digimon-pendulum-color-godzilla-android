@@ -64,6 +64,7 @@ public class PetState {
 
         // Training & Encounter counters
         public int trainingCountTotal = 0;
+        public int stageTrainings = 0; // 0..16 (FULL), resets on evolution (PenC 8/9)
         public int encounterPointer = 0;
 
         // Dying / dead state
@@ -124,6 +125,7 @@ public class PetState {
             o.put("strengthTimerSeconds", strengthTimerSeconds);
             o.put("poopTimerSeconds", poopTimerSeconds);
             o.put("trainingCountTotal", trainingCountTotal);
+            o.put("stageTrainings", stageTrainings);
             o.put("encounterPointer", encounterPointer);
             o.put("dying", dying);
             o.put("dyingSecondsLeft", (double) dyingSecondsLeft);
@@ -183,6 +185,7 @@ public class PetState {
             m.strengthTimerSeconds = o.optLong("strengthTimerSeconds", 0);
             m.poopTimerSeconds = o.optLong("poopTimerSeconds", 0);
             m.trainingCountTotal = o.optInt("trainingCountTotal", 0);
+            m.stageTrainings = o.optInt("stageTrainings", 0);
             m.encounterPointer = o.optInt("encounterPointer", 0);
             m.dying = o.optBoolean("dying", false);
             m.dyingSecondsLeft = (float) o.optDouble("dyingSecondsLeft", 0);
@@ -240,6 +243,8 @@ public class PetState {
     public int highestMemcQuestCleared = 0; // 0..10
     public int highestSwacQuestCleared = 0; // 0..10
     public int highestTbrcQuestCleared = 0; // 0..10
+    public int highestCwacQuestCleared = 0; // 0..10
+    public int highestAsecQuestCleared = 0; // 0..10
     public boolean vbucSlot6Unlocked = false;
     public boolean nspSlot6Unlocked = false;
     public boolean dsaSlot6Unlocked = false;
@@ -248,6 +253,8 @@ public class PetState {
     public boolean memSlot6Unlocked = false;
     public boolean swaSlot6Unlocked = false;
     public boolean tbrSlot6Unlocked = false;
+    public boolean cwaSlot6Unlocked = false;
+    public boolean aseSlot6Unlocked = false;
     public int connectionWinsTotal = 0;
     public int nonIliadConnectionBattles = 0;
 
@@ -276,6 +283,8 @@ public class PetState {
         unlockedBackgroundIds.add("mem_field");
         unlockedBackgroundIds.add("swa_field");
         unlockedBackgroundIds.add("tbr_field");
+        unlockedBackgroundIds.add("cwa_field");
+        unlockedBackgroundIds.add("ase_field");
     }
 
     public JSONObject toJson() throws Exception {
@@ -303,6 +312,8 @@ public class PetState {
         root.put("highestMemcQuestCleared", highestMemcQuestCleared);
         root.put("highestSwacQuestCleared", highestSwacQuestCleared);
         root.put("highestTbrcQuestCleared", highestTbrcQuestCleared);
+        root.put("highestCwacQuestCleared", highestCwacQuestCleared);
+        root.put("highestAsecQuestCleared", highestAsecQuestCleared);
         root.put("vbucSlot6Unlocked", vbucSlot6Unlocked);
         root.put("nspSlot6Unlocked", nspSlot6Unlocked);
         root.put("dsaSlot6Unlocked", dsaSlot6Unlocked);
@@ -311,6 +322,8 @@ public class PetState {
         root.put("memSlot6Unlocked", memSlot6Unlocked);
         root.put("swaSlot6Unlocked", swaSlot6Unlocked);
         root.put("tbrSlot6Unlocked", tbrSlot6Unlocked);
+        root.put("cwaSlot6Unlocked", cwaSlot6Unlocked);
+        root.put("aseSlot6Unlocked", aseSlot6Unlocked);
         root.put("connectionWinsTotal", connectionWinsTotal);
         root.put("nonIliadConnectionBattles", nonIliadConnectionBattles);
         root.put("selectedBackgroundId", selectedBackgroundId);
@@ -351,6 +364,8 @@ public class PetState {
         st.unlockedBackgroundIds.add("mem_field");
         st.unlockedBackgroundIds.add("swa_field");
         st.unlockedBackgroundIds.add("tbr_field");
+        st.unlockedBackgroundIds.add("cwa_field");
+        st.unlockedBackgroundIds.add("ase_field");
 
         st.ghidorahEggUnlocked = root.optBoolean("ghidorahEggUnlocked", false);
         st.omegaObtained = root.optBoolean("omegaObtained", false);
@@ -363,6 +378,8 @@ public class PetState {
         st.highestMemcQuestCleared = root.optInt("highestMemcQuestCleared", 0);
         st.highestSwacQuestCleared = root.optInt("highestSwacQuestCleared", 0);
         st.highestTbrcQuestCleared = root.optInt("highestTbrcQuestCleared", 0);
+        st.highestCwacQuestCleared = root.optInt("highestCwacQuestCleared", 0);
+        st.highestAsecQuestCleared = root.optInt("highestAsecQuestCleared", 0);
         st.vbucSlot6Unlocked = root.optBoolean("vbucSlot6Unlocked", false);
         st.nspSlot6Unlocked = root.optBoolean("nspSlot6Unlocked", false);
         st.dsaSlot6Unlocked = root.optBoolean("dsaSlot6Unlocked", false);
@@ -371,6 +388,8 @@ public class PetState {
         st.memSlot6Unlocked = root.optBoolean("memSlot6Unlocked", false);
         st.swaSlot6Unlocked = root.optBoolean("swaSlot6Unlocked", false);
         st.tbrSlot6Unlocked = root.optBoolean("tbrSlot6Unlocked", false);
+        st.cwaSlot6Unlocked = root.optBoolean("cwaSlot6Unlocked", false);
+        st.aseSlot6Unlocked = root.optBoolean("aseSlot6Unlocked", false);
         st.connectionWinsTotal = root.optInt("connectionWinsTotal", 0);
         st.nonIliadConnectionBattles = root.optInt("nonIliadConnectionBattles", 0);
         st.selectedBackgroundId = root.optString("selectedBackgroundId", "gcell_1");

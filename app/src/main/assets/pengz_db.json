@@ -316,7 +316,80 @@
     "tbr_tengu",
     "tbr_arie",
     "tbr_yukina",
-    "tbr_enma"
+    "tbr_enma",
+    "cwa_moku",
+    "cwa_sun",
+    "cwa_corona",
+    "cwa_elec",
+    "cwa_snake",
+    "cwa_fira",
+    "cwa_aegio",
+    "cwa_blimp",
+    "cwa_coela",
+    "cwa_viper",
+    "cwa_tylo",
+    "cwa_garuru_b",
+    "cwa_ogre",
+    "cwa_flare",
+    "cwa_aegiochus",
+    "cwa_aegiochus_b",
+    "cwa_aegiochus_g",
+    "cwa_aegiochus_d",
+    "cwa_aegiochus_h",
+    "cwa_masterblimp",
+    "cwa_skullseadra",
+    "cwa_ambro",
+    "cwa_shark",
+    "cwa_weregaruru_b",
+    "cwa_digitama",
+    "cwa_apollo",
+    "cwa_apollo_w",
+    "cwa_jupiter",
+    "cwa_jupiter_w",
+    "cwa_vulcanus",
+    "cwa_kingwha",
+    "cwa_bacchus",
+    "cwa_bacchus_d",
+    "cwa_neptune",
+    "cwa_mercury",
+    "cwa_tita",
+    "cwa_gracenova",
+    "cwa_titaskullbaluchi",
+    "ase_rele",
+    "ase_moon",
+    "ase_bear",
+    "ase_luna",
+    "ase_cawca",
+    "ase_gryz",
+    "ase_darc",
+    "ase_lekis",
+    "ase_kiwi",
+    "ase_corvus",
+    "ase_coatl",
+    "ase_cental",
+    "ase_dober",
+    "ase_greatgryz",
+    "ase_lumina",
+    "ase_cresce",
+    "ase_siren",
+    "ase_panopte",
+    "ase_lamia",
+    "ase_enbarr",
+    "ase_cerberu",
+    "ase_cerberu_w",
+    "ase_mars",
+    "ase_venus",
+    "ase_diana",
+    "ase_ceres",
+    "ase_ceres_m",
+    "ase_juno",
+    "ase_juno_h",
+    "ase_minerva",
+    "ase_merva",
+    "ase_dullaha",
+    "ase_pluto",
+    "ase_gracenova",
+    "ase_zombiepluto"
   ],
   "monsters": {
     "bota": {
@@ -13618,6 +13691,2769 @@
       "opponentGroup": 65535,
       "isGMon": false,
       "naturalEvos": []
+    },
+    "cwa_moku": {
+      "id": "cwa_00",
+      "slug": "cwa_moku",
+      "rawSlug": "moku",
+      "name": "Mokumon",
+      "nameZh": "Mokumon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "I",
+      "attribute": "Free",
+      "power": 0,
+      "minWeight": 5,
+      "sleepTime": "0:00",
+      "dp": 0,
+      "heartLossMinutes": 3,
+      "conditionHearts": 5,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 1,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "cwa_sun": {
+      "id": "cwa_01",
+      "slug": "cwa_sun",
+      "rawSlug": "sun",
+      "name": "Sunmon",
+      "nameZh": "Sunmon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "II",
+      "attribute": "Free",
+      "power": 0,
+      "minWeight": 8,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 30,
+      "conditionHearts": 5,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 2,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "cwa_corona",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "4-5 Mood, 12+ Training",
+              "minCond": 4,
+              "maxCond": 5,
+              "minTraining": 12,
+              "maxTraining": 16
+            }
+          ]
+        },
+        {
+          "target": "cwa_snake",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "4-5 Mood, 0-11 Training",
+              "minCond": 4,
+              "maxCond": 5,
+              "minTraining": 0,
+              "maxTraining": 11
+            }
+          ]
+        },
+        {
+          "target": "cwa_elec",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0-3 Mood",
+              "minCond": 0,
+              "maxCond": 3
+            }
+          ]
+        }
+      ]
+    },
+    "cwa_corona": {
+      "id": "cwa_02",
+      "slug": "cwa_corona",
+      "rawSlug": "corona",
+      "name": "Coronamon",
+      "nameZh": "Coronamon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "III",
+      "attribute": "Vaccine",
+      "power": 15,
+      "minWeight": 15,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 3,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "cwa_fira",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "4-5 Mood, 16 Training",
+              "minCond": 4,
+              "maxCond": 5,
+              "minTraining": 16,
+              "maxTraining": 16
+            }
+          ]
+        },
+        {
+          "target": "cwa_garuru_b",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "4-5 Mood, 0-15 Training",
+              "minCond": 4,
+              "maxCond": 5,
+              "minTraining": 0,
+              "maxTraining": 15
+            }
+          ]
+        },
+        {
+          "target": "cwa_ogre",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0-3 Mood, 8+ Training",
+              "minCond": 0,
+              "maxCond": 3,
+              "minTraining": 8,
+              "maxTraining": 16
+            }
+          ]
+        },
+        {
+          "target": "cwa_blimp",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0-3 Mood, 0-7 Training",
+              "minCond": 0,
+              "maxCond": 3,
+              "minTraining": 0,
+              "maxTraining": 7
+            }
+          ]
+        }
+      ]
+    },
+    "cwa_elec": {
+      "id": "cwa_03",
+      "slug": "cwa_elec",
+      "rawSlug": "elec",
+      "name": "Elecmon",
+      "nameZh": "Elecmon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "III",
+      "attribute": "Data",
+      "power": 10,
+      "minWeight": 10,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 4,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "cwa_aegio",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "4-5 Mood, 12+ Training",
+              "minCond": 4,
+              "maxCond": 5,
+              "minTraining": 12,
+              "maxTraining": 16
+            }
+          ]
+        },
+        {
+          "target": "cwa_coela",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "4-5 Mood, 0-11 Training",
+              "minCond": 4,
+              "maxCond": 5,
+              "minTraining": 0,
+              "maxTraining": 11
+            }
+          ]
+        },
+        {
+          "target": "cwa_garuru_b",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0-3 Mood, 8+ Training",
+              "minCond": 0,
+              "maxCond": 3,
+              "minTraining": 8,
+              "maxTraining": 16
+            }
+          ]
+        },
+        {
+          "target": "cwa_tylo",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0-3 Mood, 0-7 Training",
+              "minCond": 0,
+              "maxCond": 3,
+              "minTraining": 0,
+              "maxTraining": 7
+            }
+          ]
+        }
+      ]
+    },
+    "cwa_snake": {
+      "id": "cwa_04",
+      "slug": "cwa_snake",
+      "rawSlug": "snake",
+      "name": "Snakemon",
+      "nameZh": "Snakemon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "III",
+      "attribute": "Virus",
+      "power": 20,
+      "minWeight": 15,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 40,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 5,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "cwa_viper",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "3-5 Mood, 8+ Training",
+              "minCond": 3,
+              "maxCond": 5,
+              "minTraining": 8,
+              "maxTraining": 16
+            }
+          ]
+        },
+        {
+          "target": "cwa_blimp",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "3-5 Mood, 0-7 Training",
+              "minCond": 3,
+              "maxCond": 5,
+              "minTraining": 0,
+              "maxTraining": 7
+            }
+          ]
+        },
+        {
+          "target": "cwa_tylo",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0-2 Mood, 4+ Training",
+              "minCond": 0,
+              "maxCond": 2,
+              "minTraining": 4,
+              "maxTraining": 16
+            }
+          ]
+        },
+        {
+          "target": "cwa_ogre",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0-2 Mood, 0-3 Training",
+              "minCond": 0,
+              "maxCond": 2,
+              "minTraining": 0,
+              "maxTraining": 3
+            }
+          ]
+        }
+      ]
+    },
+    "cwa_fira": {
+      "id": "cwa_05",
+      "slug": "cwa_fira",
+      "rawSlug": "fira",
+      "name": "Firamon",
+      "nameZh": "Firamon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "IV",
+      "attribute": "Vaccine",
+      "power": 40,
+      "minWeight": 20,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 6,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "cwa_flare",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "3-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 3,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "cwa_aegio": {
+      "id": "cwa_06",
+      "slug": "cwa_aegio",
+      "rawSlug": "aegio",
+      "name": "Aegiomon",
+      "nameZh": "Aegiomon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "IV",
+      "attribute": "Vaccine",
+      "power": 56,
+      "minWeight": 18,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 7,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "cwa_aegiochus",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "3-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 3,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "cwa_blimp": {
+      "id": "cwa_07",
+      "slug": "cwa_blimp",
+      "rawSlug": "blimp",
+      "name": "Blimpmon",
+      "nameZh": "Blimpmon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "IV",
+      "attribute": "Data",
+      "power": 52,
+      "minWeight": 20,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 8,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "cwa_masterblimp",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "2-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 2,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "cwa_coela": {
+      "id": "cwa_08",
+      "slug": "cwa_coela",
+      "rawSlug": "coela",
+      "name": "Coelamon",
+      "nameZh": "Coelamon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "IV",
+      "attribute": "Data",
+      "power": 36,
+      "minWeight": 15,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 9,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "cwa_viper": {
+      "id": "cwa_09",
+      "slug": "cwa_viper",
+      "rawSlug": "viper",
+      "name": "Vipermon",
+      "nameZh": "Vipermon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "IV",
+      "attribute": "Virus",
+      "power": 60,
+      "minWeight": 20,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 10,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "cwa_ambro",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "2-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 2,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "cwa_tylo": {
+      "id": "cwa_10",
+      "slug": "cwa_tylo",
+      "rawSlug": "tylo",
+      "name": "Tylomon",
+      "nameZh": "Tylomon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "IV",
+      "attribute": "Free",
+      "power": 48,
+      "minWeight": 15,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 11,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "cwa_shark",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "2-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 2,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "cwa_garuru_b": {
+      "id": "cwa_11",
+      "slug": "cwa_garuru_b",
+      "rawSlug": "garuru_b",
+      "name": "Garurumon (Black)",
+      "nameZh": "Garurumon (Black)",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "IV",
+      "attribute": "Virus",
+      "power": 32,
+      "minWeight": 18,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 12,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "cwa_weregaruru_b",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "3-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 3,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "cwa_ogre": {
+      "id": "cwa_12",
+      "slug": "cwa_ogre",
+      "rawSlug": "ogre",
+      "name": "Ogremon",
+      "nameZh": "Ogremon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "IV",
+      "attribute": "Virus",
+      "power": 44,
+      "minWeight": 20,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 13,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "cwa_digitama",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "3-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 3,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "cwa_flare": {
+      "id": "cwa_13",
+      "slug": "cwa_flare",
+      "rawSlug": "flare",
+      "name": "Flaremon",
+      "nameZh": "Flaremon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "V",
+      "attribute": "Vaccine",
+      "power": 92,
+      "minWeight": 25,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 14,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "cwa_apollo",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "2-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 2,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "cwa_aegiochus": {
+      "id": "cwa_14",
+      "slug": "cwa_aegiochus",
+      "rawSlug": "aegiochus",
+      "name": "Aegiochusmon",
+      "nameZh": "Aegiochusmon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "V",
+      "attribute": "Vaccine",
+      "power": 110,
+      "minWeight": 20,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 15,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "cwa_jupiter",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "3-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 3,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "cwa_aegiochus_b",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "Crystal Shift: Lose -> Win = 25%"
+            },
+            {
+              "type": "timer",
+              "raw": "Crystal Shift: Win -> Lose = 20%"
+            },
+            {
+              "type": "timer",
+              "raw": "Crystal Shift: Win -> Win = 20%"
+            }
+          ]
+        },
+        {
+          "target": "cwa_aegiochus_g",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "Crystal Shift: Lose -> Win = 25%"
+            },
+            {
+              "type": "timer",
+              "raw": "Crystal Shift: Win -> Lose = 20%"
+            },
+            {
+              "type": "timer",
+              "raw": "Crystal Shift: Win -> Win = 20%"
+            }
+          ]
+        },
+        {
+          "target": "cwa_aegiochus_d",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "Crystal Shift: Lose -> Lose = 80%"
+            },
+            {
+              "type": "timer",
+              "raw": "Crystal Shift: Win -> Lose = 10%"
+            }
+          ]
+        },
+        {
+          "target": "cwa_aegiochus_h",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "Crystal Shift: Win -> Win = 25%"
+            }
+          ]
+        }
+      ]
+    },
+    "cwa_aegiochus_b": {
+      "id": "cwa_15",
+      "slug": "cwa_aegiochus_b",
+      "rawSlug": "aegiochus_b",
+      "name": "Aegiochusmon: Blue",
+      "nameZh": "Aegiochusmon: Blue",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "III",
+      "attribute": "Vaccine",
+      "power": 110,
+      "minWeight": 5,
+      "sleepTime": "21:00",
+      "dp": 0,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 16,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "cwa_aegiochus_g": {
+      "id": "cwa_16",
+      "slug": "cwa_aegiochus_g",
+      "rawSlug": "aegiochus_g",
+      "name": "Aegiochusmon: Green",
+      "nameZh": "Aegiochusmon: Green",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "III",
+      "attribute": "Vaccine",
+      "power": 110,
+      "minWeight": 5,
+      "sleepTime": "21:00",
+      "dp": 0,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 17,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "cwa_aegiochus_d": {
+      "id": "cwa_17",
+      "slug": "cwa_aegiochus_d",
+      "rawSlug": "aegiochus_d",
+      "name": "Aegiochusmon: Dark",
+      "nameZh": "Aegiochusmon: Dark",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "III",
+      "attribute": "Vaccine",
+      "power": 110,
+      "minWeight": 5,
+      "sleepTime": "21:00",
+      "dp": 0,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 18,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "cwa_aegiochus_h": {
+      "id": "cwa_18",
+      "slug": "cwa_aegiochus_h",
+      "rawSlug": "aegiochus_h",
+      "name": "Aegiochusmon: Holy",
+      "nameZh": "Aegiochusmon: Holy",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "III",
+      "attribute": "Vaccine",
+      "power": 110,
+      "minWeight": 5,
+      "sleepTime": "21:00",
+      "dp": 0,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 19,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "cwa_masterblimp": {
+      "id": "cwa_19",
+      "slug": "cwa_masterblimp",
+      "rawSlug": "masterblimp",
+      "name": "Master Blimpmon",
+      "nameZh": "Master Blimpmon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "V",
+      "attribute": "Data",
+      "power": 100,
+      "minWeight": 28,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 16,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "cwa_vulcanus",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "2-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 2,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "cwa_skullseadra": {
+      "id": "cwa_20",
+      "slug": "cwa_skullseadra",
+      "rawSlug": "skullseadra",
+      "name": "Skull Seadramon",
+      "nameZh": "Skull Seadramon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "V",
+      "attribute": "Virus",
+      "power": 88,
+      "minWeight": 20,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 17,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "cwa_kingwha",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "3-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 3,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "cwa_ambro": {
+      "id": "cwa_21",
+      "slug": "cwa_ambro",
+      "rawSlug": "ambro",
+      "name": "Ambromon",
+      "nameZh": "Ambromon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "V",
+      "attribute": "Virus",
+      "power": 105,
+      "minWeight": 28,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 18,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "cwa_bacchus",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "3-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 3,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "cwa_shark": {
+      "id": "cwa_22",
+      "slug": "cwa_shark",
+      "rawSlug": "shark",
+      "name": "Sharkmon",
+      "nameZh": "Sharkmon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "V",
+      "attribute": "Virus",
+      "power": 96,
+      "minWeight": 25,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 19,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "cwa_neptune",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "2-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 2,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "cwa_weregaruru_b": {
+      "id": "cwa_23",
+      "slug": "cwa_weregaruru_b",
+      "rawSlug": "weregaruru_b",
+      "name": "Were Garurumon (Black)",
+      "nameZh": "Were Garurumon (Black)",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "V",
+      "attribute": "Virus",
+      "power": 80,
+      "minWeight": 25,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 20,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "cwa_mercury",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "2-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 2,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "cwa_digitama": {
+      "id": "cwa_24",
+      "slug": "cwa_digitama",
+      "rawSlug": "digitama",
+      "name": "Digitamamon",
+      "nameZh": "Digitamamon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "V",
+      "attribute": "Data",
+      "power": 84,
+      "minWeight": 28,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 21,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "cwa_tita",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "2-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 2,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "cwa_apollo": {
+      "id": "cwa_25",
+      "slug": "cwa_apollo",
+      "rawSlug": "apollo",
+      "name": "Apollomon",
+      "nameZh": "Apollomon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "VI",
+      "attribute": "Vaccine",
+      "power": 160,
+      "minWeight": 30,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 22,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "cwa_apollo_w",
+          "rules": [
+            {
+              "type": "bedhead",
+              "raw": "0-11 Training, sleep for 4 consecutive hours",
+              "minTraining": 0,
+              "maxTraining": 11
+            }
+          ]
+        }
+      ]
+    },
+    "cwa_apollo_w": {
+      "id": "cwa_26",
+      "slug": "cwa_apollo_w",
+      "rawSlug": "apollo_w",
+      "name": "Apollomon Whispered",
+      "nameZh": "Apollomon Whispered",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "VI",
+      "attribute": "Virus",
+      "power": 175,
+      "minWeight": 30,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 22,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "cwa_apollo",
+          "rules": [
+            {
+              "type": "bedhead",
+              "raw": "12+ Training, sleep for 4 consecutive hours",
+              "minTraining": 12,
+              "maxTraining": 16
+            }
+          ]
+        }
+      ]
+    },
+    "cwa_jupiter": {
+      "id": "cwa_27",
+      "slug": "cwa_jupiter",
+      "rawSlug": "jupiter",
+      "name": "Jupitermon",
+      "nameZh": "Jupitermon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "VI",
+      "attribute": "Vaccine",
+      "power": 150,
+      "minWeight": 28,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 23,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "cwa_jupiter_w",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "Mode Change"
+            }
+          ]
+        }
+      ]
+    },
+    "cwa_jupiter_w": {
+      "id": "cwa_28",
+      "slug": "cwa_jupiter_w",
+      "rawSlug": "jupiter_w",
+      "name": "Jupitermon: Wrath Mode",
+      "nameZh": "Jupitermon: Wrath Mode",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "III",
+      "attribute": "Vaccine",
+      "power": 184,
+      "minWeight": 5,
+      "sleepTime": "21:00",
+      "dp": 0,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 29,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "cwa_vulcanus": {
+      "id": "cwa_29",
+      "slug": "cwa_vulcanus",
+      "rawSlug": "vulcanus",
+      "name": "Vulcanusmon",
+      "nameZh": "Vulcanusmon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "VI",
+      "attribute": "Data",
+      "power": 180,
+      "minWeight": 28,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 24,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "cwa_kingwha": {
+      "id": "cwa_30",
+      "slug": "cwa_kingwha",
+      "rawSlug": "kingwha",
+      "name": "King Whamon",
+      "nameZh": "King Whamon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "VI",
+      "attribute": "Vaccine",
+      "power": 170,
+      "minWeight": 35,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 25,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "cwa_bacchus": {
+      "id": "cwa_31",
+      "slug": "cwa_bacchus",
+      "rawSlug": "bacchus",
+      "name": "Bacchusmon",
+      "nameZh": "Bacchusmon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "VI",
+      "attribute": "Virus",
+      "power": 145,
+      "minWeight": 35,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 26,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "cwa_bacchus_d",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "Mode Change"
+            }
+          ]
+        }
+      ]
+    },
+    "cwa_bacchus_d": {
+      "id": "cwa_32",
+      "slug": "cwa_bacchus_d",
+      "rawSlug": "bacchus_d",
+      "name": "Bacchusmon: Drunk Mode",
+      "nameZh": "Bacchusmon: Drunk Mode",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "III",
+      "attribute": "Virus",
+      "power": 188,
+      "minWeight": 5,
+      "sleepTime": "21:00",
+      "dp": 0,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 33,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "cwa_neptune": {
+      "id": "cwa_33",
+      "slug": "cwa_neptune",
+      "rawSlug": "neptune",
+      "name": "Neptunemon",
+      "nameZh": "Neptunemon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "VI",
+      "attribute": "Vaccine",
+      "power": 140,
+      "minWeight": 30,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 27,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "cwa_mercury": {
+      "id": "cwa_34",
+      "slug": "cwa_mercury",
+      "rawSlug": "mercury",
+      "name": "Mercurymon",
+      "nameZh": "Mercurymon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "VI",
+      "attribute": "Virus",
+      "power": 165,
+      "minWeight": 30,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 28,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "cwa_tita": {
+      "id": "cwa_35",
+      "slug": "cwa_tita",
+      "rawSlug": "tita",
+      "name": "Titamon",
+      "nameZh": "Titamon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "VI",
+      "attribute": "Virus",
+      "power": 155,
+      "minWeight": 30,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 29,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "cwa_titaskullbaluchi",
+          "rules": [
+            {
+              "type": "clear_quest",
+              "raw": "Clear Area 8 of Quest Mode as Titamon"
+            }
+          ]
+        }
+      ]
+    },
+    "cwa_gracenova": {
+      "id": "cwa_36",
+      "slug": "cwa_gracenova",
+      "rawSlug": "gracenova",
+      "name": "Grace Novamon",
+      "nameZh": "Grace Novamon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "VI",
+      "attribute": "Vaccine",
+      "power": 205,
+      "minWeight": 35,
+      "sleepTime": "23:00",
+      "dp": 70,
+      "heartLossMinutes": 70,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 30,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "cwa_titaskullbaluchi": {
+      "id": "cwa_37",
+      "slug": "cwa_titaskullbaluchi",
+      "rawSlug": "titaskullbaluchi",
+      "name": "Titamon + Skull Baluchimon",
+      "nameZh": "Titamon + Skull Baluchimon",
+      "version": "cwac",
+      "egg": "CelestialWalker",
+      "stage": "VI",
+      "attribute": "Virus",
+      "power": 195,
+      "minWeight": 35,
+      "sleepTime": "23:00",
+      "dp": 70,
+      "heartLossMinutes": 70,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 31,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "ase_rele": {
+      "id": "ase_00",
+      "slug": "ase_rele",
+      "rawSlug": "rele",
+      "name": "Relemon",
+      "nameZh": "Relemon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "I",
+      "attribute": "Free",
+      "power": 0,
+      "minWeight": 5,
+      "sleepTime": "0:00",
+      "dp": 0,
+      "heartLossMinutes": 3,
+      "conditionHearts": 5,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 1,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_moon",
+          "rules": [
+            {
+              "type": "auto",
+              "raw": "No requirements"
+            }
+          ]
+        }
+      ]
+    },
+    "ase_moon": {
+      "id": "ase_01",
+      "slug": "ase_moon",
+      "rawSlug": "moon",
+      "name": "Moonmon",
+      "nameZh": "Moonmon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "II",
+      "attribute": "Free",
+      "power": 0,
+      "minWeight": 8,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 30,
+      "conditionHearts": 5,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 2,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_luna",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "4-5 Mood, 8+ Training",
+              "minCond": 4,
+              "maxCond": 5,
+              "minTraining": 8,
+              "maxTraining": 16
+            }
+          ]
+        },
+        {
+          "target": "ase_cawca",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "4-5 Mood, 0-7 Training",
+              "minCond": 4,
+              "maxCond": 5,
+              "minTraining": 0,
+              "maxTraining": 7
+            }
+          ]
+        },
+        {
+          "target": "ase_bear",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0-3 Mood",
+              "minCond": 0,
+              "maxCond": 3
+            }
+          ]
+        }
+      ]
+    },
+    "ase_bear": {
+      "id": "ase_02",
+      "slug": "ase_bear",
+      "rawSlug": "bear",
+      "name": "Bearmon",
+      "nameZh": "Bearmon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "III",
+      "attribute": "Vaccine",
+      "power": 15,
+      "minWeight": 12,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 3,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_gryz",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "4-5 Mood, 12+ Training",
+              "minCond": 4,
+              "maxCond": 5,
+              "minTraining": 12,
+              "maxTraining": 16
+            }
+          ]
+        },
+        {
+          "target": "ase_cental",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "4-5 Mood, 0-11 Training",
+              "minCond": 4,
+              "maxCond": 5,
+              "minTraining": 0,
+              "maxTraining": 11
+            }
+          ]
+        },
+        {
+          "target": "ase_dober",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0-3 Mood, 8+ Training",
+              "minCond": 0,
+              "maxCond": 3,
+              "minTraining": 8,
+              "maxTraining": 16
+            }
+          ]
+        },
+        {
+          "target": "ase_kiwi",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0-3 Mood, 0-7 Training",
+              "minCond": 0,
+              "maxCond": 3,
+              "minTraining": 0,
+              "maxTraining": 7
+            }
+          ]
+        }
+      ]
+    },
+    "ase_luna": {
+      "id": "ase_03",
+      "slug": "ase_luna",
+      "rawSlug": "luna",
+      "name": "Lunamon",
+      "nameZh": "Lunamon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "III",
+      "attribute": "Data",
+      "power": 10,
+      "minWeight": 10,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 4,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_lekis",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "3-5 Mood, 8+ Training",
+              "minCond": 3,
+              "maxCond": 5,
+              "minTraining": 8,
+              "maxTraining": 16
+            }
+          ]
+        },
+        {
+          "target": "ase_darc",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "3-5 Mood, 0-7 Training",
+              "minCond": 3,
+              "maxCond": 5,
+              "minTraining": 0,
+              "maxTraining": 7
+            }
+          ]
+        },
+        {
+          "target": "ase_corvus",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0-2 Mood, 16 Training",
+              "minCond": 0,
+              "maxCond": 2,
+              "minTraining": 16,
+              "maxTraining": 16
+            }
+          ]
+        },
+        {
+          "target": "ase_coatl",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0-2 Mood, 0-15 Training",
+              "minCond": 0,
+              "maxCond": 2,
+              "minTraining": 0,
+              "maxTraining": 15
+            }
+          ]
+        }
+      ]
+    },
+    "ase_cawca": {
+      "id": "ase_04",
+      "slug": "ase_cawca",
+      "rawSlug": "cawca",
+      "name": "Cawcamon",
+      "nameZh": "Cawcamon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "III",
+      "attribute": "Virus",
+      "power": 20,
+      "minWeight": 10,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 40,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 5,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_corvus",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "4-5 Mood, 12+ Training",
+              "minCond": 4,
+              "maxCond": 5,
+              "minTraining": 12,
+              "maxTraining": 16
+            }
+          ]
+        },
+        {
+          "target": "ase_coatl",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "4-5 Mood, 0-11 Training",
+              "minCond": 4,
+              "maxCond": 5,
+              "minTraining": 0,
+              "maxTraining": 11
+            }
+          ]
+        },
+        {
+          "target": "ase_darc",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0-3 Mood, 4+ Training",
+              "minCond": 0,
+              "maxCond": 3,
+              "minTraining": 4,
+              "maxTraining": 16
+            }
+          ]
+        },
+        {
+          "target": "ase_cental",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0-3 Mood, 0-3 Training",
+              "minCond": 0,
+              "maxCond": 3,
+              "minTraining": 0,
+              "maxTraining": 3
+            }
+          ]
+        }
+      ]
+    },
+    "ase_gryz": {
+      "id": "ase_05",
+      "slug": "ase_gryz",
+      "rawSlug": "gryz",
+      "name": "Gryzmon",
+      "nameZh": "Gryzmon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "IV",
+      "attribute": "Vaccine",
+      "power": 56,
+      "minWeight": 20,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 6,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_greatgryz",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "3-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 3,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "ase_darc": {
+      "id": "ase_06",
+      "slug": "ase_darc",
+      "rawSlug": "darc",
+      "name": "Darcmon",
+      "nameZh": "Darcmon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "IV",
+      "attribute": "Vaccine",
+      "power": 44,
+      "minWeight": 12,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 7,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_lumina",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "2-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 2,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "ase_lekis": {
+      "id": "ase_07",
+      "slug": "ase_lekis",
+      "rawSlug": "lekis",
+      "name": "Lekismon",
+      "nameZh": "Lekismon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "IV",
+      "attribute": "Data",
+      "power": 60,
+      "minWeight": 15,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 8,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_cresce",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "2-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 2,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "ase_kiwi": {
+      "id": "ase_08",
+      "slug": "ase_kiwi",
+      "rawSlug": "kiwi",
+      "name": "Kiwimon",
+      "nameZh": "Kiwimon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "IV",
+      "attribute": "Data",
+      "power": 32,
+      "minWeight": 15,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 9,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "ase_corvus": {
+      "id": "ase_09",
+      "slug": "ase_corvus",
+      "rawSlug": "corvus",
+      "name": "Corvusmon",
+      "nameZh": "Corvusmon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "IV",
+      "attribute": "Virus",
+      "power": 52,
+      "minWeight": 15,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 10,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_panopte",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "2-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 2,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "ase_coatl": {
+      "id": "ase_10",
+      "slug": "ase_coatl",
+      "rawSlug": "coatl",
+      "name": "Coatlmon",
+      "nameZh": "Coatlmon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "IV",
+      "attribute": "Free",
+      "power": 48,
+      "minWeight": 12,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 11,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_lamia",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "3-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 3,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "ase_cental": {
+      "id": "ase_11",
+      "slug": "ase_cental",
+      "rawSlug": "cental",
+      "name": "Centaurmon",
+      "nameZh": "Centaurmon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "IV",
+      "attribute": "Data",
+      "power": 40,
+      "minWeight": 20,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 12,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_enbarr",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "3-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 3,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "ase_dober": {
+      "id": "ase_12",
+      "slug": "ase_dober",
+      "rawSlug": "dober",
+      "name": "Dobermon",
+      "nameZh": "Dobermon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "IV",
+      "attribute": "Vaccine",
+      "power": 36,
+      "minWeight": 15,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 13,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_cerberu",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "3-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 3,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "ase_greatgryz": {
+      "id": "ase_13",
+      "slug": "ase_greatgryz",
+      "rawSlug": "greatgryz",
+      "name": "Great Gryzmon",
+      "nameZh": "Great Gryzmon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "V",
+      "attribute": "Vaccine",
+      "power": 105,
+      "minWeight": 28,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 14,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_mars",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "3-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 3,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "ase_lumina": {
+      "id": "ase_14",
+      "slug": "ase_lumina",
+      "rawSlug": "lumina",
+      "name": "Luminamon",
+      "nameZh": "Luminamon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "V",
+      "attribute": "Vaccine",
+      "power": 88,
+      "minWeight": 20,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 15,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_venus",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "2-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 2,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "ase_cresce": {
+      "id": "ase_15",
+      "slug": "ase_cresce",
+      "rawSlug": "cresce",
+      "name": "Crescemon",
+      "nameZh": "Crescemon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "V",
+      "attribute": "Data",
+      "power": 92,
+      "minWeight": 25,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 16,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_diana",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "2-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 2,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "ase_siren": {
+      "id": "ase_16",
+      "slug": "ase_siren",
+      "rawSlug": "siren",
+      "name": "Sirenmon",
+      "nameZh": "Sirenmon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "V",
+      "attribute": "Data",
+      "power": 84,
+      "minWeight": 20,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 17,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_ceres",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "3-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 3,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "ase_panopte": {
+      "id": "ase_17",
+      "slug": "ase_panopte",
+      "rawSlug": "panopte",
+      "name": "Panoptemon",
+      "nameZh": "Panoptemon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "V",
+      "attribute": "Virus",
+      "power": 96,
+      "minWeight": 25,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 18,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_juno",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "3-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 3,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "ase_lamia": {
+      "id": "ase_18",
+      "slug": "ase_lamia",
+      "rawSlug": "lamia",
+      "name": "Lamiamon",
+      "nameZh": "Lamiamon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "V",
+      "attribute": "Virus",
+      "power": 110,
+      "minWeight": 25,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 19,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_minerva",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "2-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 2,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "ase_enbarr": {
+      "id": "ase_19",
+      "slug": "ase_enbarr",
+      "rawSlug": "enbarr",
+      "name": "Enbarrmon",
+      "nameZh": "Enbarrmon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "V",
+      "attribute": "Data",
+      "power": 100,
+      "minWeight": 20,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 20,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_dullaha",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "2-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 2,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "ase_cerberu": {
+      "id": "ase_20",
+      "slug": "ase_cerberu",
+      "rawSlug": "cerberu",
+      "name": "Cerberumon",
+      "nameZh": "Cerberumon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "V",
+      "attribute": "Vaccine",
+      "power": 80,
+      "minWeight": 28,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 21,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_pluto",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "2-5 Mood, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 2,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        },
+        {
+          "target": "ase_cerberu_w",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "Mode Change"
+            }
+          ]
+        }
+      ]
+    },
+    "ase_cerberu_w": {
+      "id": "ase_21",
+      "slug": "ase_cerberu_w",
+      "rawSlug": "cerberu_w",
+      "name": "Cerberumon: Werewolf Mode",
+      "nameZh": "Cerberumon: Werewolf Mode",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "III",
+      "attribute": "Vaccine",
+      "power": 114,
+      "minWeight": 5,
+      "sleepTime": "21:00",
+      "dp": 0,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 22,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "ase_mars": {
+      "id": "ase_22",
+      "slug": "ase_mars",
+      "rawSlug": "mars",
+      "name": "Marsmon",
+      "nameZh": "Marsmon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "VI",
+      "attribute": "Vaccine",
+      "power": 155,
+      "minWeight": 32,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 22,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "ase_venus": {
+      "id": "ase_23",
+      "slug": "ase_venus",
+      "rawSlug": "venus",
+      "name": "Venusmon",
+      "nameZh": "Venusmon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "VI",
+      "attribute": "Vaccine",
+      "power": 175,
+      "minWeight": 28,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 23,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "ase_diana": {
+      "id": "ase_24",
+      "slug": "ase_diana",
+      "rawSlug": "diana",
+      "name": "Dianamon",
+      "nameZh": "Dianamon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "VI",
+      "attribute": "Data",
+      "power": 145,
+      "minWeight": 30,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 50,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 24,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "ase_ceres": {
+      "id": "ase_25",
+      "slug": "ase_ceres",
+      "rawSlug": "ceres",
+      "name": "Ceresmon",
+      "nameZh": "Ceresmon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "VI",
+      "attribute": "Data",
+      "power": 180,
+      "minWeight": 35,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 25,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_ceres_m",
+          "rules": [
+            {
+              "type": "bedhead",
+              "raw": "0-11 Training, sleep for 4 consecutive hours",
+              "minTraining": 0,
+              "maxTraining": 11
+            }
+          ]
+        }
+      ]
+    },
+    "ase_ceres_m": {
+      "id": "ase_26",
+      "slug": "ase_ceres_m",
+      "rawSlug": "ceres_m",
+      "name": "Ceresmon: Medium",
+      "nameZh": "Ceresmon: Medium",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "VI",
+      "attribute": "Data",
+      "power": 165,
+      "minWeight": 35,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 25,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_ceres",
+          "rules": [
+            {
+              "type": "bedhead",
+              "raw": "12+ Training, sleep for 4 consecutive hours",
+              "minTraining": 12,
+              "maxTraining": 16
+            }
+          ]
+        }
+      ]
+    },
+    "ase_juno": {
+      "id": "ase_27",
+      "slug": "ase_juno",
+      "rawSlug": "juno",
+      "name": "Junomon",
+      "nameZh": "Junomon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "VI",
+      "attribute": "Virus",
+      "power": 150,
+      "minWeight": 32,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 26,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_juno_h",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "Mode Change"
+            }
+          ]
+        }
+      ]
+    },
+    "ase_juno_h": {
+      "id": "ase_28",
+      "slug": "ase_juno_h",
+      "rawSlug": "juno_h",
+      "name": "Junomon: Hysteric Mode",
+      "nameZh": "Junomon: Hysteric Mode",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "III",
+      "attribute": "Virus",
+      "power": 184,
+      "minWeight": 5,
+      "sleepTime": "21:00",
+      "dp": 0,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 29,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "ase_minerva": {
+      "id": "ase_29",
+      "slug": "ase_minerva",
+      "rawSlug": "minerva",
+      "name": "Minervamon",
+      "nameZh": "Minervamon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "VI",
+      "attribute": "Virus",
+      "power": 160,
+      "minWeight": 30,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 27,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_merva",
+          "rules": [
+            {
+              "type": "bedhead",
+              "raw": "12+ Training, sleep for 4 consecutive hours",
+              "minTraining": 12,
+              "maxTraining": 16
+            }
+          ]
+        }
+      ]
+    },
+    "ase_merva": {
+      "id": "ase_30",
+      "slug": "ase_merva",
+      "rawSlug": "merva",
+      "name": "Mervamon",
+      "nameZh": "Mervamon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "VI",
+      "attribute": "Virus",
+      "power": 185,
+      "minWeight": 30,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 27,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_minerva",
+          "rules": [
+            {
+              "type": "bedhead",
+              "raw": "0-11 Training, sleep for 4 consecutive hours",
+              "minTraining": 0,
+              "maxTraining": 11
+            }
+          ]
+        }
+      ]
+    },
+    "ase_dullaha": {
+      "id": "ase_31",
+      "slug": "ase_dullaha",
+      "rawSlug": "dullaha",
+      "name": "Dullahamon",
+      "nameZh": "Dullahamon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "VI",
+      "attribute": "Virus",
+      "power": 170,
+      "minWeight": 32,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 28,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "ase_pluto": {
+      "id": "ase_32",
+      "slug": "ase_pluto",
+      "rawSlug": "pluto",
+      "name": "Plutomon",
+      "nameZh": "Plutomon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "VI",
+      "attribute": "Virus",
+      "power": 140,
+      "minWeight": 32,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 29,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "ase_zombiepluto",
+          "rules": [
+            {
+              "type": "clear_quest",
+              "raw": "Clear Area 8 of Quest Mode as Plutomon"
+            }
+          ]
+        }
+      ]
+    },
+    "ase_gracenova": {
+      "id": "ase_33",
+      "slug": "ase_gracenova",
+      "rawSlug": "gracenova",
+      "name": "Grace Novamon",
+      "nameZh": "Grace Novamon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "VI",
+      "attribute": "Vaccine",
+      "power": 205,
+      "minWeight": 35,
+      "sleepTime": "23:00",
+      "dp": 70,
+      "heartLossMinutes": 70,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 30,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "ase_zombiepluto": {
+      "id": "ase_34",
+      "slug": "ase_zombiepluto",
+      "rawSlug": "zombiepluto",
+      "name": "Zombie Plutomon",
+      "nameZh": "Zombie Plutomon",
+      "version": "asec",
+      "egg": "AstralSentinel",
+      "stage": "VI",
+      "attribute": "Virus",
+      "power": 195,
+      "minWeight": 32,
+      "sleepTime": "23:00",
+      "dp": 70,
+      "heartLossMinutes": 70,
+      "conditionHearts": 5,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 31,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
     }
   },
   "jogressMatrix": {
@@ -15498,6 +18334,60 @@
       "day": "bg_tbr_neo.png",
       "dusk": "bg_tbr_neo.png",
       "night": "bg_tbr_neo.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "cwa_field",
+      "name": "CelestialWalker",
+      "nameZh": "天界行者",
+      "day": "bg_cwa_day.png",
+      "dusk": "bg_cwa_dusk.png",
+      "night": "bg_cwa_night.png",
+      "defaultUnlocked": true
+    },
+    {
+      "id": "cwa_box",
+      "name": "CWA Dusk",
+      "nameZh": "天界行者 黃昏",
+      "day": "bg_cwa_dusk.png",
+      "dusk": "bg_cwa_dusk.png",
+      "night": "bg_cwa_dusk.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "cwa_neo",
+      "name": "CWA Night",
+      "nameZh": "天界行者 夜晚",
+      "day": "bg_cwa_night.png",
+      "dusk": "bg_cwa_night.png",
+      "night": "bg_cwa_night.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "ase_field",
+      "name": "AstralSentinel",
+      "nameZh": "星界哨兵",
+      "day": "bg_ase_day.png",
+      "dusk": "bg_ase_dusk.png",
+      "night": "bg_ase_night.png",
+      "defaultUnlocked": true
+    },
+    {
+      "id": "ase_box",
+      "name": "ASE Dusk",
+      "nameZh": "星界哨兵 黃昏",
+      "day": "bg_ase_dusk.png",
+      "dusk": "bg_ase_dusk.png",
+      "night": "bg_ase_dusk.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "ase_neo",
+      "name": "ASE Night",
+      "nameZh": "星界哨兵 夜晚",
+      "day": "bg_ase_night.png",
+      "dusk": "bg_ase_night.png",
+      "night": "bg_ase_night.png",
       "defaultUnlocked": false
     }
   ],
@@ -17920,6 +20810,632 @@
       },
       {
         "target": "tbr_ryugu",
+        "stage": "V",
+        "attrs": [
+          "Data",
+          "Virus"
+        ]
+      }
+    ],
+    "cwa_fira": [
+      {
+        "target": "cwa_aegiochus",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine",
+          "Data"
+        ]
+      },
+      {
+        "target": "cwa_weregaruru_b",
+        "stage": "IV",
+        "attrs": [
+          "Virus",
+          "Free"
+        ]
+      }
+    ],
+    "cwa_aegio": [
+      {
+        "target": "cwa_flare",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine",
+          "Data"
+        ]
+      },
+      {
+        "target": "cwa_digitama",
+        "stage": "IV",
+        "attrs": [
+          "Virus",
+          "Free"
+        ]
+      }
+    ],
+    "cwa_blimp": [
+      {
+        "target": "cwa_aegiochus",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "cwa_digitama",
+        "stage": "IV",
+        "attrs": [
+          "Data"
+        ]
+      },
+      {
+        "target": "cwa_shark",
+        "stage": "IV",
+        "attrs": [
+          "Virus",
+          "Free"
+        ]
+      }
+    ],
+    "cwa_coela": [
+      {
+        "target": "cwa_flare",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "cwa_masterblimp",
+        "stage": "IV",
+        "attrs": [
+          "Data",
+          "Free"
+        ]
+      },
+      {
+        "target": "cwa_shark",
+        "stage": "IV",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "cwa_viper": [
+      {
+        "target": "cwa_digitama",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine",
+          "Free"
+        ]
+      },
+      {
+        "target": "cwa_weregaruru_b",
+        "stage": "IV",
+        "attrs": [
+          "Data",
+          "Virus"
+        ]
+      }
+    ],
+    "cwa_tylo": [
+      {
+        "target": "cwa_flare",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "cwa_masterblimp",
+        "stage": "IV",
+        "attrs": [
+          "Data"
+        ]
+      },
+      {
+        "target": "cwa_skullseadra",
+        "stage": "IV",
+        "attrs": [
+          "Virus",
+          "Free"
+        ]
+      }
+    ],
+    "cwa_garuru_b": [
+      {
+        "target": "cwa_aegiochus",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine",
+          "Data"
+        ]
+      },
+      {
+        "target": "cwa_ambro",
+        "stage": "IV",
+        "attrs": [
+          "Virus",
+          "Free"
+        ]
+      }
+    ],
+    "cwa_ogre": [
+      {
+        "target": "cwa_ambro",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine",
+          "Data"
+        ]
+      },
+      {
+        "target": "cwa_skullseadra",
+        "stage": "IV",
+        "attrs": [
+          "Virus",
+          "Free"
+        ]
+      }
+    ],
+    "cwa_flare": [
+      {
+        "target": "cwa_jupiter",
+        "stage": "V",
+        "attrs": [
+          "Vaccine",
+          "Data"
+        ]
+      },
+      {
+        "target": "cwa_vulcanus",
+        "stage": "V",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "cwa_aegiochus": [
+      {
+        "target": "cwa_apollo",
+        "stage": "V",
+        "attrs": [
+          "Vaccine",
+          "Data"
+        ]
+      },
+      {
+        "target": "cwa_tita",
+        "stage": "V",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "cwa_masterblimp": [
+      {
+        "target": "cwa_vulcanus",
+        "stage": "V",
+        "attrs": [
+          "Data"
+        ]
+      },
+      {
+        "target": "cwa_kingwha",
+        "stage": "V",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "cwa_bacchus",
+        "stage": "V",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "cwa_skullseadra": [
+      {
+        "target": "cwa_neptune",
+        "stage": "V",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "cwa_mercury",
+        "stage": "V",
+        "attrs": [
+          "Data",
+          "Virus"
+        ]
+      }
+    ],
+    "cwa_ambro": [
+      {
+        "target": "cwa_apollo",
+        "stage": "V",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "cwa_mercury",
+        "stage": "V",
+        "attrs": [
+          "Data",
+          "Virus"
+        ]
+      }
+    ],
+    "cwa_shark": [
+      {
+        "target": "cwa_kingwha",
+        "stage": "V",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "cwa_tita",
+        "stage": "V",
+        "attrs": [
+          "Data",
+          "Virus"
+        ]
+      }
+    ],
+    "cwa_weregaruru_b": [
+      {
+        "target": "cwa_neptune",
+        "stage": "V",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "cwa_tita",
+        "stage": "V",
+        "attrs": [
+          "Data",
+          "Virus"
+        ]
+      }
+    ],
+    "cwa_digitama": [
+      {
+        "target": "cwa_jupiter",
+        "stage": "V",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "cwa_vulcanus",
+        "stage": "V",
+        "attrs": [
+          "Data"
+        ]
+      },
+      {
+        "target": "cwa_bacchus",
+        "stage": "V",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "ase_gryz": [
+      {
+        "target": "ase_cerberu",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine",
+          "Data"
+        ]
+      },
+      {
+        "target": "ase_enbarr",
+        "stage": "IV",
+        "attrs": [
+          "Virus",
+          "Free"
+        ]
+      }
+    ],
+    "ase_darc": [
+      {
+        "target": "ase_siren",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine",
+          "Data"
+        ]
+      },
+      {
+        "target": "ase_lamia",
+        "stage": "IV",
+        "attrs": [
+          "Virus",
+          "Free"
+        ]
+      }
+    ],
+    "ase_lekis": [
+      {
+        "target": "ase_lumina",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "ase_siren",
+        "stage": "IV",
+        "attrs": [
+          "Data"
+        ]
+      },
+      {
+        "target": "ase_panopte",
+        "stage": "IV",
+        "attrs": [
+          "Virus",
+          "Free"
+        ]
+      }
+    ],
+    "ase_kiwi": [
+      {
+        "target": "ase_cerberu",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "ase_enbarr",
+        "stage": "IV",
+        "attrs": [
+          "Data"
+        ]
+      },
+      {
+        "target": "ase_lamia",
+        "stage": "IV",
+        "attrs": [
+          "Virus",
+          "Free"
+        ]
+      }
+    ],
+    "ase_corvus": [
+      {
+        "target": "ase_cresce",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine",
+          "Free"
+        ]
+      },
+      {
+        "target": "ase_lamia",
+        "stage": "IV",
+        "attrs": [
+          "Data",
+          "Virus"
+        ]
+      }
+    ],
+    "ase_coatl": [
+      {
+        "target": "ase_lumina",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "ase_cresce",
+        "stage": "IV",
+        "attrs": [
+          "Data"
+        ]
+      },
+      {
+        "target": "ase_panopte",
+        "stage": "IV",
+        "attrs": [
+          "Virus",
+          "Free"
+        ]
+      }
+    ],
+    "ase_cental": [
+      {
+        "target": "ase_greatgryz",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine",
+          "Data"
+        ]
+      },
+      {
+        "target": "ase_panopte",
+        "stage": "IV",
+        "attrs": [
+          "Virus",
+          "Free"
+        ]
+      }
+    ],
+    "ase_dober": [
+      {
+        "target": "ase_greatgryz",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine",
+          "Free"
+        ]
+      },
+      {
+        "target": "ase_enbarr",
+        "stage": "IV",
+        "attrs": [
+          "Data",
+          "Virus"
+        ]
+      }
+    ],
+    "ase_greatgryz": [
+      {
+        "target": "ase_ceres",
+        "stage": "V",
+        "attrs": [
+          "Vaccine",
+          "Data"
+        ]
+      },
+      {
+        "target": "ase_pluto",
+        "stage": "V",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "ase_lumina": [
+      {
+        "target": "ase_diana",
+        "stage": "V",
+        "attrs": [
+          "Vaccine",
+          "Data"
+        ]
+      },
+      {
+        "target": "ase_minerva",
+        "stage": "V",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "ase_cresce": [
+      {
+        "target": "ase_venus",
+        "stage": "V",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "ase_ceres",
+        "stage": "V",
+        "attrs": [
+          "Data"
+        ]
+      },
+      {
+        "target": "ase_juno",
+        "stage": "V",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "ase_siren": [
+      {
+        "target": "ase_venus",
+        "stage": "V",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "ase_diana",
+        "stage": "V",
+        "attrs": [
+          "Data"
+        ]
+      },
+      {
+        "target": "ase_minerva",
+        "stage": "V",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "ase_panopte": [
+      {
+        "target": "ase_diana",
+        "stage": "V",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "ase_dullaha",
+        "stage": "V",
+        "attrs": [
+          "Data",
+          "Virus"
+        ]
+      }
+    ],
+    "ase_lamia": [
+      {
+        "target": "ase_juno",
+        "stage": "V",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "ase_dullaha",
+        "stage": "V",
+        "attrs": [
+          "Data",
+          "Virus"
+        ]
+      }
+    ],
+    "ase_enbarr": [
+      {
+        "target": "ase_mars",
+        "stage": "V",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "ase_ceres",
+        "stage": "V",
+        "attrs": [
+          "Data"
+        ]
+      },
+      {
+        "target": "ase_pluto",
+        "stage": "V",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "ase_cerberu": [
+      {
+        "target": "ase_mars",
+        "stage": "V",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "ase_dullaha",
         "stage": "V",
         "attrs": [
           "Data",
@@ -20576,6 +24092,807 @@
           "slug": "tbr_taowu",
           "name": "taowu",
           "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": "Field Alt"
+    }
+  ],
+  "cwacOrder": [
+    "cwa_moku",
+    "cwa_sun",
+    "cwa_corona",
+    "cwa_elec",
+    "cwa_snake",
+    "cwa_fira",
+    "cwa_aegio",
+    "cwa_blimp",
+    "cwa_coela",
+    "cwa_viper",
+    "cwa_tylo",
+    "cwa_garuru_b",
+    "cwa_ogre",
+    "cwa_flare",
+    "cwa_aegiochus",
+    "cwa_aegiochus_b",
+    "cwa_aegiochus_g",
+    "cwa_aegiochus_d",
+    "cwa_aegiochus_h",
+    "cwa_masterblimp",
+    "cwa_skullseadra",
+    "cwa_ambro",
+    "cwa_shark",
+    "cwa_weregaruru_b",
+    "cwa_digitama",
+    "cwa_apollo",
+    "cwa_apollo_w",
+    "cwa_jupiter",
+    "cwa_jupiter_w",
+    "cwa_vulcanus",
+    "cwa_kingwha",
+    "cwa_bacchus",
+    "cwa_bacchus_d",
+    "cwa_neptune",
+    "cwa_mercury",
+    "cwa_tita",
+    "cwa_gracenova",
+    "cwa_titaskullbaluchi"
+  ],
+  "cwacQuests": [
+    {
+      "stage": "Stage 1 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "cwa_elec",
+          "name": "Elecmon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "cwa_corona",
+          "name": "Coronamon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "cwa_snake",
+          "name": "Snakemon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": "Central Town"
+    },
+    {
+      "stage": "Stage 2 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "cwa_garuru_b",
+          "name": "Garurumon (Black)",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "cwa_coela",
+          "name": "Coelamon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "cwa_fira",
+          "name": "Firamon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 3 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "cwa_ogre",
+          "name": "Ogremon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "cwa_tylo",
+          "name": "Tylomon",
+          "attribute": "Free",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "cwa_aegio",
+          "name": "Aegiomon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 4 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "cwa_blimp",
+          "name": "Blimpmon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "cwa_viper",
+          "name": "Vipermon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "cwa_skullseadra",
+          "name": "Skull Seadramon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 5 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "cwa_weregaruru_b",
+          "name": "Were Garurumon (Black)",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "cwa_digitama",
+          "name": "Digitamamon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "cwa_shark",
+          "name": "Sharkmon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": "Abyss Area"
+    },
+    {
+      "stage": "Stage 6 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "cwa_flare",
+          "name": "Flaremon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "cwa_masterblimp",
+          "name": "Master Blimpmon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "cwa_ambro",
+          "name": "Ambromon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 7 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "cwa_aegiochus",
+          "name": "Aegiochusmon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "cwa_neptune",
+          "name": "Neptunemon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "cwa_bacchus",
+          "name": "Bacchusmon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 8 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "cwa_kingwha",
+          "name": "King Whamon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "cwa_mercury",
+          "name": "Mercurymon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "cwa_tita",
+          "name": "Titamon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 9 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "cwa_vulcanus",
+          "name": "Vulcanusmon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "cwa_apollo",
+          "name": "Apollomon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "cwa_jupiter",
+          "name": "Jupitermon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 10 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "cwa_skullbaluchi",
+          "name": "skullbaluchi",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "cwa_cranium",
+          "name": "cranium",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "cwa_craniumenbarr",
+          "name": "craniumenbarr",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": "Iliad"
+    },
+    {
+      "stage": "Stage 11 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "cwa_hyoko",
+          "name": "hyoko",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "cwa_burai",
+          "name": "burai",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "cwa_buten",
+          "name": "buten",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage F Attribute: Power: Pattern: Handicap:",
+      "rounds": [
+        {
+          "slug": "cwa_parallel",
+          "name": "parallel",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "cwa_chrono_d",
+          "name": "chrono_d",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "cwa_chrono_h",
+          "name": "chrono_h",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": "Field Alt"
+    }
+  ],
+  "asecOrder": [
+    "ase_rele",
+    "ase_moon",
+    "ase_bear",
+    "ase_luna",
+    "ase_cawca",
+    "ase_gryz",
+    "ase_darc",
+    "ase_lekis",
+    "ase_kiwi",
+    "ase_corvus",
+    "ase_coatl",
+    "ase_cental",
+    "ase_dober",
+    "ase_greatgryz",
+    "ase_lumina",
+    "ase_cresce",
+    "ase_siren",
+    "ase_panopte",
+    "ase_lamia",
+    "ase_enbarr",
+    "ase_cerberu",
+    "ase_cerberu_w",
+    "ase_mars",
+    "ase_venus",
+    "ase_diana",
+    "ase_ceres",
+    "ase_ceres_m",
+    "ase_juno",
+    "ase_juno_h",
+    "ase_minerva",
+    "ase_merva",
+    "ase_dullaha",
+    "ase_pluto",
+    "ase_gracenova",
+    "ase_zombiepluto"
+  ],
+  "asecQuests": [
+    {
+      "stage": "Stage 1 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "ase_luna",
+          "name": "Lunamon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "ase_bear",
+          "name": "Bearmon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "ase_cawca",
+          "name": "Cawcamon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": "Central Town"
+    },
+    {
+      "stage": "Stage 2 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "ase_kiwi",
+          "name": "Kiwimon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "ase_dober",
+          "name": "Dobermon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "ase_cental",
+          "name": "Centaurmon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 3 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "ase_darc",
+          "name": "Darcmon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "ase_coatl",
+          "name": "Coatlmon",
+          "attribute": "Free",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "ase_corvus",
+          "name": "Corvusmon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 4 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "ase_gryz",
+          "name": "Gryzmon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "ase_lekis",
+          "name": "Lekismon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "ase_siren",
+          "name": "Sirenmon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 5 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "ase_cerberu",
+          "name": "Cerberumon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "ase_lumina",
+          "name": "Luminamon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "ase_panopte",
+          "name": "Panoptemon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": "Warrior's Watering Hole"
+    },
+    {
+      "stage": "Stage 6 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "ase_cresce",
+          "name": "Crescemon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "ase_enbarr",
+          "name": "Enbarrmon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "ase_lamia",
+          "name": "Lamiamon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 7 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "ase_greatgryz",
+          "name": "Great Gryzmon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "ase_diana",
+          "name": "Dianamon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "ase_minerva",
+          "name": "Minervamon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 8 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "ase_mars",
+          "name": "Marsmon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "ase_ceres",
+          "name": "Ceresmon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "ase_pluto",
+          "name": "Plutomon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 9 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "ase_dullaha",
+          "name": "Dullahamon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "ase_venus",
+          "name": "Venusmon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "ase_juno",
+          "name": "Junomon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 10 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "ase_skullbaluchi",
+          "name": "skullbaluchi",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "ase_cranium",
+          "name": "cranium",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "ase_craniumenbarr",
+          "name": "craniumenbarr",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": "Iliad"
+    },
+    {
+      "stage": "Stage 11 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "ase_hyoko",
+          "name": "hyoko",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "ase_burai",
+          "name": "burai",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "ase_buten",
+          "name": "buten",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage F Attribute: Power: Pattern: Handicap:",
+      "rounds": [
+        {
+          "slug": "ase_parallel",
+          "name": "parallel",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "ase_chrono_d",
+          "name": "chrono_d",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "ase_chrono_h",
+          "name": "chrono_h",
+          "attribute": "Vaccine",
           "power": 20,
           "pattern": "11121",
           "handicap": 0

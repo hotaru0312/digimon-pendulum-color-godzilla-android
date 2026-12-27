@@ -311,6 +311,12 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
         if (r == null) return "";
         if ("auto".equals(r.type)) return "自動進化";
         if ("clear_quest".equals(r.type)) return "通關最終Quest關卡(立即進化)";
+        if ("bedhead".equals(r.type)) {
+            if (r.minTraining >= 0 || r.maxTraining >= 0) {
+                return "連瞓4小時 · 訓練 " + Math.max(0, r.minTraining) + "-" + (r.maxTraining >= 0 ? r.maxTraining : 16);
+            }
+            return "連瞓4小時切換型態";
+        }
         if ("death_30".equals(r.type)) return "死亡時30%觸發";
         if ("defeat_10_gmons".equals(r.type)) return "擊敗10隻G怪";
         if ("mode_change".equals(r.type)) return "模式切換";
@@ -337,6 +343,16 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
                 sb.append("Effort≥").append(r.minEffort);
             } else {
                 sb.append("Effort≤").append(r.maxEffort);
+            }
+        }
+        if (r.minTraining >= 0 || r.maxTraining >= 0) {
+            if (sb.length() > 0) sb.append(" · ");
+            if (r.minTraining >= 0 && r.maxTraining >= 0) {
+                sb.append(r.minTraining == r.maxTraining ? ("訓練=" + r.minTraining) : ("訓練 " + r.minTraining + "-" + r.maxTraining));
+            } else if (r.minTraining >= 0) {
+                sb.append("訓練≥").append(r.minTraining);
+            } else {
+                sb.append("訓練≤").append(r.maxTraining);
             }
         }
         if (r.minCM > 0 || r.maxCM < 900) {
@@ -382,9 +398,11 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
         boolean redG = engine.isActiveRedGCells();
         int winPct = m.lifetimeBattles > 0 ? Math.round((m.lifetimeWins * 100f) / m.lifetimeBattles) : 0;
 
+        String ver = engine.getActiveVersion();
+        boolean isCwaAse = "cwac".equals(ver) || "asec".equals(ver);
         String callReasons = m.getActiveCallReasons();
         String sig = m.slug + "|" + m.isEgg + "|" + m.eggType + "|" + m.careMistakes + "|"
-            + m.hunger + "|" + m.strength + "|" + gVis + "|" + redG + "|" + m.stageBattles + "|"
+            + m.hunger + "|" + m.strength + "|" + m.stageTrainings + "|" + gVis + "|" + redG + "|" + m.stageBattles + "|"
             + m.lifetimeBattles + "|" + winPct + "|" + m.poopCount + "|" + slot6 + "|"
             + m.defeatedGMons + "|" + m.coldMode + "|" + callReasons + "|" + evoPanelCollapsed;
         if (!force && sig.equals(lastEvoSig)) return;
@@ -420,6 +438,8 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
             else if ("MetalEmpire".equalsIgnoreCase(m.eggType)) babySlug = "mem_choro";
             else if ("SaiyuWarriors".equalsIgnoreCase(m.eggType)) babySlug = "swa_fuka";
             else if ("TohoBraves".equalsIgnoreCase(m.eggType)) babySlug = "tbr_tomori";
+            else if ("CelestialWalker".equalsIgnoreCase(m.eggType)) babySlug = "cwa_moku";
+            else if ("AstralSentinel".equalsIgnoreCase(m.eggType)) babySlug = "ase_rele";
             evoRoutesTv.setText("孵化路線 → " + displayMonName(babySlug));
             return;
         }
@@ -429,6 +449,13 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
             evoStatsTv.setText("失誤:" + m.careMistakes + "  G細胞:" + gVis + (redG ? "(紅)" : "(藍)")
                 + "  本階戰:" + m.stageBattles + "  總戰:" + m.lifetimeBattles
                 + "  勝率:" + winPct + "%  屎:" + m.poopCount + "/8" + callSuffix);
+        } else if (isCwaAse) {
+            int maxMood = def != null ? def.conditionHearts : 5;
+            int remMood = Math.max(0, maxMood - m.careMistakes);
+            String trStr = m.stageTrainings >= 16 ? "FULL(16)" : (m.stageTrainings + "/16");
+            evoStatsTv.setText("Mood:" + remMood + "/" + maxMood + "  飽肚:" + m.hunger + "/4"
+                + "  訓練:" + trStr
+                + "  本階戰:" + m.stageBattles + "  勝率:" + winPct + "%" + callSuffix);
         } else {
             int maxCond = def != null ? def.conditionHearts : 4;
             int remCond = Math.max(0, maxCond - m.careMistakes);

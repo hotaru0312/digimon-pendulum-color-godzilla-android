@@ -437,7 +437,13 @@ public class PendulumLcdRenderer {
         } else if (engine.eggCursor == 8) {
             eggType = "TohoBraves";
             label = "TBR";
-        } else if (engine.eggCursor == 9 && engine.state.ghidorahEggUnlocked) {
+        } else if (engine.eggCursor == 9) {
+            eggType = "CelestialWalker";
+            label = "CWA";
+        } else if (engine.eggCursor == 10) {
+            eggType = "AstralSentinel";
+            label = "ASE";
+        } else if (engine.eggCursor == 11 && engine.state.ghidorahEggUnlocked) {
             eggType = "Ghidorah";
             label = "GHID";
         } else {

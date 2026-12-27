@@ -563,6 +563,8 @@ public class VPetEngine {
         if ("MetalEmpire".equalsIgnoreCase(egg) || "memc".equals(state.active.version)) return "memc";
         if ("SaiyuWarriors".equalsIgnoreCase(egg) || "swac".equals(state.active.version)) return "swac";
         if ("TohoBraves".equalsIgnoreCase(egg) || "tbrc".equals(state.active.version)) return "tbrc";
+        if ("CelestialWalker".equalsIgnoreCase(egg) || "cwac".equals(state.active.version)) return "cwac";
+        if ("AstralSentinel".equalsIgnoreCase(egg) || "asec".equals(state.active.version)) return "asec";
         if (state.active.slug != null) {
             if (state.active.slug.startsWith("vb_")) return "vbuc";
             if (state.active.slug.startsWith("nsp_")) return "nspc";
@@ -572,12 +574,14 @@ public class VPetEngine {
             if (state.active.slug.startsWith("mem_")) return "memc";
             if (state.active.slug.startsWith("swa_")) return "swac";
             if (state.active.slug.startsWith("tbr_")) return "tbrc";
+            if (state.active.slug.startsWith("cwa_")) return "cwac";
+            if (state.active.slug.startsWith("ase_")) return "asec";
         }
         return "gz";
     }
 
     public boolean isActiveZeroVb() {
-        // Returns true for ANY non-Godzilla PenC version (0-7): no G-Cells!
+        // Returns true for ANY non-Godzilla PenC version (0-9): no G-Cells!
         return !"gz".equals(getActiveVersion());
     }
 
@@ -591,6 +595,8 @@ public class VPetEngine {
         if ("memc".equals(ver)) return state.memSlot6Unlocked;
         if ("swac".equals(ver)) return state.swaSlot6Unlocked;
         if ("tbrc".equals(ver)) return state.tbrSlot6Unlocked;
+        if ("cwac".equals(ver)) return state.cwaSlot6Unlocked;
+        if ("asec".equals(ver)) return state.aseSlot6Unlocked;
         return false;
     }
 
@@ -605,6 +611,8 @@ public class VPetEngine {
         else if ("memc".equals(myVer)) state.memSlot6Unlocked = true;
         else if ("swac".equals(myVer)) state.swaSlot6Unlocked = true;
         else if ("tbrc".equals(myVer)) state.tbrSlot6Unlocked = true;
+        else if ("cwac".equals(myVer)) state.cwaSlot6Unlocked = true;
+        else if ("asec".equals(myVer)) state.aseSlot6Unlocked = true;
 
         if ("vbuc".equals(enemyVersion)) state.unlockedBackgroundIds.add("vbu_field");
         else if ("nspc".equals(enemyVersion)) state.unlockedBackgroundIds.add("nsp_field");
@@ -614,6 +622,8 @@ public class VPetEngine {
         else if ("memc".equals(enemyVersion)) state.unlockedBackgroundIds.add("mem_field");
         else if ("swac".equals(enemyVersion)) state.unlockedBackgroundIds.add("swa_field");
         else if ("tbrc".equals(enemyVersion)) state.unlockedBackgroundIds.add("tbr_field");
+        else if ("cwac".equals(enemyVersion)) state.unlockedBackgroundIds.add("cwa_field");
+        else if ("asec".equals(enemyVersion)) state.unlockedBackgroundIds.add("ase_field");
         else if ("gz".equals(enemyVersion)) state.unlockedBackgroundIds.add("gcell_1");
 
         if (!"gz".equals(myVer) && !"gz".equals(enemyVersion)) {
@@ -712,6 +722,14 @@ public class VPetEngine {
             m.version = "tbrc";
             m.slug = "tbr_tomori";
             state.selectedBackgroundId = "tbr_field";
+        } else if ("CelestialWalker".equalsIgnoreCase(eggType)) {
+            m.version = "cwac";
+            m.slug = "cwa_moku";
+            state.selectedBackgroundId = "cwa_field";
+        } else if ("AstralSentinel".equalsIgnoreCase(eggType)) {
+            m.version = "asec";
+            m.slug = "ase_rele";
+            state.selectedBackgroundId = "ase_field";
         } else if ("Ghidorah".equalsIgnoreCase(eggType)) {
             m.version = "gz";
             m.slug = "puni";
@@ -1016,6 +1034,12 @@ public class VPetEngine {
                 } else if ("TohoBraves".equalsIgnoreCase(m.eggType)) {
                     m.version = "tbrc";
                     m.slug = "tbr_tomori";
+                } else if ("CelestialWalker".equalsIgnoreCase(m.eggType)) {
+                    m.version = "cwac";
+                    m.slug = "cwa_moku";
+                } else if ("AstralSentinel".equalsIgnoreCase(m.eggType)) {
+                    m.version = "asec";
+                    m.slug = "ase_rele";
                 } else if ("Ghidorah".equalsIgnoreCase(m.eggType)) {
                     m.version = "gz";
                     m.slug = "puni";
@@ -1314,6 +1338,8 @@ public class VPetEngine {
                     if (r.maxCond >= 0 && remainingCond > r.maxCond) continue;
                     if (r.minEffort >= 0 && effortHearts < r.minEffort) continue;
                     if (r.maxEffort >= 0 && effortHearts > r.maxEffort) continue;
+                    if (r.minTraining >= 0 && m.stageTrainings < r.minTraining) continue;
+                    if (r.maxTraining >= 0 && m.stageTrainings > r.maxTraining) continue;
                     if (r.slot6 != null && isSlot6UnlockedForActive() != r.slot6) continue;
                 } else {
                     if (!r.poops8) {
@@ -1386,6 +1412,7 @@ public class VPetEngine {
         m.weight = nextDef.minWeight;
         m.starvationCount = 0;
         m.stageBattles = 0;
+        m.stageTrainings = 0;
         m.dp = nextDef.dp;
         m.dying = false;
         m.dead = false;
@@ -1443,7 +1470,7 @@ public class VPetEngine {
                 sound.play("select");
                 break;
             case EGG_SELECT: {
-                int eggCount = state.ghidorahEggUnlocked ? 10 : 9;
+                int eggCount = state.ghidorahEggUnlocked ? 12 : 11;
                 eggCursor = (eggCursor + 1) % eggCount;
                 sound.play("select");
                 break;
@@ -1563,7 +1590,9 @@ public class VPetEngine {
                 else if (eggCursor == 6) chosen = "MetalEmpire";
                 else if (eggCursor == 7) chosen = "SaiyuWarriors";
                 else if (eggCursor == 8) chosen = "TohoBraves";
-                else if (eggCursor == 9 && state.ghidorahEggUnlocked) chosen = "Ghidorah";
+                else if (eggCursor == 9) chosen = "CelestialWalker";
+                else if (eggCursor == 10) chosen = "AstralSentinel";
+                else if (eggCursor == 11 && state.ghidorahEggUnlocked) chosen = "Ghidorah";
                 else chosen = "Godzilla";
                 boolean traited = state.active.leftTraitedEgg;
                 sound.play("confirm");
@@ -2282,6 +2311,7 @@ public class VPetEngine {
         PetState.MonsterInstance m = state.active;
         GameDatabase.MonsterDef def = getActiveDef();
         m.trainingCountTotal++;
+        m.stageTrainings = Math.min(16, m.stageTrainings + 1);
         anguirusAssist = (m.trainingCountTotal % 5 == 0);
         computedSuperHits = GameDatabase.getSuperHits(def.attribute, getActiveVisibleGCells(), shakeCount);
         mode = ScreenMode.TRAIN_PLAY;
@@ -2350,6 +2380,12 @@ public class VPetEngine {
         }
         if ("tbrc".equals(ver)) {
             return Math.max(0, Math.min(db.tbrcQuests.size() - 1, state.highestTbrcQuestCleared));
+        }
+        if ("cwac".equals(ver)) {
+            return Math.max(0, Math.min(db.cwacQuests.size() - 1, state.highestCwacQuestCleared));
+        }
+        if ("asec".equals(ver)) {
+            return Math.max(0, Math.min(db.asecQuests.size() - 1, state.highestAsecQuestCleared));
         }
         int maxAllowed = Math.min(20, state.highestQuestCleared);
         if (state.omegaObtained && state.highestQuestCleared >= 20) {
@@ -2735,6 +2771,28 @@ public class VPetEngine {
             else if (qIdx == 4) state.unlockedBackgroundIds.add("tbr_box");
             else if (qIdx == 9) {
                 state.unlockedBackgroundIds.add("tbr_neo");
+                tryTriggerClearQuestEvo();
+            }
+            saveNow();
+            return;
+        }
+        if ("cwac".equals(ver)) {
+            if (qIdx + 1 > state.highestCwacQuestCleared) state.highestCwacQuestCleared = qIdx + 1;
+            if (qIdx == 0) state.unlockedBackgroundIds.add("vbu_net");
+            else if (qIdx == 4) state.unlockedBackgroundIds.add("cwa_box");
+            else if (qIdx == 7 || qIdx == 11) {
+                state.unlockedBackgroundIds.add("cwa_neo");
+                tryTriggerClearQuestEvo();
+            }
+            saveNow();
+            return;
+        }
+        if ("asec".equals(ver)) {
+            if (qIdx + 1 > state.highestAsecQuestCleared) state.highestAsecQuestCleared = qIdx + 1;
+            if (qIdx == 0) state.unlockedBackgroundIds.add("vbu_net");
+            else if (qIdx == 4) state.unlockedBackgroundIds.add("ase_box");
+            else if (qIdx == 7 || qIdx == 11) {
+                state.unlockedBackgroundIds.add("ase_neo");
                 tryTriggerClearQuestEvo();
             }
             saveNow();

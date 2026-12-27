@@ -149,6 +149,10 @@ public class SpriteBank {
             fn = "eggs/digitama_swac_0.png";
         } else if ("TohoBraves".equalsIgnoreCase(eggType)) {
             fn = "eggs/digitama_tbrc_0.png";
+        } else if ("CelestialWalker".equalsIgnoreCase(eggType)) {
+            fn = "eggs/digitama_cwac_0.png";
+        } else if ("AstralSentinel".equalsIgnoreCase(eggType)) {
+            fn = "eggs/digitama_asec_0.png";
         } else {
             fn = "eggs/digitama_godzilla_0.png";
         }

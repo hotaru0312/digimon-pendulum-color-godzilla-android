@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.pengz.vpet"
-    android:versionCode="23"
-    android:versionName="3.5.2">
+    android:versionCode="25"
+    android:versionName="3.6.1">
 
     <!-- Network for Watch Ultra <-> S25 Ultra C-Type Prong LAN Battle & Jogress -->
     <uses-permission android:name="android.permission.INTERNET" />
