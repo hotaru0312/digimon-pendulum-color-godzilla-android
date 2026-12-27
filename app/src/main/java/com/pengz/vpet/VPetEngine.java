@@ -763,6 +763,7 @@ public class VPetEngine {
         state.notifyTargetMode = keepNotify;
         sound.setVolumeLevel(state.volumeLevel);
 
+        VPetBackupAgent.requestClearCloudBackup(context);
         setWatchDirty(context, false);
         selectedIcon = -1;
         eggCursor = 0;

@@ -697,11 +697,11 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
         Context ctx = new ContextThemeWrapper(this, android.R.style.Theme_DeviceDefault_Dialog_Alert);
         activeSyncDialog = new AlertDialog.Builder(ctx)
             .setTitle("確定重設存檔？")
-            .setMessage("會清除目前數碼暴龍、冷凍備份槽、關卡同圖鑑進度，並重新進入揀蛋畫面（GZ / ZERO）。\n(解像度 / 音量 / 亮度設定會保留)")
+            .setMessage("會清除目前數碼暴龍、冷凍備份槽、關卡同圖鑑進度，同時關閉並排程清除雲端備份紀錄，重新進入揀蛋畫面（GZ / 0–9 代）。\n(解像度 / 音量 / 亮度設定會保留)")
             .setPositiveButton("確定重設", (d, w) -> {
                 engine.fullResetToEggSelect();
                 if (shellView != null) shellView.invalidate();
-                Toast.makeText(MainActivity.this, "已重設！請揀選 GZ 或 ZERO 數碼蛋。", Toast.LENGTH_LONG).show();
+                Toast.makeText(MainActivity.this, "已重設並排程清除雲端備份！請揀選數碼蛋。", Toast.LENGTH_LONG).show();
             })
             .setNegativeButton("取消", null)
             .show();

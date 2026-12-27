@@ -19,6 +19,7 @@ import java.nio.charset.StandardCharsets;
 public class VPetBackupAgent extends BackupAgent {
 
     public static final String KEY_CLOUD_BACKUP_ENABLED = "cloud_backup_enabled";
+    public static final String KEY_PENDING_CLOUD_WIPE = "pending_cloud_wipe";
     private static final String BACKUP_KEY_SAVE = "pengz_save_json";
 
     public static boolean isCloudBackupEnabled(Context ctx) {
@@ -29,10 +30,13 @@ public class VPetBackupAgent extends BackupAgent {
 
     public static void setCloudBackupEnabled(Context ctx, boolean enabled) {
         if (ctx == null) return;
-        ctx.getSharedPreferences(VPetEngine.PREFS_NAME, Context.MODE_PRIVATE)
+        SharedPreferences.Editor ed = ctx.getSharedPreferences(VPetEngine.PREFS_NAME, Context.MODE_PRIVATE)
             .edit()
-            .putBoolean(KEY_CLOUD_BACKUP_ENABLED, enabled)
-            .apply();
+            .putBoolean(KEY_CLOUD_BACKUP_ENABLED, enabled);
+        if (enabled) {
+            ed.putBoolean(KEY_PENDING_CLOUD_WIPE, false);
+        }
+        ed.apply();
         if (enabled) {
             try {
                 new BackupManager(ctx).dataChanged();
@@ -41,13 +45,36 @@ public class VPetBackupAgent extends BackupAgent {
         }
     }
 
+    /**
+     * Disables cloud backup and schedules deletion of the backed-up save entity
+     * from Android Cloud Backup (Google Drive) on the next system backup pass.
+     */
+    public static void requestClearCloudBackup(Context ctx) {
+        if (ctx == null) return;
+        ctx.getSharedPreferences(VPetEngine.PREFS_NAME, Context.MODE_PRIVATE)
+            .edit()
+            .putBoolean(KEY_CLOUD_BACKUP_ENABLED, false)
+            .putBoolean(KEY_PENDING_CLOUD_WIPE, true)
+            .apply();
+        try {
+            new BackupManager(ctx).dataChanged();
+        } catch (Throwable ignored) {
+        }
+    }
+
     @Override
     public void onBackup(ParcelFileDescriptor oldState, BackupDataOutput data, ParcelFileDescriptor newState)
         throws IOException {
+        SharedPreferences prefs = getSharedPreferences(VPetEngine.PREFS_NAME, Context.MODE_PRIVATE);
+        if (prefs.getBoolean(KEY_PENDING_CLOUD_WIPE, false)) {
+            // Writing entity size -1 instructs Android Backup Service to delete the cloud record.
+            data.writeEntityHeader(BACKUP_KEY_SAVE, -1);
+            prefs.edit().putBoolean(KEY_PENDING_CLOUD_WIPE, false).apply();
+            return;
+        }
         if (!isCloudBackupEnabled(this)) {
             return;
         }
-        SharedPreferences prefs = getSharedPreferences(VPetEngine.PREFS_NAME, Context.MODE_PRIVATE);
         String saveJson = prefs.getString(VPetEngine.KEY_SAVE, null);
         if (saveJson == null || saveJson.isEmpty()) {
             return;
