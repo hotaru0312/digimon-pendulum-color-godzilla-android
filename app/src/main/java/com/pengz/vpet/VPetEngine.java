@@ -561,6 +561,8 @@ public class VPetEngine {
         if ("NightmareSoldiers".equalsIgnoreCase(egg) || "nsoc".equals(state.active.version)) return "nsoc";
         if ("WindGuardians".equalsIgnoreCase(egg) || "wguc".equals(state.active.version)) return "wguc";
         if ("MetalEmpire".equalsIgnoreCase(egg) || "memc".equals(state.active.version)) return "memc";
+        if ("SaiyuWarriors".equalsIgnoreCase(egg) || "swac".equals(state.active.version)) return "swac";
+        if ("TohoBraves".equalsIgnoreCase(egg) || "tbrc".equals(state.active.version)) return "tbrc";
         if (state.active.slug != null) {
             if (state.active.slug.startsWith("vb_")) return "vbuc";
             if (state.active.slug.startsWith("nsp_")) return "nspc";
@@ -568,12 +570,14 @@ public class VPetEngine {
             if (state.active.slug.startsWith("nso_")) return "nsoc";
             if (state.active.slug.startsWith("wgu_")) return "wguc";
             if (state.active.slug.startsWith("mem_")) return "memc";
+            if (state.active.slug.startsWith("swa_")) return "swac";
+            if (state.active.slug.startsWith("tbr_")) return "tbrc";
         }
         return "gz";
     }
 
     public boolean isActiveZeroVb() {
-        // Returns true for ANY non-Godzilla PenC version (Zero VB, 1 NSp, 2 DSa, 3 NSo, 4 WGu, 5 MEm): no G-Cells!
+        // Returns true for ANY non-Godzilla PenC version (0-7): no G-Cells!
         return !"gz".equals(getActiveVersion());
     }
 
@@ -585,6 +589,8 @@ public class VPetEngine {
         if ("nsoc".equals(ver)) return state.nsoSlot6Unlocked;
         if ("wguc".equals(ver)) return state.wguSlot6Unlocked;
         if ("memc".equals(ver)) return state.memSlot6Unlocked;
+        if ("swac".equals(ver)) return state.swaSlot6Unlocked;
+        if ("tbrc".equals(ver)) return state.tbrSlot6Unlocked;
         return false;
     }
 
@@ -597,6 +603,8 @@ public class VPetEngine {
         else if ("nsoc".equals(myVer)) state.nsoSlot6Unlocked = true;
         else if ("wguc".equals(myVer)) state.wguSlot6Unlocked = true;
         else if ("memc".equals(myVer)) state.memSlot6Unlocked = true;
+        else if ("swac".equals(myVer)) state.swaSlot6Unlocked = true;
+        else if ("tbrc".equals(myVer)) state.tbrSlot6Unlocked = true;
 
         if ("vbuc".equals(enemyVersion)) state.unlockedBackgroundIds.add("vbu_field");
         else if ("nspc".equals(enemyVersion)) state.unlockedBackgroundIds.add("nsp_field");
@@ -604,6 +612,8 @@ public class VPetEngine {
         else if ("nsoc".equals(enemyVersion)) state.unlockedBackgroundIds.add("nso_field");
         else if ("wguc".equals(enemyVersion)) state.unlockedBackgroundIds.add("wgu_field");
         else if ("memc".equals(enemyVersion)) state.unlockedBackgroundIds.add("mem_field");
+        else if ("swac".equals(enemyVersion)) state.unlockedBackgroundIds.add("swa_field");
+        else if ("tbrc".equals(enemyVersion)) state.unlockedBackgroundIds.add("tbr_field");
         else if ("gz".equals(enemyVersion)) state.unlockedBackgroundIds.add("gcell_1");
 
         if (!"gz".equals(myVer) && !"gz".equals(enemyVersion)) {
@@ -694,6 +704,14 @@ public class VPetEngine {
             m.version = "memc";
             m.slug = "mem_choro";
             state.selectedBackgroundId = "mem_field";
+        } else if ("SaiyuWarriors".equalsIgnoreCase(eggType)) {
+            m.version = "swac";
+            m.slug = "swa_fuka";
+            state.selectedBackgroundId = "swa_field";
+        } else if ("TohoBraves".equalsIgnoreCase(eggType)) {
+            m.version = "tbrc";
+            m.slug = "tbr_tomori";
+            state.selectedBackgroundId = "tbr_field";
         } else if ("Ghidorah".equalsIgnoreCase(eggType)) {
             m.version = "gz";
             m.slug = "puni";
@@ -992,6 +1010,12 @@ public class VPetEngine {
                 } else if ("MetalEmpire".equalsIgnoreCase(m.eggType)) {
                     m.version = "memc";
                     m.slug = "mem_choro";
+                } else if ("SaiyuWarriors".equalsIgnoreCase(m.eggType)) {
+                    m.version = "swac";
+                    m.slug = "swa_fuka";
+                } else if ("TohoBraves".equalsIgnoreCase(m.eggType)) {
+                    m.version = "tbrc";
+                    m.slug = "tbr_tomori";
                 } else if ("Ghidorah".equalsIgnoreCase(m.eggType)) {
                     m.version = "gz";
                     m.slug = "puni";
@@ -1319,6 +1343,20 @@ public class VPetEngine {
         saveNow();
     }
 
+    private void tryTriggerClearQuestEvo() {
+        GameDatabase.MonsterDef def = getActiveDef();
+        if (def == null || def.naturalEvos == null) return;
+        for (GameDatabase.NaturalEvoGroup grp : def.naturalEvos) {
+            if (grp.rules == null) continue;
+            for (GameDatabase.EvoRule r : grp.rules) {
+                if ("clear_quest".equals(r.type)) {
+                    triggerEvolution(grp.targetSlug);
+                    return;
+                }
+            }
+        }
+    }
+
     public void triggerEvolution(String targetSlug) {
         this.evolveFromSlug = state.active.slug;
         this.evolveToSlug = targetSlug;
@@ -1405,7 +1443,7 @@ public class VPetEngine {
                 sound.play("select");
                 break;
             case EGG_SELECT: {
-                int eggCount = state.ghidorahEggUnlocked ? 8 : 7;
+                int eggCount = state.ghidorahEggUnlocked ? 10 : 9;
                 eggCursor = (eggCursor + 1) % eggCount;
                 sound.play("select");
                 break;
@@ -1523,7 +1561,9 @@ public class VPetEngine {
                 else if (eggCursor == 4) chosen = "NightmareSoldiers";
                 else if (eggCursor == 5) chosen = "WindGuardians";
                 else if (eggCursor == 6) chosen = "MetalEmpire";
-                else if (eggCursor == 7 && state.ghidorahEggUnlocked) chosen = "Ghidorah";
+                else if (eggCursor == 7) chosen = "SaiyuWarriors";
+                else if (eggCursor == 8) chosen = "TohoBraves";
+                else if (eggCursor == 9 && state.ghidorahEggUnlocked) chosen = "Ghidorah";
                 else chosen = "Godzilla";
                 boolean traited = state.active.leftTraitedEgg;
                 sound.play("confirm");
@@ -2305,6 +2345,12 @@ public class VPetEngine {
         if ("memc".equals(ver)) {
             return Math.max(0, Math.min(db.memcQuests.size() - 1, state.highestMemcQuestCleared));
         }
+        if ("swac".equals(ver)) {
+            return Math.max(0, Math.min(db.swacQuests.size() - 1, state.highestSwacQuestCleared));
+        }
+        if ("tbrc".equals(ver)) {
+            return Math.max(0, Math.min(db.tbrcQuests.size() - 1, state.highestTbrcQuestCleared));
+        }
         int maxAllowed = Math.min(20, state.highestQuestCleared);
         if (state.omegaObtained && state.highestQuestCleared >= 20) {
             return Math.min(db.quests.size() - 1, 21);
@@ -2669,6 +2715,28 @@ public class VPetEngine {
             if (qIdx == 0) state.unlockedBackgroundIds.add("vbu_net");
             else if (qIdx == 4) state.unlockedBackgroundIds.add("mem_box");
             else if (qIdx == 9) state.unlockedBackgroundIds.add("mem_neo");
+            saveNow();
+            return;
+        }
+        if ("swac".equals(ver)) {
+            if (qIdx + 1 > state.highestSwacQuestCleared) state.highestSwacQuestCleared = qIdx + 1;
+            if (qIdx == 0) state.unlockedBackgroundIds.add("vbu_net");
+            else if (qIdx == 4) state.unlockedBackgroundIds.add("swa_box");
+            else if (qIdx == 9) {
+                state.unlockedBackgroundIds.add("swa_neo");
+                tryTriggerClearQuestEvo();
+            }
+            saveNow();
+            return;
+        }
+        if ("tbrc".equals(ver)) {
+            if (qIdx + 1 > state.highestTbrcQuestCleared) state.highestTbrcQuestCleared = qIdx + 1;
+            if (qIdx == 0) state.unlockedBackgroundIds.add("vbu_net");
+            else if (qIdx == 4) state.unlockedBackgroundIds.add("tbr_box");
+            else if (qIdx == 9) {
+                state.unlockedBackgroundIds.add("tbr_neo");
+                tryTriggerClearQuestEvo();
+            }
             saveNow();
             return;
         }

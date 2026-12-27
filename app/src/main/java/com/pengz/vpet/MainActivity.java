@@ -310,6 +310,7 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
     private String formatEvoRule(GameDatabase.EvoRule r) {
         if (r == null) return "";
         if ("auto".equals(r.type)) return "自動進化";
+        if ("clear_quest".equals(r.type)) return "通關最終Quest關卡(立即進化)";
         if ("death_30".equals(r.type)) return "死亡時30%觸發";
         if ("defeat_10_gmons".equals(r.type)) return "擊敗10隻G怪";
         if ("mode_change".equals(r.type)) return "模式切換";
@@ -410,13 +411,15 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
         if (m.isEgg) {
             evoStatsTv.setText("狀態：孵化倒數中");
             String babySlug = "bota";
-            if ("Ghidorah".equalsIgnoreCase(m.eggType)) babySlug = "dorat";
-            else if ("VirusBusters".equalsIgnoreCase(m.eggType)) babySlug = "vb_nyoki";
+            if ("Ghidorah".equalsIgnoreCase(m.eggType)) babySlug = "puni";
+            else if ("VirusBusters".equalsIgnoreCase(m.eggType)) babySlug = "vb_yukimibota";
             else if ("NatureSpirits".equalsIgnoreCase(m.eggType)) babySlug = "nsp_bubb";
-            else if ("DeepSavers".equalsIgnoreCase(m.eggType)) babySlug = "dsa_pichi";
+            else if ("DeepSavers".equalsIgnoreCase(m.eggType)) babySlug = "dsa_pitch";
             else if ("NightmareSoldiers".equalsIgnoreCase(m.eggType)) babySlug = "nso_moku";
             else if ("WindGuardians".equalsIgnoreCase(m.eggType)) babySlug = "wgu_nyoki";
             else if ("MetalEmpire".equalsIgnoreCase(m.eggType)) babySlug = "mem_choro";
+            else if ("SaiyuWarriors".equalsIgnoreCase(m.eggType)) babySlug = "swa_fuka";
+            else if ("TohoBraves".equalsIgnoreCase(m.eggType)) babySlug = "tbr_tomori";
             evoRoutesTv.setText("孵化路線 → " + displayMonName(babySlug));
             return;
         }

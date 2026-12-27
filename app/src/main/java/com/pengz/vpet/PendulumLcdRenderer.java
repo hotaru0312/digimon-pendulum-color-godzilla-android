@@ -431,7 +431,13 @@ public class PendulumLcdRenderer {
         } else if (engine.eggCursor == 6) {
             eggType = "MetalEmpire";
             label = "MEM";
-        } else if (engine.eggCursor == 7 && engine.state.ghidorahEggUnlocked) {
+        } else if (engine.eggCursor == 7) {
+            eggType = "SaiyuWarriors";
+            label = "SWA";
+        } else if (engine.eggCursor == 8) {
+            eggType = "TohoBraves";
+            label = "TBR";
+        } else if (engine.eggCursor == 9 && engine.state.ghidorahEggUnlocked) {
             eggType = "Ghidorah";
             label = "GHID";
         } else {
@@ -441,8 +447,8 @@ public class PendulumLcdRenderer {
         Bitmap egg = engine.sprites.getEgg(eggType);
         drawMonsterCenteredAt(egg, 28, 72);
         PixelFont.drawCentered(lcdCanvas, label, 68, 28, INK_BLACK, 1, pxPaint);
-        drawRomCursor(engine, 46, 46);
-        drawRomNumber(engine, engine.eggCursor + 1, 1, 70, 48, true, false);
+        drawRomCursor(engine, 44, 46);
+        drawRomNumber(engine, engine.eggCursor + 1, 2, 64, 48, true, false);
     }
 
     // --- Genuine Bandai ROM Over-Background Submenus ---

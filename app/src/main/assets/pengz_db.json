@@ -250,7 +250,73 @@
     "mem_commandra",
     "mem_hicommandra",
     "mem_cargodra",
-    "mem_brigadra"
+    "mem_brigadra",
+    "swa_fuka",
+    "swa_mococo",
+    "swa_kaka",
+    "swa_kame",
+    "swa_fuja",
+    "swa_takin",
+    "swa_hanu",
+    "swa_xique",
+    "swa_gawappa",
+    "swa_lianpu",
+    "swa_ginkaku",
+    "swa_kinkaku",
+    "swa_hakuba",
+    "swa_turuie",
+    "swa_sanzo",
+    "swa_huankun",
+    "swa_chohakkai",
+    "swa_panda",
+    "swa_gokuw",
+    "swa_xingtian",
+    "swa_sago",
+    "swa_andira_d",
+    "swa_erlang",
+    "swa_erlang_b",
+    "swa_xiangpeng",
+    "swa_shagara",
+    "swa_nezha",
+    "swa_nezha_c",
+    "swa_seitengokuw",
+    "swa_dijiang",
+    "swa_takutou",
+    "swa_takutou_w",
+    "swa_jouga",
+    "swa_shaka",
+    "tbr_tomori",
+    "tbr_onibi",
+    "tbr_wanko",
+    "tbr_hani",
+    "tbr_gasa",
+    "tbr_rena",
+    "tbr_siesa",
+    "tbr_peck",
+    "tbr_kokeshi",
+    "tbr_shell",
+    "tbr_musya",
+    "tbr_fuga",
+    "tbr_maneki",
+    "tbr_tenko",
+    "tbr_shishima",
+    "tbr_yatagara_2006",
+    "tbr_karakuru",
+    "tbr_marinbull",
+    "tbr_oboro",
+    "tbr_karaten",
+    "tbr_daruma",
+    "tbr_sekka",
+    "tbr_amaterasu",
+    "tbr_rav",
+    "tbr_rav_b",
+    "tbr_kaguya",
+    "tbr_ryugu",
+    "tbr_zanba",
+    "tbr_tengu",
+    "tbr_arie",
+    "tbr_yukina",
+    "tbr_enma"
   ],
   "monsters": {
     "bota": {
@@ -10839,6 +10905,2719 @@
       "opponentGroup": 65535,
       "isGMon": false,
       "naturalEvos": []
+    },
+    "swa_fuka": {
+      "id": "swa_00",
+      "slug": "swa_fuka",
+      "rawSlug": "fuka",
+      "name": "Fukamon",
+      "nameZh": "Fukamon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "I",
+      "attribute": "Free",
+      "power": 0,
+      "minWeight": 5,
+      "sleepTime": "0:00",
+      "dp": 0,
+      "heartLossMinutes": 3,
+      "conditionHearts": 1,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 1,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_mococo",
+          "rules": [
+            {
+              "type": "auto",
+              "raw": "No requirements"
+            }
+          ]
+        }
+      ]
+    },
+    "swa_mococo": {
+      "id": "swa_01",
+      "slug": "swa_mococo",
+      "rawSlug": "mococo",
+      "name": "Mococomon",
+      "nameZh": "Mococomon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "II",
+      "attribute": "Free",
+      "power": 0,
+      "minWeight": 8,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 30,
+      "conditionHearts": 2,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 2,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_kaka",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 4 Effort Hearts",
+              "minCond": 1,
+              "minEffort": 4,
+              "maxEffort": 4
+            }
+          ]
+        },
+        {
+          "target": "swa_fuja",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 0-3 Effort Hearts",
+              "minCond": 1,
+              "minEffort": 0,
+              "maxEffort": 3
+            }
+          ]
+        },
+        {
+          "target": "swa_takin",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0 Condition Hearts, 1+ Effort Hearts",
+              "minCond": 0,
+              "maxCond": 0,
+              "minEffort": 1,
+              "maxEffort": 4
+            }
+          ]
+        },
+        {
+          "target": "swa_kame",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0 Condition Hearts, 0 Effort Hearts",
+              "minCond": 0,
+              "maxCond": 0,
+              "minEffort": 0,
+              "maxEffort": 0
+            }
+          ]
+        }
+      ]
+    },
+    "swa_kaka": {
+      "id": "swa_02",
+      "slug": "swa_kaka",
+      "rawSlug": "kaka",
+      "name": "Kakamon",
+      "nameZh": "Kakamon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "III",
+      "attribute": "Vaccine",
+      "power": 20,
+      "minWeight": 15,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 2,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 3,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_hanu",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 4 Effort Hearts",
+              "minCond": 1,
+              "minEffort": 4,
+              "maxEffort": 4
+            }
+          ]
+        },
+        {
+          "target": "swa_lianpu",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 0-3 Effort Hearts",
+              "minCond": 1,
+              "minEffort": 0,
+              "maxEffort": 3
+            }
+          ]
+        },
+        {
+          "target": "swa_turuie",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0 Condition Hearts, 2+ Effort Hearts",
+              "minCond": 0,
+              "maxCond": 0,
+              "minEffort": 2,
+              "maxEffort": 4
+            }
+          ]
+        },
+        {
+          "target": "swa_ginkaku",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0 Condition Hearts, 0-1 Effort Hearts",
+              "minCond": 0,
+              "maxCond": 0,
+              "minEffort": 0,
+              "maxEffort": 1
+            }
+          ]
+        }
+      ]
+    },
+    "swa_kame": {
+      "id": "swa_03",
+      "slug": "swa_kame",
+      "rawSlug": "kame",
+      "name": "Kamemon",
+      "nameZh": "Kamemon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "III",
+      "attribute": "Data",
+      "power": 15,
+      "minWeight": 15,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 3,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 4,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_gawappa",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 3+ Effort Hearts",
+              "minCond": 1,
+              "minEffort": 3,
+              "maxEffort": 4
+            }
+          ]
+        },
+        {
+          "target": "swa_xique",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 0-2 Effort Hearts",
+              "minCond": 1,
+              "minEffort": 0,
+              "maxEffort": 2
+            }
+          ]
+        },
+        {
+          "target": "swa_hakuba",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0 Condition Hearts, 2+ Effort Hearts",
+              "minCond": 0,
+              "maxCond": 0,
+              "minEffort": 2,
+              "maxEffort": 4
+            }
+          ]
+        },
+        {
+          "target": "swa_hanu",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0 Condition Hearts, 0-1 Effort Hearts",
+              "minCond": 0,
+              "maxCond": 0,
+              "minEffort": 0,
+              "maxEffort": 1
+            }
+          ]
+        }
+      ]
+    },
+    "swa_fuja": {
+      "id": "swa_04",
+      "slug": "swa_fuja",
+      "rawSlug": "fuja",
+      "name": "Fujamon",
+      "nameZh": "Fujamon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "III",
+      "attribute": "Virus",
+      "power": 25,
+      "minWeight": 10,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 40,
+      "conditionHearts": 3,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 5,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_kinkaku",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 2+ Effort Hearts",
+              "minCond": 1,
+              "minEffort": 2,
+              "maxEffort": 4
+            }
+          ]
+        },
+        {
+          "target": "swa_ginkaku",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 0-1 Effort Hearts",
+              "minCond": 1,
+              "minEffort": 0,
+              "maxEffort": 1
+            }
+          ]
+        },
+        {
+          "target": "swa_xique",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0 Condition Hearts, 1+ Effort Hearts",
+              "minCond": 0,
+              "maxCond": 0,
+              "minEffort": 1,
+              "maxEffort": 4
+            }
+          ]
+        },
+        {
+          "target": "swa_gawappa",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0 Condition Hearts, 0 Effort Hearts",
+              "minCond": 0,
+              "maxCond": 0,
+              "minEffort": 0,
+              "maxEffort": 0
+            }
+          ]
+        }
+      ]
+    },
+    "swa_takin": {
+      "id": "swa_05",
+      "slug": "swa_takin",
+      "rawSlug": "takin",
+      "name": "Takinmon",
+      "nameZh": "Takinmon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "III",
+      "attribute": "Vaccine",
+      "power": 10,
+      "minWeight": 15,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 2,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 6,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_turuie",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 4 Effort Hearts",
+              "minCond": 1,
+              "minEffort": 4,
+              "maxEffort": 4
+            }
+          ]
+        },
+        {
+          "target": "swa_hakuba",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 0-3 Effort Hearts",
+              "minCond": 1,
+              "minEffort": 0,
+              "maxEffort": 3
+            }
+          ]
+        },
+        {
+          "target": "swa_lianpu",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0 Condition Hearts, 1+ Effort Hearts",
+              "minCond": 0,
+              "maxCond": 0,
+              "minEffort": 1,
+              "maxEffort": 4
+            }
+          ]
+        },
+        {
+          "target": "swa_kinkaku",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0 Condition Hearts, 0 Effort Hearts",
+              "minCond": 0,
+              "maxCond": 0,
+              "minEffort": 0,
+              "maxEffort": 0
+            }
+          ]
+        }
+      ]
+    },
+    "swa_hanu": {
+      "id": "swa_06",
+      "slug": "swa_hanu",
+      "rawSlug": "hanu",
+      "name": "Hanumon",
+      "nameZh": "Hanumon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "IV",
+      "attribute": "Vaccine",
+      "power": 36,
+      "minWeight": 20,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 3,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 7,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "swa_xique": {
+      "id": "swa_07",
+      "slug": "swa_xique",
+      "rawSlug": "xique",
+      "name": "Xiquemon",
+      "nameZh": "Xiquemon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "IV",
+      "attribute": "Vaccine",
+      "power": 48,
+      "minWeight": 15,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 60,
+      "conditionHearts": 3,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 8,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_huankun",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "swa_gawappa": {
+      "id": "swa_08",
+      "slug": "swa_gawappa",
+      "rawSlug": "gawappa",
+      "name": "Gawappamon",
+      "nameZh": "Gawappamon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "IV",
+      "attribute": "Data",
+      "power": 44,
+      "minWeight": 20,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 9,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_sago",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "swa_lianpu": {
+      "id": "swa_09",
+      "slug": "swa_lianpu",
+      "rawSlug": "lianpu",
+      "name": "Lianpumon",
+      "nameZh": "Lianpumon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "IV",
+      "attribute": "Data",
+      "power": 50,
+      "minWeight": 20,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 10,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_xingtian",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "swa_ginkaku": {
+      "id": "swa_10",
+      "slug": "swa_ginkaku",
+      "rawSlug": "ginkaku",
+      "name": "Ginkakumon",
+      "nameZh": "Ginkakumon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "IV",
+      "attribute": "Virus",
+      "power": 40,
+      "minWeight": 20,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 11,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_panda",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "swa_kinkaku": {
+      "id": "swa_11",
+      "slug": "swa_kinkaku",
+      "rawSlug": "kinkaku",
+      "name": "Kinkakumon",
+      "nameZh": "Kinkakumon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "IV",
+      "attribute": "Virus",
+      "power": 55,
+      "minWeight": 18,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 60,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 12,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_chohakkai",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "swa_hakuba": {
+      "id": "swa_12",
+      "slug": "swa_hakuba",
+      "rawSlug": "hakuba",
+      "name": "Hakubamon",
+      "nameZh": "Hakubamon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "IV",
+      "attribute": "Vaccine",
+      "power": 60,
+      "minWeight": 18,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 60,
+      "conditionHearts": 3,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 13,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_sanzo",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "swa_turuie": {
+      "id": "swa_13",
+      "slug": "swa_turuie",
+      "rawSlug": "turuie",
+      "name": "Turuiemon",
+      "nameZh": "Turuiemon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "IV",
+      "attribute": "Data",
+      "power": 32,
+      "minWeight": 18,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 3,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 14,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_andira_d",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "swa_sanzo": {
+      "id": "swa_14",
+      "slug": "swa_sanzo",
+      "rawSlug": "sanzo",
+      "name": "Sanzomon",
+      "nameZh": "Sanzomon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "V",
+      "attribute": "Vaccine",
+      "power": 110,
+      "minWeight": 20,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 15,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_erlang",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "swa_huankun": {
+      "id": "swa_15",
+      "slug": "swa_huankun",
+      "rawSlug": "huankun",
+      "name": "Huankunmon",
+      "nameZh": "Huankunmon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "V",
+      "attribute": "Vaccine",
+      "power": 96,
+      "minWeight": 20,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 50,
+      "conditionHearts": 3,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 16,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_xiangpeng",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "swa_chohakkai": {
+      "id": "swa_16",
+      "slug": "swa_chohakkai",
+      "rawSlug": "chohakkai",
+      "name": "Cho-Hakkaimon",
+      "nameZh": "Cho-Hakkaimon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "V",
+      "attribute": "Data",
+      "power": 80,
+      "minWeight": 25,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 50,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 17,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_shagara",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "swa_panda": {
+      "id": "swa_17",
+      "slug": "swa_panda",
+      "rawSlug": "panda",
+      "name": "Pandamon",
+      "nameZh": "Pandamon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "V",
+      "attribute": "Data",
+      "power": 100,
+      "minWeight": 20,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 3,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 18,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_nezha",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "swa_gokuw": {
+      "id": "swa_18",
+      "slug": "swa_gokuw",
+      "rawSlug": "gokuw",
+      "name": "Gokuwmon",
+      "nameZh": "Gokuwmon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "V",
+      "attribute": "Virus",
+      "power": 92,
+      "minWeight": 22,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 3,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 19,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_seitengokuw",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "swa_xingtian": {
+      "id": "swa_19",
+      "slug": "swa_xingtian",
+      "rawSlug": "xingtian",
+      "name": "Xingtianmon",
+      "nameZh": "Xingtianmon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "V",
+      "attribute": "Virus",
+      "power": 105,
+      "minWeight": 28,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 20,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_dijiang",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "swa_sago": {
+      "id": "swa_20",
+      "slug": "swa_sago",
+      "rawSlug": "sago",
+      "name": "Sagomon",
+      "nameZh": "Sagomon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "V",
+      "attribute": "Virus",
+      "power": 84,
+      "minWeight": 25,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 21,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_takutou",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "swa_andira_d": {
+      "id": "swa_21",
+      "slug": "swa_andira_d",
+      "rawSlug": "andira_d",
+      "name": "Andiramon (Deva)",
+      "nameZh": "Andiramon (Deva)",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "V",
+      "attribute": "Data",
+      "power": 88,
+      "minWeight": 28,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 50,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 22,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_jouga",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "swa_erlang": {
+      "id": "swa_22",
+      "slug": "swa_erlang",
+      "rawSlug": "erlang",
+      "name": "Erlangmon",
+      "nameZh": "Erlangmon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "VI",
+      "attribute": "Vaccine",
+      "power": 145,
+      "minWeight": 30,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 23,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_shaka",
+          "rules": [
+            {
+              "type": "clear_quest",
+              "raw": "Clear Area of Quest Mode as Erlangmon"
+            }
+          ]
+        },
+        {
+          "target": "swa_erlang_b",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "Mode Change"
+            }
+          ]
+        }
+      ]
+    },
+    "swa_erlang_b": {
+      "id": "swa_23",
+      "slug": "swa_erlang_b",
+      "rawSlug": "erlang_b",
+      "name": "Erlangmon: Blast Mode",
+      "nameZh": "Erlangmon: Blast Mode",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "III",
+      "attribute": "Vaccine",
+      "power": 165,
+      "minWeight": 5,
+      "sleepTime": "21:00",
+      "dp": 0,
+      "heartLossMinutes": 60,
+      "conditionHearts": 4,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 24,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "swa_xiangpeng": {
+      "id": "swa_24",
+      "slug": "swa_xiangpeng",
+      "rawSlug": "xiangpeng",
+      "name": "Xiangpengmon",
+      "nameZh": "Xiangpengmon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "VI",
+      "attribute": "Vaccine",
+      "power": 140,
+      "minWeight": 30,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 50,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 24,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_shaka",
+          "rules": [
+            {
+              "type": "clear_quest",
+              "raw": "Clear Area of Quest Mode as Xiangpengmon"
+            }
+          ]
+        }
+      ]
+    },
+    "swa_shagara": {
+      "id": "swa_25",
+      "slug": "swa_shagara",
+      "rawSlug": "shagara",
+      "name": "Shagaramon",
+      "nameZh": "Shagaramon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "VI",
+      "attribute": "Data",
+      "power": 155,
+      "minWeight": 28,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 50,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 25,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_shaka",
+          "rules": [
+            {
+              "type": "clear_quest",
+              "raw": "Clear Area of Quest Mode as Shagaramon"
+            }
+          ]
+        }
+      ]
+    },
+    "swa_nezha": {
+      "id": "swa_26",
+      "slug": "swa_nezha",
+      "rawSlug": "nezha",
+      "name": "Nezhamon",
+      "nameZh": "Nezhamon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "VI",
+      "attribute": "Data",
+      "power": 165,
+      "minWeight": 30,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 26,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_nezha_c",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "Mode Change"
+            }
+          ]
+        },
+        {
+          "target": "swa_shaka",
+          "rules": [
+            {
+              "type": "clear_quest",
+              "raw": "Clear Area of Quest Mode as Nezhamon"
+            }
+          ]
+        }
+      ]
+    },
+    "swa_nezha_c": {
+      "id": "swa_27",
+      "slug": "swa_nezha_c",
+      "rawSlug": "nezha_c",
+      "name": "Nezhamon: Crimson Mode",
+      "nameZh": "Nezhamon: Crimson Mode",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "III",
+      "attribute": "Data",
+      "power": 185,
+      "minWeight": 5,
+      "sleepTime": "21:00",
+      "dp": 0,
+      "heartLossMinutes": 60,
+      "conditionHearts": 4,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 28,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "swa_seitengokuw": {
+      "id": "swa_28",
+      "slug": "swa_seitengokuw",
+      "rawSlug": "seitengokuw",
+      "name": "Seiten Gokuwmon",
+      "nameZh": "Seiten Gokuwmon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "VI",
+      "attribute": "Virus",
+      "power": 180,
+      "minWeight": 28,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 27,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_shaka",
+          "rules": [
+            {
+              "type": "clear_quest",
+              "raw": "Clear Area of Quest Mode as Seiten Gokuwmon"
+            }
+          ]
+        }
+      ]
+    },
+    "swa_dijiang": {
+      "id": "swa_29",
+      "slug": "swa_dijiang",
+      "rawSlug": "dijiang",
+      "name": "Dijiangmon",
+      "nameZh": "Dijiangmon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "VI",
+      "attribute": "Virus",
+      "power": 150,
+      "minWeight": 28,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 28,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_shaka",
+          "rules": [
+            {
+              "type": "clear_quest",
+              "raw": "Clear Area of Quest Mode as Dijiangmon"
+            }
+          ]
+        }
+      ]
+    },
+    "swa_takutou": {
+      "id": "swa_30",
+      "slug": "swa_takutou",
+      "rawSlug": "takutou",
+      "name": "Takutoumon",
+      "nameZh": "Takutoumon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "VI",
+      "attribute": "Vaccine",
+      "power": 170,
+      "minWeight": 30,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 50,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 29,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_takutou_w",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "Mode Change"
+            }
+          ]
+        },
+        {
+          "target": "swa_shaka",
+          "rules": [
+            {
+              "type": "clear_quest",
+              "raw": "Clear Area of Quest Mode as Takutoumon"
+            }
+          ]
+        }
+      ]
+    },
+    "swa_takutou_w": {
+      "id": "swa_31",
+      "slug": "swa_takutou_w",
+      "rawSlug": "takutou_w",
+      "name": "Takutoumon: Wrath Mode",
+      "nameZh": "Takutoumon: Wrath Mode",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "III",
+      "attribute": "Vaccine",
+      "power": 190,
+      "minWeight": 5,
+      "sleepTime": "21:00",
+      "dp": 0,
+      "heartLossMinutes": 60,
+      "conditionHearts": 4,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 32,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "swa_jouga": {
+      "id": "swa_32",
+      "slug": "swa_jouga",
+      "rawSlug": "jouga",
+      "name": "Jougamon",
+      "nameZh": "Jougamon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "VI",
+      "attribute": "Vaccine",
+      "power": 160,
+      "minWeight": 35,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 30,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "swa_shaka",
+          "rules": [
+            {
+              "type": "clear_quest",
+              "raw": "Clear Area of Quest Mode as Jougamon"
+            }
+          ]
+        }
+      ]
+    },
+    "swa_shaka": {
+      "id": "swa_33",
+      "slug": "swa_shaka",
+      "rawSlug": "shaka",
+      "name": "Shakamon",
+      "nameZh": "Shakamon",
+      "version": "swac",
+      "egg": "SaiyuWarriors",
+      "stage": "VI",
+      "attribute": "Vaccine",
+      "power": 205,
+      "minWeight": 35,
+      "sleepTime": "23:00",
+      "dp": 70,
+      "heartLossMinutes": 70,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 31,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "tbr_tomori": {
+      "id": "tbr_00",
+      "slug": "tbr_tomori",
+      "rawSlug": "tomori",
+      "name": "Tomorimon",
+      "nameZh": "Tomorimon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "I",
+      "attribute": "Free",
+      "power": 0,
+      "minWeight": 5,
+      "sleepTime": "0:00",
+      "dp": 0,
+      "heartLossMinutes": 3,
+      "conditionHearts": 1,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 1,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_onibi",
+          "rules": [
+            {
+              "type": "auto",
+              "raw": "No requirements"
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_onibi": {
+      "id": "tbr_01",
+      "slug": "tbr_onibi",
+      "rawSlug": "onibi",
+      "name": "Onibimon",
+      "nameZh": "Onibimon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "II",
+      "attribute": "Free",
+      "power": 0,
+      "minWeight": 8,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 30,
+      "conditionHearts": 2,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 2,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_wanko",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 3+ Effort Hearts",
+              "minCond": 1,
+              "minEffort": 3,
+              "maxEffort": 4
+            }
+          ]
+        },
+        {
+          "target": "tbr_hani",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 0-2 Effort Hearts",
+              "minCond": 1,
+              "minEffort": 0,
+              "maxEffort": 2
+            }
+          ]
+        },
+        {
+          "target": "tbr_gasa",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0 Condition Hearts, 2+ Effort Hearts",
+              "minCond": 0,
+              "maxCond": 0,
+              "minEffort": 2,
+              "maxEffort": 4
+            }
+          ]
+        },
+        {
+          "target": "tbr_rena",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0 Condition Hearts, 0-1 Effort Hearts",
+              "minCond": 0,
+              "maxCond": 0,
+              "minEffort": 0,
+              "maxEffort": 1
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_wanko": {
+      "id": "tbr_02",
+      "slug": "tbr_wanko",
+      "rawSlug": "wanko",
+      "name": "Wankomon",
+      "nameZh": "Wankomon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "III",
+      "attribute": "Vaccine",
+      "power": 25,
+      "minWeight": 12,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 2,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 3,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_siesa",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 3+ Effort Hearts",
+              "minCond": 1,
+              "minEffort": 3,
+              "maxEffort": 4
+            }
+          ]
+        },
+        {
+          "target": "tbr_musya",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 0-2 Effort Hearts",
+              "minCond": 1,
+              "minEffort": 0,
+              "maxEffort": 2
+            }
+          ]
+        },
+        {
+          "target": "tbr_kokeshi",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0 Condition Hearts, 2+ Effort Hearts",
+              "minCond": 0,
+              "maxCond": 0,
+              "minEffort": 2,
+              "maxEffort": 4
+            }
+          ]
+        },
+        {
+          "target": "tbr_tenko",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0 Condition Hearts, 0-1 Effort Hearts",
+              "minCond": 0,
+              "maxCond": 0,
+              "minEffort": 0,
+              "maxEffort": 1
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_hani": {
+      "id": "tbr_03",
+      "slug": "tbr_hani",
+      "rawSlug": "hani",
+      "name": "Hanimon",
+      "nameZh": "Hanimon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "III",
+      "attribute": "Data",
+      "power": 20,
+      "minWeight": 12,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 3,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 4,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_kokeshi",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 2+ Effort Hearts",
+              "minCond": 1,
+              "minEffort": 2,
+              "maxEffort": 4
+            }
+          ]
+        },
+        {
+          "target": "tbr_fuga",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 0-1 Effort Hearts",
+              "minCond": 1,
+              "minEffort": 0,
+              "maxEffort": 1
+            }
+          ]
+        },
+        {
+          "target": "tbr_maneki",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0 Condition Hearts, 4 Effort Hearts",
+              "minCond": 0,
+              "maxCond": 0,
+              "minEffort": 4,
+              "maxEffort": 4
+            }
+          ]
+        },
+        {
+          "target": "tbr_shell",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0 Condition Hearts, 0-3 Effort Hearts",
+              "minCond": 0,
+              "maxCond": 0,
+              "minEffort": 0,
+              "maxEffort": 3
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_gasa": {
+      "id": "tbr_04",
+      "slug": "tbr_gasa",
+      "rawSlug": "gasa",
+      "name": "Gasamon",
+      "nameZh": "Gasamon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "III",
+      "attribute": "Virus",
+      "power": 15,
+      "minWeight": 10,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 40,
+      "conditionHearts": 2,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 5,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_maneki",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 3+ Effort Hearts",
+              "minCond": 1,
+              "minEffort": 3,
+              "maxEffort": 4
+            }
+          ]
+        },
+        {
+          "target": "tbr_shell",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 0-2 Effort Hearts",
+              "minCond": 1,
+              "minEffort": 0,
+              "maxEffort": 2
+            }
+          ]
+        },
+        {
+          "target": "tbr_musya",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0 Condition Hearts, 1+ Effort Hearts",
+              "minCond": 0,
+              "maxCond": 0,
+              "minEffort": 1,
+              "maxEffort": 4
+            }
+          ]
+        },
+        {
+          "target": "tbr_peck",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0 Condition Hearts, 0 Effort Hearts",
+              "minCond": 0,
+              "maxCond": 0,
+              "minEffort": 0,
+              "maxEffort": 0
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_rena": {
+      "id": "tbr_05",
+      "slug": "tbr_rena",
+      "rawSlug": "rena",
+      "name": "Renamon",
+      "nameZh": "Renamon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "III",
+      "attribute": "Data",
+      "power": 10,
+      "minWeight": 10,
+      "sleepTime": "20:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 3,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 6,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_tenko",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 4 Effort Hearts",
+              "minCond": 1,
+              "minEffort": 4,
+              "maxEffort": 4
+            }
+          ]
+        },
+        {
+          "target": "tbr_peck",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 0-3 Effort Hearts",
+              "minCond": 1,
+              "minEffort": 0,
+              "maxEffort": 3
+            }
+          ]
+        },
+        {
+          "target": "tbr_siesa",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0 Condition Hearts, 3+ Effort Hearts",
+              "minCond": 0,
+              "maxCond": 0,
+              "minEffort": 3,
+              "maxEffort": 4
+            }
+          ]
+        },
+        {
+          "target": "tbr_fuga",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "0 Condition Hearts, 0-2 Effort Hearts",
+              "minCond": 0,
+              "maxCond": 0,
+              "minEffort": 0,
+              "maxEffort": 2
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_siesa": {
+      "id": "tbr_06",
+      "slug": "tbr_siesa",
+      "rawSlug": "siesa",
+      "name": "Siesamon",
+      "nameZh": "Siesamon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "IV",
+      "attribute": "Vaccine",
+      "power": 44,
+      "minWeight": 15,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 3,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 7,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_shishima",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_peck": {
+      "id": "tbr_07",
+      "slug": "tbr_peck",
+      "rawSlug": "peck",
+      "name": "Peckmon",
+      "nameZh": "Peckmon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "IV",
+      "attribute": "Vaccine",
+      "power": 32,
+      "minWeight": 12,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 60,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 8,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_yatagara_2006",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_kokeshi": {
+      "id": "tbr_08",
+      "slug": "tbr_kokeshi",
+      "rawSlug": "kokeshi",
+      "name": "Kokeshimon",
+      "nameZh": "Kokeshimon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "IV",
+      "attribute": "Data",
+      "power": 50,
+      "minWeight": 18,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 9,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_karakuru",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_shell": {
+      "id": "tbr_09",
+      "slug": "tbr_shell",
+      "rawSlug": "shell",
+      "name": "Shellmon",
+      "nameZh": "Shellmon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "IV",
+      "attribute": "Data",
+      "power": 40,
+      "minWeight": 15,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 10,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_marinbull",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_musya": {
+      "id": "tbr_10",
+      "slug": "tbr_musya",
+      "rawSlug": "musya",
+      "name": "Musyamon",
+      "nameZh": "Musyamon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "IV",
+      "attribute": "Virus",
+      "power": 36,
+      "minWeight": 20,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 11,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_oboro",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_fuga": {
+      "id": "tbr_11",
+      "slug": "tbr_fuga",
+      "rawSlug": "fuga",
+      "name": "Fugamon",
+      "nameZh": "Fugamon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "IV",
+      "attribute": "Virus",
+      "power": 48,
+      "minWeight": 20,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 60,
+      "conditionHearts": 3,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 12,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_karaten",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_maneki": {
+      "id": "tbr_12",
+      "slug": "tbr_maneki",
+      "rawSlug": "maneki",
+      "name": "Manekimon",
+      "nameZh": "Manekimon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "IV",
+      "attribute": "Vaccine",
+      "power": 55,
+      "minWeight": 20,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 60,
+      "conditionHearts": 3,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 13,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_daruma",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_tenko": {
+      "id": "tbr_13",
+      "slug": "tbr_tenko",
+      "rawSlug": "tenko",
+      "name": "Tenkomon",
+      "nameZh": "Tenkomon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "IV",
+      "attribute": "Virus",
+      "power": 60,
+      "minWeight": 18,
+      "sleepTime": "21:00",
+      "dp": 50,
+      "heartLossMinutes": 50,
+      "conditionHearts": 3,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 14,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_sekka",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_shishima": {
+      "id": "tbr_14",
+      "slug": "tbr_shishima",
+      "rawSlug": "shishima",
+      "name": "Shishimamon",
+      "nameZh": "Shishimamon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "V",
+      "attribute": "Vaccine",
+      "power": 100,
+      "minWeight": 25,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 3,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 15,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_amaterasu",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_yatagara_2006": {
+      "id": "tbr_15",
+      "slug": "tbr_yatagara_2006",
+      "rawSlug": "yatagara_2006",
+      "name": "Yatagaramon (2006)",
+      "nameZh": "Yatagaramon (2006)",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "V",
+      "attribute": "Vaccine",
+      "power": 84,
+      "minWeight": 22,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 50,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 16,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_rav",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_karakuru": {
+      "id": "tbr_16",
+      "slug": "tbr_karakuru",
+      "rawSlug": "karakuru",
+      "name": "Karakurumon",
+      "nameZh": "Karakurumon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "V",
+      "attribute": "Data",
+      "power": 110,
+      "minWeight": 28,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 50,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 17,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_kaguya",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_marinbull": {
+      "id": "tbr_17",
+      "slug": "tbr_marinbull",
+      "rawSlug": "marinbull",
+      "name": "Marin Bullmon",
+      "nameZh": "Marin Bullmon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "V",
+      "attribute": "Data",
+      "power": 92,
+      "minWeight": 25,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 3,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 18,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_ryugu",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_oboro": {
+      "id": "tbr_18",
+      "slug": "tbr_oboro",
+      "rawSlug": "oboro",
+      "name": "Oboromon",
+      "nameZh": "Oboromon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "V",
+      "attribute": "Virus",
+      "power": 88,
+      "minWeight": 20,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 3,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 19,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_zanba",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_karaten": {
+      "id": "tbr_19",
+      "slug": "tbr_karaten",
+      "rawSlug": "karaten",
+      "name": "Karatenmon",
+      "nameZh": "Karatenmon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "V",
+      "attribute": "Virus",
+      "power": 80,
+      "minWeight": 20,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 20,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_tengu",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_daruma": {
+      "id": "tbr_20",
+      "slug": "tbr_daruma",
+      "rawSlug": "daruma",
+      "name": "Darumamon",
+      "nameZh": "Darumamon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "V",
+      "attribute": "Vaccine",
+      "power": 96,
+      "minWeight": 28,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 21,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_arie",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_sekka": {
+      "id": "tbr_21",
+      "slug": "tbr_sekka",
+      "rawSlug": "sekka",
+      "name": "Sekkamon",
+      "nameZh": "Sekkamon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "V",
+      "attribute": "Virus",
+      "power": 105,
+      "minWeight": 25,
+      "sleepTime": "22:00",
+      "dp": 60,
+      "heartLossMinutes": 50,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 22,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_yukina",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio (See FAQ for details on lower Win Ratios)",
+              "minCond": 1,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_amaterasu": {
+      "id": "tbr_22",
+      "slug": "tbr_amaterasu",
+      "rawSlug": "amaterasu",
+      "name": "Amaterasumon",
+      "nameZh": "Amaterasumon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "VI",
+      "attribute": "Vaccine",
+      "power": 170,
+      "minWeight": 35,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 23,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_enma",
+          "rules": [
+            {
+              "type": "clear_quest",
+              "raw": "Clear Area of Quest Mode as Amaterasumon"
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_rav": {
+      "id": "tbr_23",
+      "slug": "tbr_rav",
+      "rawSlug": "rav",
+      "name": "Ravmon",
+      "nameZh": "Ravmon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "VI",
+      "attribute": "Vaccine",
+      "power": 155,
+      "minWeight": 28,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 50,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 24,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_enma",
+          "rules": [
+            {
+              "type": "clear_quest",
+              "raw": "Clear Area of Quest Mode as Ravmon"
+            }
+          ]
+        },
+        {
+          "target": "tbr_rav_b",
+          "rules": [
+            {
+              "type": "timer",
+              "raw": "Mode Change"
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_rav_b": {
+      "id": "tbr_24",
+      "slug": "tbr_rav_b",
+      "rawSlug": "rav_b",
+      "name": "Ravmon: Burst Mode",
+      "nameZh": "Ravmon: Burst Mode",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "III",
+      "attribute": "Vaccine",
+      "power": 175,
+      "minWeight": 5,
+      "sleepTime": "21:00",
+      "dp": 0,
+      "heartLossMinutes": 60,
+      "conditionHearts": 4,
+      "canBattle": false,
+      "canJogress": false,
+      "libraryNumber": 25,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
+    },
+    "tbr_kaguya": {
+      "id": "tbr_25",
+      "slug": "tbr_kaguya",
+      "rawSlug": "kaguya",
+      "name": "Kaguyamon",
+      "nameZh": "Kaguyamon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "VI",
+      "attribute": "Data",
+      "power": 160,
+      "minWeight": 35,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 50,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 25,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_enma",
+          "rules": [
+            {
+              "type": "clear_quest",
+              "raw": "Clear Area of Quest Mode as Kaguyamon"
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_ryugu": {
+      "id": "tbr_26",
+      "slug": "tbr_ryugu",
+      "rawSlug": "ryugu",
+      "name": "Ryugumon",
+      "nameZh": "Ryugumon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "VI",
+      "attribute": "Data",
+      "power": 180,
+      "minWeight": 30,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 26,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_enma",
+          "rules": [
+            {
+              "type": "clear_quest",
+              "raw": "Clear Area of Quest Mode as Ryugumon"
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_zanba": {
+      "id": "tbr_27",
+      "slug": "tbr_zanba",
+      "rawSlug": "zanba",
+      "name": "Zanbamon",
+      "nameZh": "Zanbamon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "VI",
+      "attribute": "Virus",
+      "power": 140,
+      "minWeight": 35,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 27,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_enma",
+          "rules": [
+            {
+              "type": "clear_quest",
+              "raw": "Clear Area of Quest Mode as Zanbamon"
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_tengu": {
+      "id": "tbr_28",
+      "slug": "tbr_tengu",
+      "rawSlug": "tengu",
+      "name": "Tengumon",
+      "nameZh": "Tengumon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "VI",
+      "attribute": "Virus",
+      "power": 165,
+      "minWeight": 32,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": true,
+      "libraryNumber": 28,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_enma",
+          "rules": [
+            {
+              "type": "clear_quest",
+              "raw": "Clear Area of Quest Mode as Tengumon"
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_arie": {
+      "id": "tbr_29",
+      "slug": "tbr_arie",
+      "rawSlug": "arie",
+      "name": "Ariemon",
+      "nameZh": "Ariemon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "VI",
+      "attribute": "Data",
+      "power": 145,
+      "minWeight": 30,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 50,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 29,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_enma",
+          "rules": [
+            {
+              "type": "clear_quest",
+              "raw": "Clear Area of Quest Mode as Ariemon"
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_yukina": {
+      "id": "tbr_30",
+      "slug": "tbr_yukina",
+      "rawSlug": "yukina",
+      "name": "Yukinamon",
+      "nameZh": "Yukinamon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "VI",
+      "attribute": "Virus",
+      "power": 150,
+      "minWeight": 28,
+      "sleepTime": "23:00",
+      "dp": 60,
+      "heartLossMinutes": 60,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 30,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": [
+        {
+          "target": "tbr_enma",
+          "rules": [
+            {
+              "type": "clear_quest",
+              "raw": "Clear Area of Quest Mode as Yukinamon"
+            }
+          ]
+        }
+      ]
+    },
+    "tbr_enma": {
+      "id": "tbr_31",
+      "slug": "tbr_enma",
+      "rawSlug": "enma",
+      "name": "Enmamon",
+      "nameZh": "Enmamon",
+      "version": "tbrc",
+      "egg": "TohoBraves",
+      "stage": "VI",
+      "attribute": "Virus",
+      "power": 205,
+      "minWeight": 38,
+      "sleepTime": "23:00",
+      "dp": 70,
+      "heartLossMinutes": 70,
+      "conditionHearts": 4,
+      "canBattle": true,
+      "canJogress": false,
+      "libraryNumber": 31,
+      "timeGroup": 65535,
+      "opponentGroup": 65535,
+      "isGMon": false,
+      "naturalEvos": []
     }
   },
   "jogressMatrix": {
@@ -11272,6 +14051,48 @@
     },
     "metalgaruru": {
       "vb_wargrey": "vb_omega"
+    },
+    "swa_chohakkai": {
+      "swa_gokuw": "swa_seitengokuw",
+      "swa_sago": "swa_seitengokuw"
+    },
+    "swa_gokuw": {
+      "swa_chohakkai": "swa_seitengokuw",
+      "swa_sago": "swa_seitengokuw"
+    },
+    "swa_sago": {
+      "swa_chohakkai": "swa_seitengokuw",
+      "swa_gokuw": "swa_seitengokuw"
+    },
+    "swa_erlang": {
+      "swa_nezha": "swa_shaka",
+      "swa_takutou": "swa_shaka"
+    },
+    "swa_nezha": {
+      "swa_erlang": "swa_shaka",
+      "swa_takutou": "swa_shaka"
+    },
+    "swa_takutou": {
+      "swa_erlang": "swa_shaka",
+      "swa_nezha": "swa_shaka"
+    },
+    "tbr_shishima": {
+      "tbr_daruma": "tbr_amaterasu"
+    },
+    "tbr_daruma": {
+      "tbr_shishima": "tbr_amaterasu"
+    },
+    "tbr_amaterasu": {
+      "tbr_kaguya": "tbr_enma",
+      "tbr_ryugu": "tbr_enma"
+    },
+    "tbr_kaguya": {
+      "tbr_amaterasu": "tbr_enma",
+      "tbr_ryugu": "tbr_enma"
+    },
+    "tbr_ryugu": {
+      "tbr_amaterasu": "tbr_enma",
+      "tbr_kaguya": "tbr_enma"
     }
   },
   "quests": [
@@ -12623,6 +15444,60 @@
       "day": "bg_mem_neo.png",
       "dusk": "bg_mem_neo.png",
       "night": "bg_mem_neo.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "swa_field",
+      "name": "SaiyuWarriors",
+      "nameZh": "西遊戰士",
+      "day": "bg_swa_day.png",
+      "dusk": "bg_swa_dusk.png",
+      "night": "bg_swa_night.png",
+      "defaultUnlocked": true
+    },
+    {
+      "id": "swa_box",
+      "name": "SWA Box Art",
+      "nameZh": "SWA 包裝背景",
+      "day": "bg_swa_room.png",
+      "dusk": "bg_swa_room.png",
+      "night": "bg_swa_room.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "swa_neo",
+      "name": "SWA Field Alt",
+      "nameZh": "SWA Alt",
+      "day": "bg_swa_neo.png",
+      "dusk": "bg_swa_neo.png",
+      "night": "bg_swa_neo.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "tbr_field",
+      "name": "TohoBraves",
+      "nameZh": "東方勇者",
+      "day": "bg_tbr_day.png",
+      "dusk": "bg_tbr_dusk.png",
+      "night": "bg_tbr_night.png",
+      "defaultUnlocked": true
+    },
+    {
+      "id": "tbr_box",
+      "name": "TBR Box Art",
+      "nameZh": "TBR 包裝背景",
+      "day": "bg_tbr_room.png",
+      "dusk": "bg_tbr_room.png",
+      "night": "bg_tbr_room.png",
+      "defaultUnlocked": false
+    },
+    {
+      "id": "tbr_neo",
+      "name": "TBR Field Alt",
+      "nameZh": "TBR Alt",
+      "day": "bg_tbr_neo.png",
+      "dusk": "bg_tbr_neo.png",
+      "night": "bg_tbr_neo.png",
       "defaultUnlocked": false
     }
   ],
@@ -14441,6 +17316,610 @@
       },
       {
         "target": "mem_mugendra",
+        "stage": "V",
+        "attrs": [
+          "Data",
+          "Virus"
+        ]
+      }
+    ],
+    "swa_hanu": [
+      {
+        "target": "swa_panda",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine",
+          "Data"
+        ]
+      },
+      {
+        "target": "swa_andira_d",
+        "stage": "IV",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "swa_xique": [
+      {
+        "target": "swa_sago",
+        "stage": "IV",
+        "attrs": [
+          "Virus"
+        ]
+      },
+      {
+        "target": "swa_sanzo",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine",
+          "Data"
+        ]
+      }
+    ],
+    "swa_gawappa": [
+      {
+        "target": "swa_huankun",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "swa_panda",
+        "stage": "IV",
+        "attrs": [
+          "Data"
+        ]
+      },
+      {
+        "target": "swa_xingtian",
+        "stage": "IV",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "swa_lianpu": [
+      {
+        "target": "swa_sanzo",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "swa_andira_d",
+        "stage": "IV",
+        "attrs": [
+          "Data"
+        ]
+      },
+      {
+        "target": "swa_sago",
+        "stage": "IV",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "swa_ginkaku": [
+      {
+        "target": "swa_andira_d",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "swa_xingtian",
+        "stage": "IV",
+        "attrs": [
+          "Data",
+          "Virus"
+        ]
+      }
+    ],
+    "swa_kinkaku": [
+      {
+        "target": "swa_huankun",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "swa_gokuw",
+        "stage": "IV",
+        "attrs": [
+          "Data",
+          "Virus"
+        ]
+      }
+    ],
+    "swa_hakuba": [
+      {
+        "target": "swa_huankun",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine",
+          "Data"
+        ]
+      },
+      {
+        "target": "swa_chohakkai",
+        "stage": "IV",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "swa_turuie": [
+      {
+        "target": "swa_sanzo",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "swa_chohakkai",
+        "stage": "IV",
+        "attrs": [
+          "Data"
+        ]
+      },
+      {
+        "target": "swa_gokuw",
+        "stage": "IV",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "swa_sanzo": [
+      {
+        "target": "swa_nezha",
+        "stage": "V",
+        "attrs": [
+          "Virus"
+        ]
+      },
+      {
+        "target": "swa_takutou",
+        "stage": "V",
+        "attrs": [
+          "Vaccine",
+          "Data"
+        ]
+      }
+    ],
+    "swa_huankun": [
+      {
+        "target": "swa_shagara",
+        "stage": "V",
+        "attrs": [
+          "Vaccine",
+          "Data"
+        ]
+      },
+      {
+        "target": "swa_dijiang",
+        "stage": "V",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "swa_chohakkai": [
+      {
+        "target": "swa_jouga",
+        "stage": "V",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "swa_nezha",
+        "stage": "V",
+        "attrs": [
+          "Data"
+        ]
+      },
+      {
+        "target": "swa_dijiang",
+        "stage": "V",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "swa_panda": [
+      {
+        "target": "swa_erlang",
+        "stage": "V",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "swa_shagara",
+        "stage": "V",
+        "attrs": [
+          "Data"
+        ]
+      },
+      {
+        "target": "swa_seitengokuw",
+        "stage": "V",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "swa_gokuw": [
+      {
+        "target": "swa_nezha",
+        "stage": "V",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "swa_dijiang",
+        "stage": "V",
+        "attrs": [
+          "Data",
+          "Virus"
+        ]
+      }
+    ],
+    "swa_xingtian": [
+      {
+        "target": "swa_takutou",
+        "stage": "V",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "swa_seitengokuw",
+        "stage": "V",
+        "attrs": [
+          "Data",
+          "Virus"
+        ]
+      }
+    ],
+    "swa_sago": [
+      {
+        "target": "swa_xiangpeng",
+        "stage": "V",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "swa_shagara",
+        "stage": "V",
+        "attrs": [
+          "Data",
+          "Virus"
+        ]
+      }
+    ],
+    "swa_andira_d": [
+      {
+        "target": "swa_erlang",
+        "stage": "V",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "swa_shagara",
+        "stage": "V",
+        "attrs": [
+          "Data"
+        ]
+      },
+      {
+        "target": "swa_dijiang",
+        "stage": "V",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "tbr_siesa": [
+      {
+        "target": "tbr_daruma",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine",
+          "Data"
+        ]
+      },
+      {
+        "target": "tbr_karakuru",
+        "stage": "IV",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "tbr_peck": [
+      {
+        "target": "tbr_shishima",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine",
+          "Data"
+        ]
+      },
+      {
+        "target": "tbr_karaten",
+        "stage": "IV",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "tbr_kokeshi": [
+      {
+        "target": "tbr_daruma",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "tbr_marinbull",
+        "stage": "IV",
+        "attrs": [
+          "Data"
+        ]
+      },
+      {
+        "target": "tbr_oboro",
+        "stage": "IV",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "tbr_shell": [
+      {
+        "target": "tbr_yatagara_2006",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "tbr_karakuru",
+        "stage": "IV",
+        "attrs": [
+          "Data"
+        ]
+      },
+      {
+        "target": "tbr_sekka",
+        "stage": "IV",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "tbr_musya": [
+      {
+        "target": "tbr_karakuru",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "tbr_karaten",
+        "stage": "IV",
+        "attrs": [
+          "Data",
+          "Virus"
+        ]
+      }
+    ],
+    "tbr_fuga": [
+      {
+        "target": "tbr_marinbull",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "tbr_oboro",
+        "stage": "IV",
+        "attrs": [
+          "Data",
+          "Virus"
+        ]
+      }
+    ],
+    "tbr_maneki": [
+      {
+        "target": "tbr_yatagara_2006",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine",
+          "Data"
+        ]
+      },
+      {
+        "target": "tbr_sekka",
+        "stage": "IV",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "tbr_tenko": [
+      {
+        "target": "tbr_shishima",
+        "stage": "IV",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "tbr_daruma",
+        "stage": "IV",
+        "attrs": [
+          "Data",
+          "Virus"
+        ]
+      }
+    ],
+    "tbr_shishima": [
+      {
+        "target": "tbr_arie",
+        "stage": "V",
+        "attrs": [
+          "Vaccine",
+          "Data"
+        ]
+      },
+      {
+        "target": "tbr_zanba",
+        "stage": "V",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "tbr_yatagara_2006": [
+      {
+        "target": "tbr_kaguya",
+        "stage": "V",
+        "attrs": [
+          "Vaccine",
+          "Data"
+        ]
+      },
+      {
+        "target": "tbr_tengu",
+        "stage": "V",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "tbr_karakuru": [
+      {
+        "target": "tbr_rav",
+        "stage": "V",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "tbr_ryugu",
+        "stage": "V",
+        "attrs": [
+          "Data"
+        ]
+      },
+      {
+        "target": "tbr_yukina",
+        "stage": "V",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "tbr_marinbull": [
+      {
+        "target": "tbr_amaterasu",
+        "stage": "V",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "tbr_kaguya",
+        "stage": "V",
+        "attrs": [
+          "Data"
+        ]
+      },
+      {
+        "target": "tbr_yukina",
+        "stage": "V",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "tbr_oboro": [
+      {
+        "target": "tbr_amaterasu",
+        "stage": "V",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "tbr_tengu",
+        "stage": "V",
+        "attrs": [
+          "Data",
+          "Virus"
+        ]
+      }
+    ],
+    "tbr_karaten": [
+      {
+        "target": "tbr_rav",
+        "stage": "V",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "tbr_zanba",
+        "stage": "V",
+        "attrs": [
+          "Data",
+          "Virus"
+        ]
+      }
+    ],
+    "tbr_daruma": [
+      {
+        "target": "tbr_amaterasu",
+        "stage": "V",
+        "attrs": [
+          "Vaccine",
+          "Data"
+        ]
+      },
+      {
+        "target": "tbr_zanba",
+        "stage": "V",
+        "attrs": [
+          "Virus"
+        ]
+      }
+    ],
+    "tbr_sekka": [
+      {
+        "target": "tbr_arie",
+        "stage": "V",
+        "attrs": [
+          "Vaccine"
+        ]
+      },
+      {
+        "target": "tbr_ryugu",
         "stage": "V",
         "attrs": [
           "Data",
@@ -16425,6 +19904,680 @@
           "attribute": "Virus",
           "power": 205,
           "pattern": "12222",
+          "handicap": 0
+        }
+      ],
+      "unlock": "Field Alt"
+    }
+  ],
+  "swacOrder": [
+    "swa_fuka",
+    "swa_mococo",
+    "swa_kaka",
+    "swa_kame",
+    "swa_fuja",
+    "swa_takin",
+    "swa_hanu",
+    "swa_xique",
+    "swa_gawappa",
+    "swa_lianpu",
+    "swa_ginkaku",
+    "swa_kinkaku",
+    "swa_hakuba",
+    "swa_turuie",
+    "swa_sanzo",
+    "swa_huankun",
+    "swa_chohakkai",
+    "swa_panda",
+    "swa_gokuw",
+    "swa_xingtian",
+    "swa_sago",
+    "swa_andira_d",
+    "swa_erlang",
+    "swa_erlang_b",
+    "swa_xiangpeng",
+    "swa_shagara",
+    "swa_nezha",
+    "swa_nezha_c",
+    "swa_seitengokuw",
+    "swa_dijiang",
+    "swa_takutou",
+    "swa_takutou_w",
+    "swa_jouga",
+    "swa_shaka"
+  ],
+  "swacQuests": [
+    {
+      "stage": "Stage 1 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "swa_takin",
+          "name": "Takinmon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "swa_kame",
+          "name": "Kamemon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "swa_kaka",
+          "name": "Kakamon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": "Box Art"
+    },
+    {
+      "stage": "Stage 2 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "swa_fuja",
+          "name": "Fujamon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "swa_turuie",
+          "name": "Turuiemon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "swa_hanu",
+          "name": "Hanumon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 3 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "swa_gawappa",
+          "name": "Gawappamon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "swa_ginkaku",
+          "name": "Ginkakumon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "swa_kinkaku",
+          "name": "Kinkakumon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 4 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "swa_xique",
+          "name": "Xiquemon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "swa_lianpu",
+          "name": "Lianpumon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "swa_hakuba",
+          "name": "Hakubamon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 5 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "swa_andira_d",
+          "name": "Andiramon (Deva)",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "swa_panda",
+          "name": "Pandamon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "swa_huankun",
+          "name": "Huankunmon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": "Living Quarters"
+    },
+    {
+      "stage": "Stage 6 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "swa_chohakkai",
+          "name": "Cho-Hakkaimon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "swa_gokuw",
+          "name": "Gokuwmon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "swa_sanzo",
+          "name": "Sanzomon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 7 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "swa_xingtian",
+          "name": "Xingtianmon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "swa_xiangpeng",
+          "name": "Xiangpengmon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "swa_dijiang",
+          "name": "Dijiangmon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 8 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "swa_erlang",
+          "name": "Erlangmon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "swa_nezha",
+          "name": "Nezhamon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "swa_takutou",
+          "name": "Takutoumon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 9 Attribute: Power: Pattern: Handicap:",
+      "rounds": [
+        {
+          "slug": "swa_shagara",
+          "name": "Shagaramon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "swa_jouga",
+          "name": "Jougamon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "swa_seitengokuw",
+          "name": "Seiten Gokuwmon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage F Attribute: Power: Pattern: Handicap:",
+      "rounds": [
+        {
+          "slug": "swa_taotie",
+          "name": "taotie",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "swa_yihu",
+          "name": "yihu",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "swa_taowu",
+          "name": "taowu",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": "Field Alt"
+    }
+  ],
+  "tbrcOrder": [
+    "tbr_tomori",
+    "tbr_onibi",
+    "tbr_wanko",
+    "tbr_hani",
+    "tbr_gasa",
+    "tbr_rena",
+    "tbr_siesa",
+    "tbr_peck",
+    "tbr_kokeshi",
+    "tbr_shell",
+    "tbr_musya",
+    "tbr_fuga",
+    "tbr_maneki",
+    "tbr_tenko",
+    "tbr_shishima",
+    "tbr_yatagara_2006",
+    "tbr_karakuru",
+    "tbr_marinbull",
+    "tbr_oboro",
+    "tbr_karaten",
+    "tbr_daruma",
+    "tbr_sekka",
+    "tbr_amaterasu",
+    "tbr_rav",
+    "tbr_rav_b",
+    "tbr_kaguya",
+    "tbr_ryugu",
+    "tbr_zanba",
+    "tbr_tengu",
+    "tbr_arie",
+    "tbr_yukina",
+    "tbr_enma"
+  ],
+  "tbrcQuests": [
+    {
+      "stage": "Stage 1 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "tbr_rena",
+          "name": "Renamon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "tbr_hani",
+          "name": "Hanimon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "tbr_wanko",
+          "name": "Wankomon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": "Box Art"
+    },
+    {
+      "stage": "Stage 2 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "tbr_gasa",
+          "name": "Gasamon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "tbr_peck",
+          "name": "Peckmon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "tbr_musya",
+          "name": "Musyamon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 3 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "tbr_shell",
+          "name": "Shellmon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "tbr_siesa",
+          "name": "Siesamon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "tbr_maneki",
+          "name": "Manekimon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 4 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "tbr_fuga",
+          "name": "Fugamon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "tbr_kokeshi",
+          "name": "Kokeshimon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "tbr_tenko",
+          "name": "Tenkomon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 5 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "tbr_karaten",
+          "name": "Karatenmon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "tbr_oboro",
+          "name": "Oboromon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "tbr_shishima",
+          "name": "Shishimamon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": "Living Quarters"
+    },
+    {
+      "stage": "Stage 6 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "tbr_marinbull",
+          "name": "Marin Bullmon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "tbr_daruma",
+          "name": "Darumamon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "tbr_sekka",
+          "name": "Sekkamon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 7 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "tbr_karakuru",
+          "name": "Karakurumon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "tbr_zanba",
+          "name": "Zanbamon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "tbr_rav",
+          "name": "Ravmon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 8 Attribute: Power: Pattern:",
+      "rounds": [
+        {
+          "slug": "tbr_arie",
+          "name": "Ariemon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "tbr_kaguya",
+          "name": "Kaguyamon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "tbr_ryugu",
+          "name": "Ryugumon",
+          "attribute": "Data",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage 9 Attribute: Power: Pattern: Handicap:",
+      "rounds": [
+        {
+          "slug": "tbr_yukina",
+          "name": "Yukinamon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "tbr_tengu",
+          "name": "Tengumon",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "tbr_amaterasu",
+          "name": "Amaterasumon",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        }
+      ],
+      "unlock": ""
+    },
+    {
+      "stage": "Stage F Attribute: Power: Pattern: Handicap:",
+      "rounds": [
+        {
+          "slug": "tbr_taotie",
+          "name": "taotie",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "tbr_yihu",
+          "name": "yihu",
+          "attribute": "Vaccine",
+          "power": 20,
+          "pattern": "11121",
+          "handicap": 0
+        },
+        {
+          "slug": "tbr_taowu",
+          "name": "taowu",
+          "attribute": "Virus",
+          "power": 20,
+          "pattern": "11121",
           "handicap": 0
         }
       ],

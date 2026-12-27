@@ -106,6 +106,8 @@ public class GameDatabase {
     public final List<String> nsocOrder = new ArrayList<>();
     public final List<String> wgucOrder = new ArrayList<>();
     public final List<String> memcOrder = new ArrayList<>();
+    public final List<String> swacOrder = new ArrayList<>();
+    public final List<String> tbrcOrder = new ArrayList<>();
     public final Map<String, MonsterDef> monsters = new LinkedHashMap<>();
     public final Map<Integer, MonsterDef> byLibraryNumber = new HashMap<>();
     public final Map<String, Map<String, String>> jogressMatrix = new HashMap<>();
@@ -117,6 +119,8 @@ public class GameDatabase {
     public final List<QuestStage> nsocQuests = new ArrayList<>();
     public final List<QuestStage> wgucQuests = new ArrayList<>();
     public final List<QuestStage> memcQuests = new ArrayList<>();
+    public final List<QuestStage> swacQuests = new ArrayList<>();
+    public final List<QuestStage> tbrcQuests = new ArrayList<>();
     public final List<List<String>> encounterTimes = new ArrayList<>();
     public final List<List<String>> encounterOpponents = new ArrayList<>();
     public final List<BackgroundDef> backgrounds = new ArrayList<>();
@@ -228,6 +232,14 @@ public class GameDatabase {
             if (memOrdArr != null) {
                 for (int i = 0; i < memOrdArr.length(); i++) memcOrder.add(memOrdArr.getString(i));
             }
+            JSONArray swaOrdArr = root.optJSONArray("swacOrder");
+            if (swaOrdArr != null) {
+                for (int i = 0; i < swaOrdArr.length(); i++) swacOrder.add(swaOrdArr.getString(i));
+            }
+            JSONArray tbrOrdArr = root.optJSONArray("tbrcOrder");
+            if (tbrOrdArr != null) {
+                for (int i = 0; i < tbrOrdArr.length(); i++) tbrcOrder.add(tbrOrdArr.getString(i));
+            }
 
             JSONObject jmObj = root.getJSONObject("jogressMatrix");
             JSONArray jmKeys = jmObj.names();
@@ -284,6 +296,10 @@ public class GameDatabase {
             if (wguqArr != null) parseQuestArray(wguqArr, wgucQuests);
             JSONArray memqArr = root.optJSONArray("memcQuests");
             if (memqArr != null) parseQuestArray(memqArr, memcQuests);
+            JSONArray swaqArr = root.optJSONArray("swacQuests");
+            if (swaqArr != null) parseQuestArray(swaqArr, swacQuests);
+            JSONArray tbrqArr = root.optJSONArray("tbrcQuests");
+            if (tbrqArr != null) parseQuestArray(tbrqArr, tbrcQuests);
 
             JSONArray etArr = root.getJSONArray("encounterTimes");
             for (int i = 0; i < etArr.length(); i++) {
@@ -349,7 +365,8 @@ public class GameDatabase {
         MonsterDef d = monsters.get(slug);
         if (d != null) return !"gz".equals(d.version);
         return slug.startsWith("vb_") || slug.startsWith("nsp_") || slug.startsWith("dsa_")
-            || slug.startsWith("nso_") || slug.startsWith("wgu_") || slug.startsWith("mem_");
+            || slug.startsWith("nso_") || slug.startsWith("wgu_") || slug.startsWith("mem_")
+            || slug.startsWith("swa_") || slug.startsWith("tbr_");
     }
 
     public List<QuestStage> getQuestsForVersion(String version) {
@@ -359,6 +376,8 @@ public class GameDatabase {
         if ("nsoc".equals(version) && !nsocQuests.isEmpty()) return nsocQuests;
         if ("wguc".equals(version) && !wgucQuests.isEmpty()) return wgucQuests;
         if ("memc".equals(version) && !memcQuests.isEmpty()) return memcQuests;
+        if ("swac".equals(version) && !swacQuests.isEmpty()) return swacQuests;
+        if ("tbrc".equals(version) && !tbrcQuests.isEmpty()) return tbrcQuests;
         return quests;
     }
 
