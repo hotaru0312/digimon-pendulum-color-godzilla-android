@@ -372,6 +372,12 @@ public class VPetEngine {
                 if (notifyWatchPush && localSaveListener != null) {
                     localSaveListener.onLocalUserSave(json, nowMs);
                 }
+                if (VPetBackupAgent.isCloudBackupEnabled(context)) {
+                    try {
+                        new android.app.backup.BackupManager(context).dataChanged();
+                    } catch (Throwable ignored) {
+                    }
+                }
             }
         } catch (Exception ignored) {
         }
@@ -547,12 +553,72 @@ public class VPetEngine {
         return d != null ? d : db.monsters.get("bota");
     }
 
+    public String getActiveVersion() {
+        String egg = state.active.eggType;
+        if ("VirusBusters".equalsIgnoreCase(egg) || "vbuc".equals(state.active.version)) return "vbuc";
+        if ("NatureSpirits".equalsIgnoreCase(egg) || "nspc".equals(state.active.version)) return "nspc";
+        if ("DeepSavers".equalsIgnoreCase(egg) || "dsac".equals(state.active.version)) return "dsac";
+        if ("NightmareSoldiers".equalsIgnoreCase(egg) || "nsoc".equals(state.active.version)) return "nsoc";
+        if ("WindGuardians".equalsIgnoreCase(egg) || "wguc".equals(state.active.version)) return "wguc";
+        if ("MetalEmpire".equalsIgnoreCase(egg) || "memc".equals(state.active.version)) return "memc";
+        if (state.active.slug != null) {
+            if (state.active.slug.startsWith("vb_")) return "vbuc";
+            if (state.active.slug.startsWith("nsp_")) return "nspc";
+            if (state.active.slug.startsWith("dsa_")) return "dsac";
+            if (state.active.slug.startsWith("nso_")) return "nsoc";
+            if (state.active.slug.startsWith("wgu_")) return "wguc";
+            if (state.active.slug.startsWith("mem_")) return "memc";
+        }
+        return "gz";
+    }
+
+    public boolean isActiveZeroVb() {
+        // Returns true for ANY non-Godzilla PenC version (Zero VB, 1 NSp, 2 DSa, 3 NSo, 4 WGu, 5 MEm): no G-Cells!
+        return !"gz".equals(getActiveVersion());
+    }
+
+    public boolean isSlot6UnlockedForActive() {
+        String ver = getActiveVersion();
+        if ("vbuc".equals(ver)) return state.vbucSlot6Unlocked;
+        if ("nspc".equals(ver)) return state.nspSlot6Unlocked;
+        if ("dsac".equals(ver)) return state.dsaSlot6Unlocked;
+        if ("nsoc".equals(ver)) return state.nsoSlot6Unlocked;
+        if ("wguc".equals(ver)) return state.wguSlot6Unlocked;
+        if ("memc".equals(ver)) return state.memSlot6Unlocked;
+        return false;
+    }
+
+    public void unlockCrossVersionBattle(String enemyVersion) {
+        String myVer = getActiveVersion();
+        if (enemyVersion == null || enemyVersion.isEmpty() || enemyVersion.equals(myVer)) return;
+        if ("vbuc".equals(myVer)) state.vbucSlot6Unlocked = true;
+        else if ("nspc".equals(myVer)) state.nspSlot6Unlocked = true;
+        else if ("dsac".equals(myVer)) state.dsaSlot6Unlocked = true;
+        else if ("nsoc".equals(myVer)) state.nsoSlot6Unlocked = true;
+        else if ("wguc".equals(myVer)) state.wguSlot6Unlocked = true;
+        else if ("memc".equals(myVer)) state.memSlot6Unlocked = true;
+
+        if ("vbuc".equals(enemyVersion)) state.unlockedBackgroundIds.add("vbu_field");
+        else if ("nspc".equals(enemyVersion)) state.unlockedBackgroundIds.add("nsp_field");
+        else if ("dsac".equals(enemyVersion)) state.unlockedBackgroundIds.add("dsa_field");
+        else if ("nsoc".equals(enemyVersion)) state.unlockedBackgroundIds.add("nso_field");
+        else if ("wguc".equals(enemyVersion)) state.unlockedBackgroundIds.add("wgu_field");
+        else if ("memc".equals(enemyVersion)) state.unlockedBackgroundIds.add("mem_field");
+        else if ("gz".equals(enemyVersion)) state.unlockedBackgroundIds.add("gcell_1");
+
+        if (!"gz".equals(myVer) && !"gz".equals(enemyVersion)) {
+            state.unlockedBackgroundIds.add("vbu_net");
+        }
+        saveNow();
+    }
+
     public int getActiveVisibleGCells() {
-        if (state.active.isEgg) return 0;
+        if (state.active.isEgg || isActiveZeroVb()) return 0;
         return GameDatabase.getVisibleGCells(getActiveDef().stage, state.active.gCellPoints);
     }
 
     public boolean isActiveRedGCells() {
+        if (isActiveZeroVb()) return false;
         return GameDatabase.isRedGCells(getActiveVisibleGCells());
     }
 
@@ -564,7 +630,7 @@ public class VPetEngine {
             def.stage,
             state.active.strength >= 4,
             state.active.traitedEgg,
-            GameDatabase.isRedGCells(visG)
+            !isActiveZeroVb() && GameDatabase.isRedGCells(visG)
         );
         return def.power + bonus;
     }
@@ -577,7 +643,7 @@ public class VPetEngine {
     }
 
     private void adjustGCellPoints(int delta) {
-        if (state.active.isEgg) return;
+        if (state.active.isEgg || isActiveZeroVb()) return;
         int maxPts = GameDatabase.getMaxGCellPoints(getActiveDef().stage);
         state.active.gCellPoints = Math.max(0, Math.min(maxPts, state.active.gCellPoints + delta));
     }
@@ -585,6 +651,7 @@ public class VPetEngine {
     private void unlockSpecies(String slug) {
         if (slug == null || "supermechagodzilla".equals(slug)) return;
         state.unlockedSlugs.add(slug);
+        if (db.isZeroVbSlug(slug)) return;
         int count = state.unlockedSlugs.size();
         if (count >= 5) state.unlockedBackgroundIds.add("wilderness");
         if (count >= 10) state.unlockedBackgroundIds.add("ocean");
@@ -603,7 +670,39 @@ public class VPetEngine {
         PetState.MonsterInstance m = new PetState.MonsterInstance();
         m.isEgg = true;
         m.eggType = eggType;
-        m.slug = "Ghidorah".equalsIgnoreCase(eggType) ? "puni" : "bota";
+        if ("VirusBusters".equalsIgnoreCase(eggType)) {
+            m.version = "vbuc";
+            m.slug = "vb_yukimibota";
+            state.selectedBackgroundId = "vbu_field";
+        } else if ("NatureSpirits".equalsIgnoreCase(eggType)) {
+            m.version = "nspc";
+            m.slug = "nsp_bubb";
+            state.selectedBackgroundId = "nsp_field";
+        } else if ("DeepSavers".equalsIgnoreCase(eggType)) {
+            m.version = "dsac";
+            m.slug = "dsa_pitch";
+            state.selectedBackgroundId = "dsa_field";
+        } else if ("NightmareSoldiers".equalsIgnoreCase(eggType)) {
+            m.version = "nsoc";
+            m.slug = "nso_moku";
+            state.selectedBackgroundId = "nso_field";
+        } else if ("WindGuardians".equalsIgnoreCase(eggType)) {
+            m.version = "wguc";
+            m.slug = "wgu_nyoki";
+            state.selectedBackgroundId = "wgu_field";
+        } else if ("MetalEmpire".equalsIgnoreCase(eggType)) {
+            m.version = "memc";
+            m.slug = "mem_choro";
+            state.selectedBackgroundId = "mem_field";
+        } else if ("Ghidorah".equalsIgnoreCase(eggType)) {
+            m.version = "gz";
+            m.slug = "puni";
+            state.selectedBackgroundId = "gcell_1";
+        } else {
+            m.version = "gz";
+            m.slug = "bota";
+            state.selectedBackgroundId = "gcell_1";
+        }
         m.traitedEgg = traited;
         m.stageElapsedSeconds = 0;
         m.ageSeconds = 0;
@@ -611,6 +710,29 @@ public class VPetEngine {
         selectedIcon = -1;
         mode = ScreenMode.IDLE;
         saveNow();
+    }
+
+    public synchronized void fullResetToEggSelect() {
+        int keepScale = state.displayScaleMode;
+        int keepLayout = state.uiLayoutMode;
+        int keepBright = state.brightnessStep;
+        int keepVol = state.volumeLevel;
+        int keepNotify = state.notifyTargetMode;
+
+        state = new PetState();
+        state.displayScaleMode = keepScale;
+        state.uiLayoutMode = keepLayout;
+        state.brightnessStep = keepBright;
+        state.volumeLevel = keepVol;
+        state.notifyTargetMode = keepNotify;
+        sound.setVolumeLevel(state.volumeLevel);
+
+        setWatchDirty(context, false);
+        selectedIcon = -1;
+        eggCursor = 0;
+        mode = ScreenMode.EGG_SELECT;
+        saveNow();
+        sound.play("boot");
     }
 
     // --- Main Frame Update (60 FPS) ---
@@ -852,7 +974,31 @@ public class VPetEngine {
             m.stageElapsedSeconds += secs;
             if (m.stageElapsedSeconds >= 8) {
                 m.isEgg = false;
-                m.slug = "Ghidorah".equalsIgnoreCase(m.eggType) ? "puni" : "bota";
+                if ("VirusBusters".equalsIgnoreCase(m.eggType)) {
+                    m.version = "vbuc";
+                    m.slug = "vb_yukimibota";
+                } else if ("NatureSpirits".equalsIgnoreCase(m.eggType)) {
+                    m.version = "nspc";
+                    m.slug = "nsp_bubb";
+                } else if ("DeepSavers".equalsIgnoreCase(m.eggType)) {
+                    m.version = "dsac";
+                    m.slug = "dsa_pitch";
+                } else if ("NightmareSoldiers".equalsIgnoreCase(m.eggType)) {
+                    m.version = "nsoc";
+                    m.slug = "nso_moku";
+                } else if ("WindGuardians".equalsIgnoreCase(m.eggType)) {
+                    m.version = "wguc";
+                    m.slug = "wgu_nyoki";
+                } else if ("MetalEmpire".equalsIgnoreCase(m.eggType)) {
+                    m.version = "memc";
+                    m.slug = "mem_choro";
+                } else if ("Ghidorah".equalsIgnoreCase(m.eggType)) {
+                    m.version = "gz";
+                    m.slug = "puni";
+                } else {
+                    m.version = "gz";
+                    m.slug = "bota";
+                }
                 GameDatabase.MonsterDef def = getActiveDef();
                 m.weight = def.minWeight;
                 m.dp = def.dp;
@@ -1127,6 +1273,9 @@ public class VPetEngine {
         int visG = getActiveVisibleGCells();
         boolean isRed = GameDatabase.isRedGCells(visG);
         int winRatio = m.getWinRatioPercent();
+        int remainingCond = Math.max(0, def.conditionHearts - m.careMistakes);
+        int effortHearts = Math.max(0, Math.min(4, m.strength));
+        boolean isVb = isActiveZeroVb();
 
         for (GameDatabase.NaturalEvoGroup grp : def.naturalEvos) {
             for (GameDatabase.EvoRule r : grp.rules) {
@@ -1136,13 +1285,21 @@ public class VPetEngine {
                     else triggerEvolution(grp.targetSlug);
                     return;
                 }
-                if (!r.poops8) {
-                    if (m.careMistakes < r.minCM || m.careMistakes > r.maxCM) continue;
+                if (isVb) {
+                    if (r.minCond >= 0 && remainingCond < r.minCond) continue;
+                    if (r.maxCond >= 0 && remainingCond > r.maxCond) continue;
+                    if (r.minEffort >= 0 && effortHearts < r.minEffort) continue;
+                    if (r.maxEffort >= 0 && effortHearts > r.maxEffort) continue;
+                    if (r.slot6 != null && isSlot6UnlockedForActive() != r.slot6) continue;
                 } else {
-                    if (m.poopCount < 8) continue;
+                    if (!r.poops8) {
+                        if (m.careMistakes < r.minCM || m.careMistakes > r.maxCM) continue;
+                    } else {
+                        if (m.poopCount < 8) continue;
+                    }
+                    if ("RED".equals(r.gCells) && !isRed) continue;
+                    if ("BLUE".equals(r.gCells) && isRed) continue;
                 }
-                if ("RED".equals(r.gCells) && !isRed) continue;
-                if ("BLUE".equals(r.gCells) && isRed) continue;
                 if (m.stageBattles < r.minStageBattles) continue;
                 if (m.lifetimeBattles < r.minLifetimeBattles) continue;
 
@@ -1247,12 +1404,12 @@ public class VPetEngine {
                 editHour = (editHour + 1) % 24;
                 sound.play("select");
                 break;
-            case EGG_SELECT:
-                if (state.ghidorahEggUnlocked) {
-                    eggCursor = (eggCursor + 1) % 2;
-                    sound.play("select");
-                }
+            case EGG_SELECT: {
+                int eggCount = state.ghidorahEggUnlocked ? 8 : 7;
+                eggCursor = (eggCursor + 1) % eggCount;
+                sound.play("select");
                 break;
+            }
             case HEAL_SELECT:
                 healCursor = (healCursor + 1) % 2;
                 sound.play("select");
@@ -1359,7 +1516,15 @@ public class VPetEngine {
                 sound.play("select");
                 break;
             case EGG_SELECT: {
-                String chosen = (eggCursor == 1 && state.ghidorahEggUnlocked) ? "Ghidorah" : "Godzilla";
+                String chosen;
+                if (eggCursor == 1) chosen = "VirusBusters";
+                else if (eggCursor == 2) chosen = "NatureSpirits";
+                else if (eggCursor == 3) chosen = "DeepSavers";
+                else if (eggCursor == 4) chosen = "NightmareSoldiers";
+                else if (eggCursor == 5) chosen = "WindGuardians";
+                else if (eggCursor == 6) chosen = "MetalEmpire";
+                else if (eggCursor == 7 && state.ghidorahEggUnlocked) chosen = "Ghidorah";
+                else chosen = "Godzilla";
                 boolean traited = state.active.leftTraitedEgg;
                 sound.play("confirm");
                 startFreshEgg(chosen, traited);
@@ -1467,7 +1632,8 @@ public class VPetEngine {
                 applyEditedClock();
                 sound.play("confirm");
                 if (clockSetFromBoot && state.active.ageSeconds == 0 && state.active.isEgg && state.unlockedSlugs.isEmpty()) {
-                    startFreshEgg("Godzilla", false);
+                    eggCursor = 0;
+                    mode = ScreenMode.EGG_SELECT;
                 } else {
                     mode = ScreenMode.IDLE;
                     saveNow();
@@ -1717,7 +1883,8 @@ public class VPetEngine {
             enterClockSetFromView();
             return;
         } else if (cur == 4) {
-            if (state.timeMultiplier == 1) state.timeMultiplier = 60;
+            if (state.timeMultiplier == 1) state.timeMultiplier = 10;
+            else if (state.timeMultiplier == 10) state.timeMultiplier = 60;
             else if (state.timeMultiplier == 60) state.timeMultiplier = 360;
             else state.timeMultiplier = 1;
         } else if (cur == 5) {
@@ -1893,7 +2060,7 @@ public class VPetEngine {
             }
         } else if ("BATTLE_SUB".equals(menuId)) {
             if (menuCursor == 0) {
-                questIndex = Math.min(state.highestQuestCleared, getMaxSelectableQuestIndex());
+                questIndex = getMaxSelectableQuestIndex();
                 mode = ScreenMode.QUEST_SELECT;
                 sound.play("confirm");
             } else {
@@ -1904,7 +2071,7 @@ public class VPetEngine {
             sound.play("confirm");
             if (menuCursor == 0) {
                 openMenu(ScreenMode.MENU_LIST, "CONNECT_PENC_HOW", "", new String[]{
-                    "WIFI", "CODE", "PENGZ", "PENC0-7"
+                    "WIFI", "CODE", "COLD", "PENGZ", "PENC0-7"
                 });
             } else {
                 openMenu(ScreenMode.MENU_LIST, "CONNECT_DMC_HOW", "", new String[]{
@@ -1914,7 +2081,8 @@ public class VPetEngine {
         } else if ("CONNECT_PENC_HOW".equals(menuId)) {
             if (menuCursor == 0) startWifiLinkSession("BATTLE_PENC");
             else if (menuCursor == 1) startOfflineCodeMenu("BATTLE_PENC");
-            else if (menuCursor == 2) openSimPartnerPicker(false, false);
+            else if (menuCursor == 2) startColdBackupBattle();
+            else if (menuCursor == 3) openSimPartnerPicker(false, false);
             else openSimPartnerPicker(false, true);
         } else if ("CONNECT_DMC_HOW".equals(menuId)) {
             if (menuCursor == 0) startWifiLinkSession("BATTLE_DMC");
@@ -2113,7 +2281,30 @@ public class VPetEngine {
         adjustGCellPoints(gDelta);
     }
 
+    public List<GameDatabase.QuestStage> getActiveQuestList() {
+        return db.getQuestsForVersion(getActiveVersion());
+    }
+
     public int getMaxSelectableQuestIndex() {
+        String ver = getActiveVersion();
+        if ("vbuc".equals(ver)) {
+            return Math.max(0, Math.min(db.vbucQuests.size() - 1, state.highestVbucQuestCleared));
+        }
+        if ("nspc".equals(ver)) {
+            return Math.max(0, Math.min(db.nspcQuests.size() - 1, state.highestNspcQuestCleared));
+        }
+        if ("dsac".equals(ver)) {
+            return Math.max(0, Math.min(db.dsacQuests.size() - 1, state.highestDsacQuestCleared));
+        }
+        if ("nsoc".equals(ver)) {
+            return Math.max(0, Math.min(db.nsocQuests.size() - 1, state.highestNsocQuestCleared));
+        }
+        if ("wguc".equals(ver)) {
+            return Math.max(0, Math.min(db.wgucQuests.size() - 1, state.highestWgucQuestCleared));
+        }
+        if ("memc".equals(ver)) {
+            return Math.max(0, Math.min(db.memcQuests.size() - 1, state.highestMemcQuestCleared));
+        }
         int maxAllowed = Math.min(20, state.highestQuestCleared);
         if (state.omegaObtained && state.highestQuestCleared >= 20) {
             return Math.min(db.quests.size() - 1, 21);
@@ -2121,9 +2312,36 @@ public class VPetEngine {
         return Math.min(20, maxAllowed);
     }
 
+    private void startColdBackupBattle() {
+        if (state.backup == null || state.backup.isEgg || state.backup.dead || state.active.dp <= 0) {
+            triggerRefuse();
+            return;
+        }
+        GameDatabase.MonsterDef bDef = db.monsters.get(state.backup.slug);
+        if (bDef == null) {
+            triggerRefuse();
+            return;
+        }
+        this.battleKind = BattleKind.CONNECT_PENC_EXT;
+        this.enemySlug = bDef.slug;
+        this.enemyAttr = bDef.attribute;
+        this.enemyPower = bDef.power;
+        this.enemyPattern = "12111";
+        this.enemyHandicap = 0;
+        // Cross-version battle unlocks Slot 6 & opponent background!
+        unlockCrossVersionBattle(bDef.version);
+        consumeBattleEntryCost();
+        battleDisplayPlayerSlug = state.active.slug;
+        modeChangedThisBattle = false;
+        animTimer = 0f;
+        mode = ScreenMode.BATTLE_START_BANNER;
+        sound.play("startBattle");
+    }
+
     private void startQuestArea(int qIdx) {
-        if (qIdx < 0 || qIdx >= db.quests.size()) return;
-        if (qIdx == 21 && !state.omegaObtained) {
+        List<GameDatabase.QuestStage> qList = getActiveQuestList();
+        if (qIdx < 0 || qIdx >= qList.size()) return;
+        if (!isActiveZeroVb() && qIdx == 21 && !state.omegaObtained) {
             sound.play("error");
             return;
         }
@@ -2141,7 +2359,8 @@ public class VPetEngine {
             sound.play("error");
             return;
         }
-        GameDatabase.QuestStage qs = db.quests.get(questIndex);
+        List<GameDatabase.QuestStage> qList = getActiveQuestList();
+        GameDatabase.QuestStage qs = qList.get(Math.min(questIndex, qList.size() - 1));
         GameDatabase.QuestRound qr = qs.rounds.get(questRoundIndex);
         this.enemySlug = qr.slug;
         this.enemyAttr = qr.attribute;
@@ -2376,7 +2595,8 @@ public class VPetEngine {
             return;
         }
         if (battleKind == BattleKind.QUEST) {
-            GameDatabase.QuestStage qs = db.quests.get(questIndex);
+            List<GameDatabase.QuestStage> qList = getActiveQuestList();
+            GameDatabase.QuestStage qs = qList.get(Math.min(questIndex, qList.size() - 1));
             if (battleWon) {
                 if (questRoundIndex + 1 < qs.rounds.size()) {
                     questRoundIndex++;
@@ -2402,10 +2622,59 @@ public class VPetEngine {
     }
 
     private void handleQuestAreaCleared(int qIdx) {
+        questUnlockBanner = "";
+        String ver = getActiveVersion();
+        if ("vbuc".equals(ver)) {
+            if (qIdx + 1 > state.highestVbucQuestCleared) state.highestVbucQuestCleared = qIdx + 1;
+            if (qIdx == 0) state.unlockedBackgroundIds.add("vbu_net");
+            else if (qIdx == 4) state.unlockedBackgroundIds.add("vbu_box");
+            else if (qIdx == 9) state.unlockedBackgroundIds.add("vbu_neo");
+            saveNow();
+            return;
+        }
+        if ("nspc".equals(ver)) {
+            if (qIdx + 1 > state.highestNspcQuestCleared) state.highestNspcQuestCleared = qIdx + 1;
+            if (qIdx == 0) state.unlockedBackgroundIds.add("vbu_net");
+            else if (qIdx == 4) state.unlockedBackgroundIds.add("nsp_box");
+            else if (qIdx == 9) state.unlockedBackgroundIds.add("nsp_neo");
+            saveNow();
+            return;
+        }
+        if ("dsac".equals(ver)) {
+            if (qIdx + 1 > state.highestDsacQuestCleared) state.highestDsacQuestCleared = qIdx + 1;
+            if (qIdx == 0) state.unlockedBackgroundIds.add("vbu_net");
+            else if (qIdx == 4) state.unlockedBackgroundIds.add("dsa_box");
+            else if (qIdx == 9) state.unlockedBackgroundIds.add("dsa_neo");
+            saveNow();
+            return;
+        }
+        if ("nsoc".equals(ver)) {
+            if (qIdx + 1 > state.highestNsocQuestCleared) state.highestNsocQuestCleared = qIdx + 1;
+            if (qIdx == 0) state.unlockedBackgroundIds.add("vbu_net");
+            else if (qIdx == 4) state.unlockedBackgroundIds.add("nso_box");
+            else if (qIdx == 9) state.unlockedBackgroundIds.add("nso_neo");
+            saveNow();
+            return;
+        }
+        if ("wguc".equals(ver)) {
+            if (qIdx + 1 > state.highestWgucQuestCleared) state.highestWgucQuestCleared = qIdx + 1;
+            if (qIdx == 0) state.unlockedBackgroundIds.add("vbu_net");
+            else if (qIdx == 4) state.unlockedBackgroundIds.add("wgu_box");
+            else if (qIdx == 9) state.unlockedBackgroundIds.add("wgu_neo");
+            saveNow();
+            return;
+        }
+        if ("memc".equals(ver)) {
+            if (qIdx + 1 > state.highestMemcQuestCleared) state.highestMemcQuestCleared = qIdx + 1;
+            if (qIdx == 0) state.unlockedBackgroundIds.add("vbu_net");
+            else if (qIdx == 4) state.unlockedBackgroundIds.add("mem_box");
+            else if (qIdx == 9) state.unlockedBackgroundIds.add("mem_neo");
+            saveNow();
+            return;
+        }
         if (qIdx + 1 > state.highestQuestCleared) {
             state.highestQuestCleared = qIdx + 1;
         }
-        questUnlockBanner = "";
         if (qIdx == 0) state.unlockedBackgroundIds.add("grid");
         else if (qIdx == 4) state.unlockedBackgroundIds.add("godzilla_logo");
         else if (qIdx == 9) {
@@ -2491,6 +2760,10 @@ public class VPetEngine {
             this.enemyPower = peer.power;
             this.enemyPattern = peer.superHits >= 4 ? "22211" : "21211";
             this.enemyHandicap = 0;
+            GameDatabase.MonsterDef eDef = db.monsters.get(peer.slug);
+            if (eDef != null) {
+                unlockCrossVersionBattle(eDef.version);
+            }
             consumeBattleEntryCost();
             enterPreBattleSequence();
         }

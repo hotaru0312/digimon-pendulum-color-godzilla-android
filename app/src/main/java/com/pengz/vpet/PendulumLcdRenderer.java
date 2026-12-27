@@ -411,11 +411,38 @@ public class PendulumLcdRenderer {
     }
 
     private void renderEggSelect(VPetEngine engine) {
-        String eggType = (engine.eggCursor == 1 && engine.state.ghidorahEggUnlocked) ? "Ghidorah" : "Godzilla";
+        String eggType;
+        String label;
+        if (engine.eggCursor == 1) {
+            eggType = "VirusBusters";
+            label = "ZERO";
+        } else if (engine.eggCursor == 2) {
+            eggType = "NatureSpirits";
+            label = "NSP";
+        } else if (engine.eggCursor == 3) {
+            eggType = "DeepSavers";
+            label = "DSA";
+        } else if (engine.eggCursor == 4) {
+            eggType = "NightmareSoldiers";
+            label = "NSO";
+        } else if (engine.eggCursor == 5) {
+            eggType = "WindGuardians";
+            label = "WGU";
+        } else if (engine.eggCursor == 6) {
+            eggType = "MetalEmpire";
+            label = "MEM";
+        } else if (engine.eggCursor == 7 && engine.state.ghidorahEggUnlocked) {
+            eggType = "Ghidorah";
+            label = "GHID";
+        } else {
+            eggType = "Godzilla";
+            label = "GZ";
+        }
         Bitmap egg = engine.sprites.getEgg(eggType);
         drawMonsterCenteredAt(egg, 28, 72);
-        drawRomCursor(engine, 48, 24);
-        drawRomNumber(engine, (engine.eggCursor == 1) ? 2 : 1, 2, 68, 48, true, true);
+        PixelFont.drawCentered(lcdCanvas, label, 68, 28, INK_BLACK, 1, pxPaint);
+        drawRomCursor(engine, 46, 46);
+        drawRomNumber(engine, engine.eggCursor + 1, 1, 70, 48, true, false);
     }
 
     // --- Genuine Bandai ROM Over-Background Submenus ---
@@ -466,8 +493,8 @@ public class PendulumLcdRenderer {
             return;
         }
         if (engine.mode == VPetEngine.ScreenMode.RESET_CONFIRM) {
-            // menuItems is {"NO", "YES"}; rom_ui/menu_ok_ng.png has OK on top, NG on bottom
-            drawRomCursor(engine, 0, cur == 1 ? 24 : 48);
+            // menuItems is {"OK", "NG"}; rom_ui/menu_ok_ng.png has OK on top (y=24), NG on bottom (y=48)
+            drawRomCursor(engine, 0, cur == 0 ? 24 : 48);
             drawBitmapExact(engine.sprites.get("rom_ui/menu_ok_ng.png"), 24, 24);
             return;
         }
@@ -522,10 +549,16 @@ public class PendulumLcdRenderer {
                 break;
             }
             case 3: {
-                int visG = engine.getActiveVisibleGCells();
-                boolean red = GameDatabase.isRedGCells(visG);
-                drawBitmapExact(engine.sprites.get("rom_ui/stat_gcells.png"), 0, 24);
-                drawRomMeter(engine, visG, red);
+                if (engine.isActiveZeroVb()) {
+                    int remCond = Math.max(0, def.conditionHearts - m.careMistakes);
+                    PixelFont.draw(lcdCanvas, "COND", 6, 28, INK_BLACK, 2, pxPaint);
+                    drawRomHearts(engine, Math.min(4, remCond));
+                } else {
+                    int visG = engine.getActiveVisibleGCells();
+                    boolean red = GameDatabase.isRedGCells(visG);
+                    drawBitmapExact(engine.sprites.get("rom_ui/stat_gcells.png"), 0, 24);
+                    drawRomMeter(engine, visG, red);
+                }
                 break;
             }
             case 4: {
@@ -707,12 +740,15 @@ public class PendulumLcdRenderer {
             }
 
             int ox = 38 - (int) ((t / 1.15f) * 34f);
+            lcdCanvas.save();
+            lcdCanvas.clipRect(0, 18, 96, 78);
             if (engine.computedSuperHits >= 1) {
                 drawBitmapExact(proj, ox, 25);
                 drawBitmapExact(proj, ox, 47);
             } else {
                 drawBitmapExact(proj, ox, 36);
             }
+            lcdCanvas.restore();
         } else {
             String bldgAsset = "orig_ui/train_building.png";
             if (t > 1.75f && engine.computedSuperHits >= 3) {
@@ -724,10 +760,13 @@ public class PendulumLcdRenderer {
 
             if (t <= 1.65f) {
                 int ox = 72 - (int) (((t - 1.15f) / 0.50f) * 32f);
+                lcdCanvas.save();
+                lcdCanvas.clipRect(0, 18, 96, 78);
                 drawBitmapExact(proj, ox, 26);
                 if (engine.computedSuperHits >= 1) {
                     drawBitmapExact(proj, ox, 48);
                 }
+                lcdCanvas.restore();
             } else if (t < 1.95f && engine.computedSuperHits >= 1) {
                 drawFlashingBanner(engine, "orig_ui/banner_hit_skull.png", "orig_ui/banner_hit_skull_1.png");
             }
@@ -747,7 +786,8 @@ public class PendulumLcdRenderer {
     }
 
     private void renderQuestSelect(VPetEngine engine) {
-        GameDatabase.QuestStage qs = engine.db.quests.get(engine.questIndex);
+        java.util.List<GameDatabase.QuestStage> qList = engine.getActiveQuestList();
+        GameDatabase.QuestStage qs = qList.get(Math.min(engine.questIndex, qList.size() - 1));
         drawBitmapExact(engine.sprites.get("rom_ui/lbl_stage.png"), 0, 24);
         String tok = qs.stageLabel.replace("Stage", "").trim().toUpperCase();
         if ("F".equals(tok)) {
@@ -817,12 +857,15 @@ public class PendulumLcdRenderer {
 
             Bitmap pProj = engine.sprites.getProjectile(engine.battleDisplayPlayerSlug, pFrame, false);
             int ox = 36 - (int) ((localT / 0.30f) * 32f);
+            lcdCanvas.save();
+            lcdCanvas.clipRect(0, 18, 96, 78);
             if (engine.playerExchangeSuper[ex]) {
                 drawBitmapExact(pProj, ox, 25);
                 drawBitmapExact(pProj, ox, 47);
             } else {
                 drawBitmapExact(pProj, ox, 36);
             }
+            lcdCanvas.restore();
         } else if (localT < 0.50f) {
             if (engine.playerExchangeHit[ex]) {
                 boolean blink = ((int) (engine.animTimer * 16f)) % 2 == 0;
@@ -838,7 +881,10 @@ public class PendulumLcdRenderer {
                 Bitmap eBmp = engine.sprites.getMonsterPose(engine.enemySlug, "idle_1", true);
                 drawMonsterCenteredAt(eBmp, 38, 60);
                 Bitmap pProj = engine.sprites.getProjectile(engine.battleDisplayPlayerSlug, pFrame, false);
+                lcdCanvas.save();
+                lcdCanvas.clipRect(0, 18, 96, 78);
                 drawBitmapExact(pProj, 66, 44);
+                lcdCanvas.restore();
             }
         } else if (localT < 0.78f) {
             float et = (localT - 0.50f) / 0.28f;
@@ -848,12 +894,15 @@ public class PendulumLcdRenderer {
 
             Bitmap eProj = engine.sprites.getProjectile(engine.enemySlug, pFrame, true);
             int ox = 40 + (int) (et * 34f);
+            lcdCanvas.save();
+            lcdCanvas.clipRect(0, 18, 96, 78);
             if (engine.enemyExchangeSuper[ex]) {
                 drawBitmapExact(eProj, ox, 25);
                 drawBitmapExact(eProj, ox, 47);
             } else {
                 drawBitmapExact(eProj, ox, 36);
             }
+            lcdCanvas.restore();
         } else {
             if (engine.enemyExchangeHit[ex]) {
                 boolean blink = ((int) (engine.animTimer * 16f)) % 2 == 0;
@@ -869,7 +918,10 @@ public class PendulumLcdRenderer {
                 Bitmap pBmp = engine.sprites.getMonsterPose(engine.battleDisplayPlayerSlug, "idle_1", false);
                 drawMonsterCenteredAt(pBmp, 58, 60);
                 Bitmap eProj = engine.sprites.getProjectile(engine.enemySlug, pFrame, true);
+                lcdCanvas.save();
+                lcdCanvas.clipRect(0, 18, 96, 78);
                 drawBitmapExact(eProj, 6, 44);
+                lcdCanvas.restore();
             }
         }
     }

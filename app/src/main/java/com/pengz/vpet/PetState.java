@@ -9,7 +9,8 @@ public class PetState {
 
     public static class MonsterInstance {
         public boolean isEgg = true;
-        public String eggType = "Godzilla"; // "Godzilla" or "Ghidorah"
+        public String version = "gz"; // "gz" (Godzilla) or "vbuc" (Zero Virus Busters)
+        public String eggType = "Godzilla"; // "Godzilla", "Ghidorah", or "VirusBusters"
         public String slug = "bota";
         public boolean traitedEgg = false;
 
@@ -80,6 +81,7 @@ public class PetState {
         public JSONObject toJson() throws Exception {
             JSONObject o = new JSONObject();
             o.put("isEgg", isEgg);
+            o.put("version", version);
             o.put("eggType", eggType);
             o.put("slug", slug);
             o.put("traitedEgg", traitedEgg);
@@ -140,6 +142,7 @@ public class PetState {
             m.isEgg = o.optBoolean("isEgg", false);
             m.eggType = o.optString("eggType", "Godzilla");
             m.slug = o.optString("slug", "bota");
+            m.version = o.optString("version", ("VirusBusters".equalsIgnoreCase(m.eggType) || m.slug.startsWith("vb_")) ? "vbuc" : "gz");
             m.traitedEgg = o.optBoolean("traitedEgg", false);
             m.ageSeconds = o.optLong("ageSeconds", 0);
             m.stageElapsedSeconds = o.optLong("stageElapsedSeconds", 0);
@@ -198,7 +201,26 @@ public class PetState {
         }
 
         public boolean isCallLightOn() {
-            return callHungerActive || callStrengthActive || callSleepActive;
+            if (isEgg || dead || coldMode) return false;
+            boolean h = callHungerActive && hunger == 0;
+            boolean s = callStrengthActive && strength == 0;
+            boolean sl = callSleepActive && asleep && !lightsOff;
+            return h || s || sl;
+        }
+
+        public String getActiveCallReasons() {
+            if (isEgg || dead || coldMode) return "";
+            StringBuilder sb = new StringBuilder();
+            if (callHungerActive && hunger == 0) sb.append("肚餓");
+            if (callStrengthActive && strength == 0) {
+                if (sb.length() > 0) sb.append("、");
+                sb.append("體力/力量=0(訓練或食蛋白)");
+            }
+            if (callSleepActive && asleep && !lightsOff) {
+                if (sb.length() > 0) sb.append("、");
+                sb.append("睡覺未熄燈");
+            }
+            return sb.toString();
         }
     }
 
@@ -210,6 +232,18 @@ public class PetState {
     public boolean ghidorahEggUnlocked = false;
     public boolean omegaObtained = false;
     public int highestQuestCleared = 0; // 0..21 (Stage 1..20 = 1..20, Stage F = 21, Stage Omega = 22)
+    public int highestVbucQuestCleared = 0; // 0..10 (Stage 1..9 = 1..9, Stage F = 10)
+    public int highestNspcQuestCleared = 0; // 0..10
+    public int highestDsacQuestCleared = 0; // 0..10
+    public int highestNsocQuestCleared = 0; // 0..10
+    public int highestWgucQuestCleared = 0; // 0..10
+    public int highestMemcQuestCleared = 0; // 0..10
+    public boolean vbucSlot6Unlocked = false;
+    public boolean nspSlot6Unlocked = false;
+    public boolean dsaSlot6Unlocked = false;
+    public boolean nsoSlot6Unlocked = false;
+    public boolean wguSlot6Unlocked = false;
+    public boolean memSlot6Unlocked = false;
     public int connectionWinsTotal = 0;
     public int nonIliadConnectionBattles = 0;
 
@@ -220,7 +254,7 @@ public class PetState {
     public boolean clock24Hour = true;
     public long clockOffsetSeconds = 0; // difference from real local clock
     public boolean sideGodzillaShell = true; // true = Side Godzilla (Black), false = Side Digimon (White/Blue)
-    public int timeMultiplier = 1; // 1 = 100% Authentic Real-Time, optional 60 / 360 in settings
+    public int timeMultiplier = 1; // 1 = Authentic Real-Time, optional 10 / 60 / 360
     public int uiLayoutMode = 0;   // 0 = Auto (Watch on Watch Ultra, Handheld on S25 Ultra), 1 = Watch, 2 = Handheld
     public int displayScaleMode = 0; // Phone LCD scale: 0=AutoInt, 1=Fit, 2=1x(96), 3=2x, 4=3x, 5=4x, 6=5x, 7=6x, 8=8x, 9=10x
     public int notifyTargetMode = 0; // 0=Phone Only, 1=Watch Only, 2=Both
@@ -230,6 +264,12 @@ public class PetState {
 
     public PetState() {
         unlockedBackgroundIds.add("gcell_1");
+        unlockedBackgroundIds.add("vbu_field");
+        unlockedBackgroundIds.add("nsp_field");
+        unlockedBackgroundIds.add("dsa_field");
+        unlockedBackgroundIds.add("nso_field");
+        unlockedBackgroundIds.add("wgu_field");
+        unlockedBackgroundIds.add("mem_field");
     }
 
     public JSONObject toJson() throws Exception {
@@ -249,6 +289,18 @@ public class PetState {
         root.put("ghidorahEggUnlocked", ghidorahEggUnlocked);
         root.put("omegaObtained", omegaObtained);
         root.put("highestQuestCleared", highestQuestCleared);
+        root.put("highestVbucQuestCleared", highestVbucQuestCleared);
+        root.put("highestNspcQuestCleared", highestNspcQuestCleared);
+        root.put("highestDsacQuestCleared", highestDsacQuestCleared);
+        root.put("highestNsocQuestCleared", highestNsocQuestCleared);
+        root.put("highestWgucQuestCleared", highestWgucQuestCleared);
+        root.put("highestMemcQuestCleared", highestMemcQuestCleared);
+        root.put("vbucSlot6Unlocked", vbucSlot6Unlocked);
+        root.put("nspSlot6Unlocked", nspSlot6Unlocked);
+        root.put("dsaSlot6Unlocked", dsaSlot6Unlocked);
+        root.put("nsoSlot6Unlocked", nsoSlot6Unlocked);
+        root.put("wguSlot6Unlocked", wguSlot6Unlocked);
+        root.put("memSlot6Unlocked", memSlot6Unlocked);
         root.put("connectionWinsTotal", connectionWinsTotal);
         root.put("nonIliadConnectionBattles", nonIliadConnectionBattles);
         root.put("selectedBackgroundId", selectedBackgroundId);
@@ -281,10 +333,28 @@ public class PetState {
             for (int i = 0; i < uBgs.length(); i++) st.unlockedBackgroundIds.add(uBgs.optString(i));
         }
         st.unlockedBackgroundIds.add("gcell_1");
+        st.unlockedBackgroundIds.add("vbu_field");
+        st.unlockedBackgroundIds.add("nsp_field");
+        st.unlockedBackgroundIds.add("dsa_field");
+        st.unlockedBackgroundIds.add("nso_field");
+        st.unlockedBackgroundIds.add("wgu_field");
+        st.unlockedBackgroundIds.add("mem_field");
 
         st.ghidorahEggUnlocked = root.optBoolean("ghidorahEggUnlocked", false);
         st.omegaObtained = root.optBoolean("omegaObtained", false);
         st.highestQuestCleared = root.optInt("highestQuestCleared", 0);
+        st.highestVbucQuestCleared = root.optInt("highestVbucQuestCleared", 0);
+        st.highestNspcQuestCleared = root.optInt("highestNspcQuestCleared", 0);
+        st.highestDsacQuestCleared = root.optInt("highestDsacQuestCleared", 0);
+        st.highestNsocQuestCleared = root.optInt("highestNsocQuestCleared", 0);
+        st.highestWgucQuestCleared = root.optInt("highestWgucQuestCleared", 0);
+        st.highestMemcQuestCleared = root.optInt("highestMemcQuestCleared", 0);
+        st.vbucSlot6Unlocked = root.optBoolean("vbucSlot6Unlocked", false);
+        st.nspSlot6Unlocked = root.optBoolean("nspSlot6Unlocked", false);
+        st.dsaSlot6Unlocked = root.optBoolean("dsaSlot6Unlocked", false);
+        st.nsoSlot6Unlocked = root.optBoolean("nsoSlot6Unlocked", false);
+        st.wguSlot6Unlocked = root.optBoolean("wguSlot6Unlocked", false);
+        st.memSlot6Unlocked = root.optBoolean("memSlot6Unlocked", false);
         st.connectionWinsTotal = root.optInt("connectionWinsTotal", 0);
         st.nonIliadConnectionBattles = root.optInt("nonIliadConnectionBattles", 0);
         st.selectedBackgroundId = root.optString("selectedBackgroundId", "gcell_1");

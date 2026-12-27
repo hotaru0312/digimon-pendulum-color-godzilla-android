@@ -27,6 +27,17 @@ public class GameDatabase {
         public int minStageBattles = 0;
         public int minLifetimeBattles = 0;
         public boolean needsWinRatio = false;
+        public int minCond = -1;
+        public int maxCond = -1;
+        public int minEffort = -1;
+        public int maxEffort = -1;
+        public Boolean slot6 = null;
+    }
+
+    public static class GenericJogressRule {
+        public String targetSlug;
+        public String stage;
+        public List<String> attrs = new ArrayList<>();
     }
 
     public static class NaturalEvoGroup {
@@ -39,7 +50,8 @@ public class GameDatabase {
         public String slug;
         public String name;
         public String nameZh;
-        public String egg; // "Godzilla" or "Ghidorah"
+        public String version = "gz"; // "gz" (Godzilla) or "vbuc" (Zero Virus Busters)
+        public String egg; // "Godzilla", "Ghidorah", or "VirusBusters"
         public String stage; // "I", "II", "III", "IV", "V", "VI", "VI+", "M"
         public String attribute; // "Free", "Vaccine", "Data", "Virus"
         public int power;
@@ -49,6 +61,7 @@ public class GameDatabase {
         public int sleepMinute;
         public int dp;
         public int heartLossMinutes;
+        public int conditionHearts;
         public boolean canBattle;
         public boolean canJogress;
         public int libraryNumber;
@@ -87,10 +100,23 @@ public class GameDatabase {
     }
 
     public final List<String> order = new ArrayList<>();
+    public final List<String> vbucOrder = new ArrayList<>();
+    public final List<String> nspcOrder = new ArrayList<>();
+    public final List<String> dsacOrder = new ArrayList<>();
+    public final List<String> nsocOrder = new ArrayList<>();
+    public final List<String> wgucOrder = new ArrayList<>();
+    public final List<String> memcOrder = new ArrayList<>();
     public final Map<String, MonsterDef> monsters = new LinkedHashMap<>();
     public final Map<Integer, MonsterDef> byLibraryNumber = new HashMap<>();
     public final Map<String, Map<String, String>> jogressMatrix = new HashMap<>();
+    public final Map<String, List<GenericJogressRule>> genericJogress = new HashMap<>();
     public final List<QuestStage> quests = new ArrayList<>();
+    public final List<QuestStage> vbucQuests = new ArrayList<>();
+    public final List<QuestStage> nspcQuests = new ArrayList<>();
+    public final List<QuestStage> dsacQuests = new ArrayList<>();
+    public final List<QuestStage> nsocQuests = new ArrayList<>();
+    public final List<QuestStage> wgucQuests = new ArrayList<>();
+    public final List<QuestStage> memcQuests = new ArrayList<>();
     public final List<List<String>> encounterTimes = new ArrayList<>();
     public final List<List<String>> encounterOpponents = new ArrayList<>();
     public final List<BackgroundDef> backgrounds = new ArrayList<>();
@@ -121,6 +147,7 @@ public class GameDatabase {
                 def.name = m.getString("name");
                 def.nameZh = m.optString("nameZh", def.name);
                 def.egg = m.optString("egg", "Godzilla");
+                def.version = m.optString("version", slug.startsWith("vb_") ? "vbuc" : "gz");
                 def.stage = m.getString("stage");
                 def.attribute = m.getString("attribute");
                 def.power = m.getInt("power");
@@ -131,6 +158,7 @@ public class GameDatabase {
                 def.sleepMinute = sp.length > 1 ? Integer.parseInt(sp[1]) : 0;
                 def.dp = m.getInt("dp");
                 def.heartLossMinutes = Math.max(1, m.getInt("heartLossMinutes"));
+                def.conditionHearts = m.optInt("conditionHearts", 0);
                 def.canBattle = m.getBoolean("canBattle");
                 def.canJogress = m.getBoolean("canJogress");
                 def.libraryNumber = m.getInt("libraryNumber");
@@ -156,15 +184,49 @@ public class GameDatabase {
                             r.minStageBattles = rObj.optInt("minStageBattles", 0);
                             r.minLifetimeBattles = rObj.optInt("minLifetimeBattles", 0);
                             r.needsWinRatio = rObj.optBoolean("needsWinRatio", false);
+                            r.minCond = rObj.optInt("minCond", -1);
+                            r.maxCond = rObj.optInt("maxCond", -1);
+                            r.minEffort = rObj.optInt("minEffort", -1);
+                            r.maxEffort = rObj.optInt("maxEffort", -1);
+                            if (rObj.has("slot6")) r.slot6 = rObj.getBoolean("slot6");
                             grp.rules.add(r);
                         }
                         def.naturalEvos.add(grp);
                     }
                 }
                 monsters.put(slug, def);
-                if (def.libraryNumber > 0) {
+                if (def.libraryNumber > 0 && "gz".equals(def.version)) {
                     byLibraryNumber.put(def.libraryNumber, def);
                 }
+            }
+
+            JSONArray vbOrdArr = root.optJSONArray("vbucOrder");
+            if (vbOrdArr != null) {
+                for (int i = 0; i < vbOrdArr.length(); i++) {
+                    vbucOrder.add(vbOrdArr.getString(i));
+                }
+            }
+            JSONArray nspOrdArr = root.optJSONArray("nspcOrder");
+            if (nspOrdArr != null) {
+                for (int i = 0; i < nspOrdArr.length(); i++) {
+                    nspcOrder.add(nspOrdArr.getString(i));
+                }
+            }
+            JSONArray dsaOrdArr = root.optJSONArray("dsacOrder");
+            if (dsaOrdArr != null) {
+                for (int i = 0; i < dsaOrdArr.length(); i++) dsacOrder.add(dsaOrdArr.getString(i));
+            }
+            JSONArray nsoOrdArr = root.optJSONArray("nsocOrder");
+            if (nsoOrdArr != null) {
+                for (int i = 0; i < nsoOrdArr.length(); i++) nsocOrder.add(nsoOrdArr.getString(i));
+            }
+            JSONArray wguOrdArr = root.optJSONArray("wgucOrder");
+            if (wguOrdArr != null) {
+                for (int i = 0; i < wguOrdArr.length(); i++) wgucOrder.add(wguOrdArr.getString(i));
+            }
+            JSONArray memOrdArr = root.optJSONArray("memcOrder");
+            if (memOrdArr != null) {
+                for (int i = 0; i < memOrdArr.length(); i++) memcOrder.add(memOrdArr.getString(i));
             }
 
             JSONObject jmObj = root.getJSONObject("jogressMatrix");
@@ -185,26 +247,43 @@ public class GameDatabase {
                 }
             }
 
-            JSONArray qArr = root.getJSONArray("quests");
-            for (int i = 0; i < qArr.length(); i++) {
-                JSONObject qo = qArr.getJSONObject(i);
-                QuestStage qs = new QuestStage();
-                qs.stageLabel = qo.getString("stage");
-                qs.unlock = qo.optString("unlock", "");
-                JSONArray rArr = qo.getJSONArray("rounds");
-                for (int j = 0; j < rArr.length(); j++) {
-                    JSONObject ro = rArr.getJSONObject(j);
-                    QuestRound qr = new QuestRound();
-                    qr.slug = ro.getString("slug");
-                    qr.name = ro.getString("name");
-                    qr.attribute = ro.getString("attribute");
-                    qr.power = ro.getInt("power");
-                    qr.pattern = ro.optString("pattern", "11111");
-                    qr.handicap = ro.optInt("handicap", 0);
-                    qs.rounds.add(qr);
+            JSONObject gjObj = root.optJSONObject("genericJogress");
+            if (gjObj != null) {
+                JSONArray gjKeys = gjObj.names();
+                if (gjKeys != null) {
+                    for (int i = 0; i < gjKeys.length(); i++) {
+                        String src = gjKeys.getString(i);
+                        JSONArray rulesArr = gjObj.getJSONArray(src);
+                        List<GenericJogressRule> list = new ArrayList<>();
+                        for (int j = 0; j < rulesArr.length(); j++) {
+                            JSONObject ro = rulesArr.getJSONObject(j);
+                            GenericJogressRule gr = new GenericJogressRule();
+                            gr.targetSlug = ro.getString("target");
+                            gr.stage = ro.getString("stage");
+                            JSONArray aArr = ro.optJSONArray("attrs");
+                            if (aArr != null) {
+                                for (int k = 0; k < aArr.length(); k++) gr.attrs.add(aArr.getString(k));
+                            }
+                            list.add(gr);
+                        }
+                        genericJogress.put(src, list);
+                    }
                 }
-                quests.add(qs);
             }
+
+            parseQuestArray(root.getJSONArray("quests"), quests);
+            JSONArray vqArr = root.optJSONArray("vbucQuests");
+            if (vqArr != null) parseQuestArray(vqArr, vbucQuests);
+            JSONArray nqArr = root.optJSONArray("nspcQuests");
+            if (nqArr != null) parseQuestArray(nqArr, nspcQuests);
+            JSONArray dqArr = root.optJSONArray("dsacQuests");
+            if (dqArr != null) parseQuestArray(dqArr, dsacQuests);
+            JSONArray nsoqArr = root.optJSONArray("nsocQuests");
+            if (nsoqArr != null) parseQuestArray(nsoqArr, nsocQuests);
+            JSONArray wguqArr = root.optJSONArray("wgucQuests");
+            if (wguqArr != null) parseQuestArray(wguqArr, wgucQuests);
+            JSONArray memqArr = root.optJSONArray("memcQuests");
+            if (memqArr != null) parseQuestArray(memqArr, memcQuests);
 
             JSONArray etArr = root.getJSONArray("encounterTimes");
             for (int i = 0; i < etArr.length(); i++) {
@@ -243,10 +322,63 @@ public class GameDatabase {
         }
     }
 
+    private void parseQuestArray(JSONArray qArr, List<QuestStage> target) throws Exception {
+        for (int i = 0; i < qArr.length(); i++) {
+            JSONObject qo = qArr.getJSONObject(i);
+            QuestStage qs = new QuestStage();
+            qs.stageLabel = qo.getString("stage");
+            qs.unlock = qo.optString("unlock", "");
+            JSONArray rArr = qo.getJSONArray("rounds");
+            for (int j = 0; j < rArr.length(); j++) {
+                JSONObject ro = rArr.getJSONObject(j);
+                QuestRound qr = new QuestRound();
+                qr.slug = ro.getString("slug");
+                qr.name = ro.getString("name");
+                qr.attribute = ro.getString("attribute");
+                qr.power = ro.getInt("power");
+                qr.pattern = ro.optString("pattern", "11111");
+                qr.handicap = ro.optInt("handicap", 0);
+                qs.rounds.add(qr);
+            }
+            target.add(qs);
+        }
+    }
+
+    public boolean isZeroVbSlug(String slug) {
+        if (slug == null) return false;
+        MonsterDef d = monsters.get(slug);
+        if (d != null) return !"gz".equals(d.version);
+        return slug.startsWith("vb_") || slug.startsWith("nsp_") || slug.startsWith("dsa_")
+            || slug.startsWith("nso_") || slug.startsWith("wgu_") || slug.startsWith("mem_");
+    }
+
+    public List<QuestStage> getQuestsForVersion(String version) {
+        if ("vbuc".equals(version) && !vbucQuests.isEmpty()) return vbucQuests;
+        if ("nspc".equals(version) && !nspcQuests.isEmpty()) return nspcQuests;
+        if ("dsac".equals(version) && !dsacQuests.isEmpty()) return dsacQuests;
+        if ("nsoc".equals(version) && !nsocQuests.isEmpty()) return nsocQuests;
+        if ("wguc".equals(version) && !wgucQuests.isEmpty()) return wgucQuests;
+        if ("memc".equals(version) && !memcQuests.isEmpty()) return memcQuests;
+        return quests;
+    }
+
     public String getJogressResult(String activeSlug, String partnerSlug) {
         Map<String, String> map = jogressMatrix.get(activeSlug);
-        if (map == null) return null;
-        return map.get(partnerSlug);
+        if (map != null) {
+            String direct = map.get(partnerSlug);
+            if (direct != null) return direct;
+        }
+        // Generic Stage + Attribute Jogress (supports cross-version Godzilla <-> Zero VB via shared Cold/Backup slot!)
+        List<GenericJogressRule> gRules = genericJogress.get(activeSlug);
+        MonsterDef partner = monsters.get(partnerSlug);
+        if (gRules != null && partner != null) {
+            for (GenericJogressRule gr : gRules) {
+                if (gr.stage.equals(partner.stage) && gr.attrs.contains(partner.attribute)) {
+                    return gr.targetSlug;
+                }
+            }
+        }
+        return null;
     }
 
     // --- Official Bandai Digimon Pendulum COLOR Godzilla Edition Formulas ---

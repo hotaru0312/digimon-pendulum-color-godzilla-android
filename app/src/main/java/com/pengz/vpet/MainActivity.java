@@ -25,8 +25,14 @@ import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.PopupMenu;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 public class MainActivity extends Activity implements SensorEventListener, Choreographer.FrameCallback {
 
@@ -36,7 +42,15 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
     private PendulumShellView shellView;
     private LinearLayout phoneTopBar;
     private TextView scaleDropdownBtn;
+    private TextView speedBtn;
     private TextView syncBtn;
+    private LinearLayout evoPanel;
+    private TextView evoHeaderTv;
+    private TextView evoStatsTv;
+    private ScrollView evoScroll;
+    private TextView evoRoutesTv;
+    private boolean evoPanelCollapsed = false;
+    private String lastEvoSig = "";
     private final PetSyncManager syncManager = new PetSyncManager();
     private AlertDialog activeSyncDialog;
     private final android.os.Handler uiHandler = new android.os.Handler(android.os.Looper.getMainLooper());
@@ -107,6 +121,16 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
         scaleDropdownBtn.setOnClickListener(v -> showScaleDropdownMenu(v));
         phoneTopBar.addView(scaleDropdownBtn);
 
+        speedBtn = buildTopPillButton();
+        speedBtn.setText("1× ▾");
+        speedBtn.setOnClickListener(v -> showSpeedDropdownMenu(v));
+        LinearLayout.LayoutParams speedLp = new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        );
+        speedLp.leftMargin = dpToPx(8);
+        phoneTopBar.addView(speedBtn, speedLp);
+
         syncBtn = buildTopPillButton();
         syncBtn.setText("⇄ 同步");
         syncBtn.setOnClickListener(v -> showSyncDialog());
@@ -124,6 +148,18 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
         );
         barLp.topMargin = dpToPx(14);
         root.addView(phoneTopBar, barLp);
+
+        evoPanel = buildEvoPanel();
+        evoPanel.setVisibility(View.GONE);
+        FrameLayout.LayoutParams evoLp = new FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.MATCH_PARENT,
+            FrameLayout.LayoutParams.WRAP_CONTENT,
+            Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL
+        );
+        evoLp.leftMargin = dpToPx(12);
+        evoLp.rightMargin = dpToPx(12);
+        evoLp.bottomMargin = dpToPx(12);
+        root.addView(evoPanel, evoLp);
 
         shellView.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
             updateScaleDropdownUi();
@@ -164,6 +200,7 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
         boolean isWatch = shellView.isCurrentRoundWatch();
         if (isWatch) {
             phoneTopBar.setVisibility(View.GONE);
+            if (evoPanel != null) evoPanel.setVisibility(View.GONE);
             return;
         }
         phoneTopBar.setVisibility(View.VISIBLE);
@@ -173,6 +210,17 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
         if (lp != null && lp.topMargin != desiredTop) {
             lp.topMargin = desiredTop;
             phoneTopBar.setLayoutParams(lp);
+        }
+        if (evoPanel != null) {
+            evoPanel.setVisibility(View.VISIBLE);
+            int botInset = shellView.getSafeBottomInset();
+            FrameLayout.LayoutParams evoLp = (FrameLayout.LayoutParams) evoPanel.getLayoutParams();
+            int desiredBot = botInset + dpToPx(10);
+            if (evoLp != null && evoLp.bottomMargin != desiredBot) {
+                evoLp.bottomMargin = desiredBot;
+                evoPanel.setLayoutParams(evoLp);
+            }
+            updateEvoPanel(false);
         }
         int mode = engine.state.displayScaleMode;
         if (mode < 0 || mode >= PendulumShellView.SCALE_LABELS.length) mode = 0;
@@ -190,6 +238,289 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
         } else {
             scaleDropdownBtn.setText(label + " ▾");
         }
+        if (speedBtn != null) {
+            speedBtn.setText(engine.state.timeMultiplier + "× ▾");
+        }
+    }
+
+    private LinearLayout buildEvoPanel() {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(dpToPx(12), dpToPx(8), dpToPx(12), dpToPx(8));
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(Color.argb(210, 18, 21, 28));
+        bg.setCornerRadius(dpToPx(14));
+        bg.setStroke(dpToPx(1), Color.argb(95, 130, 148, 170));
+        card.setBackground(bg);
+
+        evoHeaderTv = new TextView(this);
+        evoHeaderTv.setTextColor(Color.rgb(240, 244, 250));
+        evoHeaderTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        evoHeaderTv.setSingleLine(true);
+        evoHeaderTv.setOnClickListener(v -> {
+            evoPanelCollapsed = !evoPanelCollapsed;
+            updateEvoPanel(true);
+        });
+        card.addView(evoHeaderTv);
+
+        evoStatsTv = new TextView(this);
+        evoStatsTv.setTextColor(Color.rgb(156, 204, 255));
+        evoStatsTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
+        LinearLayout.LayoutParams statsLp = new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        );
+        statsLp.topMargin = dpToPx(3);
+        card.addView(evoStatsTv, statsLp);
+
+        evoScroll = new ScrollView(this) {
+            @Override
+            protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
+                int maxH = dpToPx(150);
+                int newHSpec = View.MeasureSpec.makeMeasureSpec(maxH, View.MeasureSpec.AT_MOST);
+                super.onMeasure(widthMeasureSpec, newHSpec);
+            }
+        };
+        evoScroll.setVerticalScrollBarEnabled(true);
+        evoRoutesTv = new TextView(this);
+        evoRoutesTv.setTextColor(Color.rgb(218, 226, 236));
+        evoRoutesTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
+        evoRoutesTv.setLineSpacing(dpToPx(2), 1.08f);
+        evoScroll.addView(evoRoutesTv);
+
+        LinearLayout.LayoutParams scrollLp = new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.WRAP_CONTENT
+        );
+        scrollLp.topMargin = dpToPx(4);
+        card.addView(evoScroll, scrollLp);
+        return card;
+    }
+
+    private String displayMonName(String slug) {
+        if (slug == null || engine == null || engine.db == null) return String.valueOf(slug);
+        GameDatabase.MonsterDef d = engine.db.monsters.get(slug);
+        if (d == null) return slug;
+        if (d.nameZh != null && !d.nameZh.isEmpty() && !d.nameZh.equals(d.name)) {
+            return d.nameZh + " (" + d.name + ")";
+        }
+        return d.name;
+    }
+
+    private String formatEvoRule(GameDatabase.EvoRule r) {
+        if (r == null) return "";
+        if ("auto".equals(r.type)) return "自動進化";
+        if ("death_30".equals(r.type)) return "死亡時30%觸發";
+        if ("defeat_10_gmons".equals(r.type)) return "擊敗10隻G怪";
+        if ("mode_change".equals(r.type)) return "模式切換";
+
+        StringBuilder sb = new StringBuilder();
+        if (r.slot6 != null) {
+            sb.append(r.slot6 ? "Slot6已開" : "Slot6未開");
+        }
+        if (r.minCond >= 0 || r.maxCond >= 0) {
+            if (sb.length() > 0) sb.append(" · ");
+            if (r.minCond >= 0 && r.maxCond >= 0) {
+                sb.append(r.minCond == r.maxCond ? ("COND=" + r.minCond) : ("COND " + r.minCond + "-" + r.maxCond));
+            } else if (r.minCond >= 0) {
+                sb.append("COND≥").append(r.minCond);
+            } else {
+                sb.append("COND≤").append(r.maxCond);
+            }
+        }
+        if (r.minEffort >= 0 || r.maxEffort >= 0) {
+            if (sb.length() > 0) sb.append(" · ");
+            if (r.minEffort >= 0 && r.maxEffort >= 0) {
+                sb.append(r.minEffort == r.maxEffort ? ("Effort=" + r.minEffort) : ("Effort " + r.minEffort + "-" + r.maxEffort));
+            } else if (r.minEffort >= 0) {
+                sb.append("Effort≥").append(r.minEffort);
+            } else {
+                sb.append("Effort≤").append(r.maxEffort);
+            }
+        }
+        if (r.minCM > 0 || r.maxCM < 900) {
+            if (sb.length() > 0) sb.append(" · ");
+            if (r.minCM > 0 && r.maxCM < 900) {
+                sb.append(r.minCM == r.maxCM ? ("失誤=" + r.minCM) : ("失誤 " + r.minCM + "-" + r.maxCM));
+            } else if (r.minCM > 0) {
+                sb.append("失誤≥").append(r.minCM);
+            } else {
+                sb.append("失誤≤").append(r.maxCM);
+            }
+        }
+        if (r.gCells != null && !r.gCells.isEmpty()) {
+            if (sb.length() > 0) sb.append(" · ");
+            sb.append("RED".equalsIgnoreCase(r.gCells) ? "紅G細胞" : "藍G細胞");
+        }
+        if (r.poops8) {
+            if (sb.length() > 0) sb.append(" · ");
+            sb.append("大便滿8");
+        }
+        if (r.minStageBattles > 0) {
+            if (sb.length() > 0) sb.append(" · ");
+            sb.append("本階戰≥").append(r.minStageBattles);
+        }
+        if (r.minLifetimeBattles > 0) {
+            if (sb.length() > 0) sb.append(" · ");
+            sb.append("總戰≥").append(r.minLifetimeBattles);
+        }
+        if (r.needsWinRatio) {
+            if (sb.length() > 0) sb.append(" · ");
+            sb.append("高勝率");
+        }
+        return sb.length() > 0 ? sb.toString() : "時間到進化";
+    }
+
+    private void updateEvoPanel(boolean force) {
+        if (evoPanel == null || evoPanel.getVisibility() != View.VISIBLE || engine == null || engine.state == null) return;
+        PetState.MonsterInstance m = engine.state.active;
+        GameDatabase.MonsterDef def = engine.getActiveDef();
+        boolean isGz = "gz".equals(engine.getActiveVersion());
+        boolean slot6 = engine.isSlot6UnlockedForActive();
+        int gVis = engine.getActiveVisibleGCells();
+        boolean redG = engine.isActiveRedGCells();
+        int winPct = m.lifetimeBattles > 0 ? Math.round((m.lifetimeWins * 100f) / m.lifetimeBattles) : 0;
+
+        String callReasons = m.getActiveCallReasons();
+        String sig = m.slug + "|" + m.isEgg + "|" + m.eggType + "|" + m.careMistakes + "|"
+            + m.hunger + "|" + m.strength + "|" + gVis + "|" + redG + "|" + m.stageBattles + "|"
+            + m.lifetimeBattles + "|" + winPct + "|" + m.poopCount + "|" + slot6 + "|"
+            + m.defeatedGMons + "|" + m.coldMode + "|" + callReasons + "|" + evoPanelCollapsed;
+        if (!force && sig.equals(lastEvoSig)) return;
+        lastEvoSig = sig;
+
+        String arrow = evoPanelCollapsed ? " ▴" : " ▾";
+        if (m.isEgg) {
+            evoHeaderTv.setText("數碼蛋：" + m.eggType + "（等待孵化）" + arrow);
+        } else if (def != null) {
+            evoHeaderTv.setText(displayMonName(m.slug) + " · Stage " + def.stage + " · " + def.attribute
+                + (m.coldMode ? " [COLD]" : "") + arrow);
+        } else {
+            evoHeaderTv.setText(m.slug + arrow);
+        }
+
+        if (evoPanelCollapsed) {
+            evoStatsTv.setVisibility(View.GONE);
+            evoScroll.setVisibility(View.GONE);
+            return;
+        }
+        evoStatsTv.setVisibility(View.VISIBLE);
+        evoScroll.setVisibility(View.VISIBLE);
+
+        if (m.isEgg) {
+            evoStatsTv.setText("狀態：孵化倒數中");
+            String babySlug = "bota";
+            if ("Ghidorah".equalsIgnoreCase(m.eggType)) babySlug = "dorat";
+            else if ("VirusBusters".equalsIgnoreCase(m.eggType)) babySlug = "vb_nyoki";
+            else if ("NatureSpirits".equalsIgnoreCase(m.eggType)) babySlug = "nsp_bubb";
+            else if ("DeepSavers".equalsIgnoreCase(m.eggType)) babySlug = "dsa_pichi";
+            else if ("NightmareSoldiers".equalsIgnoreCase(m.eggType)) babySlug = "nso_moku";
+            else if ("WindGuardians".equalsIgnoreCase(m.eggType)) babySlug = "wgu_nyoki";
+            else if ("MetalEmpire".equalsIgnoreCase(m.eggType)) babySlug = "mem_choro";
+            evoRoutesTv.setText("孵化路線 → " + displayMonName(babySlug));
+            return;
+        }
+
+        String callSuffix = callReasons.isEmpty() ? "" : ("\n⚠ 呼叫中：" + callReasons);
+        if (isGz) {
+            evoStatsTv.setText("失誤:" + m.careMistakes + "  G細胞:" + gVis + (redG ? "(紅)" : "(藍)")
+                + "  本階戰:" + m.stageBattles + "  總戰:" + m.lifetimeBattles
+                + "  勝率:" + winPct + "%  屎:" + m.poopCount + "/8" + callSuffix);
+        } else {
+            int maxCond = def != null ? def.conditionHearts : 4;
+            int remCond = Math.max(0, maxCond - m.careMistakes);
+            evoStatsTv.setText("COND:" + remCond + "/" + maxCond + "  飽肚:" + m.hunger + "/4"
+                + "  Effort(體力):" + m.strength + "/4"
+                + "  本階戰:" + m.stageBattles + "  勝率:" + winPct + "%"
+                + "  Slot6:" + (slot6 ? "已開" : "未開") + callSuffix);
+        }
+
+        StringBuilder out = new StringBuilder();
+        if (def != null && def.naturalEvos != null && !def.naturalEvos.isEmpty()) {
+            for (GameDatabase.NaturalEvoGroup grp : def.naturalEvos) {
+                GameDatabase.MonsterDef tDef = engine.db.monsters.get(grp.targetSlug);
+                String tStage = (tDef != null) ? (" [" + tDef.stage + "]") : "";
+                out.append("→ ").append(displayMonName(grp.targetSlug)).append(tStage).append("：");
+                if (grp.rules == null || grp.rules.isEmpty()) {
+                    out.append("時間到進化");
+                } else {
+                    for (int i = 0; i < grp.rules.size(); i++) {
+                        if (i > 0) out.append(" 或 ");
+                        out.append(formatEvoRule(grp.rules.get(i)));
+                    }
+                }
+                out.append("\n");
+            }
+        }
+
+        // Jogress routes (deduped by target slug)
+        Map<String, Set<String>> jogTargets = new LinkedHashMap<>();
+        Map<String, String> direct = engine.db.jogressMatrix.get(m.slug);
+        if (direct != null) {
+            for (Map.Entry<String, String> e : direct.entrySet()) {
+                String partner = "EXTERNAL_PENC".equals(e.getKey()) ? "他代PenC" : displayMonName(e.getKey());
+                jogTargets.computeIfAbsent(e.getValue(), k -> new LinkedHashSet<>()).add(partner);
+            }
+        }
+        List<GameDatabase.GenericJogressRule> gens = engine.db.genericJogress.get(m.slug);
+        if (gens != null) {
+            for (GameDatabase.GenericJogressRule gr : gens) {
+                String attrs = (gr.attrs != null && !gr.attrs.isEmpty()) ? String.join("/", gr.attrs) : "任意";
+                jogTargets.computeIfAbsent(gr.targetSlug, k -> new LinkedHashSet<>())
+                    .add("Stage " + gr.stage + " " + attrs);
+            }
+        }
+        int shownJog = 0;
+        for (Map.Entry<String, Set<String>> e : jogTargets.entrySet()) {
+            if (shownJog >= 6) {
+                out.append("合體 → 仲有 ").append(jogTargets.size() - shownJog).append(" 條跨代／特殊合體路線…\n");
+                break;
+            }
+            GameDatabase.MonsterDef tDef = engine.db.monsters.get(e.getKey());
+            String tStage = (tDef != null) ? (" [" + tDef.stage + "]") : "";
+            String partnerDesc = String.join(", ", e.getValue());
+            if (partnerDesc.length() > 36) partnerDesc = partnerDesc.substring(0, 35) + "…";
+            out.append("合體 → ").append(displayMonName(e.getKey())).append(tStage)
+               .append("（配 ").append(partnerDesc).append("）\n");
+            shownJog++;
+        }
+
+        if (out.length() == 0) {
+            out.append("已達最終階段（可留意跨代對戰或冷卻備份合體）");
+        } else {
+            out.setLength(out.length() - 1);
+        }
+        evoRoutesTv.setText(out.toString());
+    }
+
+    private void showSpeedDropdownMenu(View anchor) {
+        final int[] vals = new int[]{1, 10, 60, 360};
+        final String[] labels = new String[]{
+            "1× 正常時間",
+            "10× 倍速",
+            "60× 倍速 (1秒=1分鐘)",
+            "360× 倍速 (1秒=6分鐘)"
+        };
+        Context wrapper = new ContextThemeWrapper(this, android.R.style.Theme_DeviceDefault_Dialog);
+        PopupMenu popup = new PopupMenu(wrapper, anchor);
+        Menu menu = popup.getMenu();
+        int cur = engine.state.timeMultiplier;
+        int checkedIdx = 0;
+        for (int i = 0; i < vals.length; i++) {
+            menu.add(1, i, i, labels[i]);
+            if (vals[i] == cur) checkedIdx = i;
+        }
+        menu.setGroupCheckable(1, true, true);
+        menu.getItem(checkedIdx).setChecked(true);
+        popup.setOnMenuItemClickListener(item -> {
+            int chosen = vals[item.getItemId()];
+            engine.state.timeMultiplier = chosen;
+            engine.saveNow();
+            updateScaleDropdownUi();
+            Toast.makeText(MainActivity.this, "時間速度已設為 " + chosen + "×", Toast.LENGTH_SHORT).show();
+            return true;
+        });
+        popup.show();
     }
 
     private void showScaleDropdownMenu(View anchor) {
@@ -268,27 +599,41 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
         String toggleText = followPhone
             ? "切換角色為「主體模式」"
             : "切換角色為「跟從手機主體」";
+        boolean backupOn = VPetBackupAgent.isCloudBackupEnabled(this);
+        String backupLabel = backupOn ? "雲端備份：開（轉機可還原）" : "雲端備份：關（重裝全新開始）";
         String[] options = new String[]{
             "通知裝置：" + NOTIFY_MODE_LABELS[notifyMode],
+            backupLabel,
             "立即傳送手錶進度 → 手機主體",
             "立即由手機主體同步",
             "自動同步最新 (Auto Latest)",
             "傳送呢部存檔 → 另一部",
             "接收另一部存檔 ← 覆蓋呢部",
-            toggleText
+            toggleText,
+            "重設存檔 (Reset 並重新揀蛋)"
         };
 
         Context ctx = new ContextThemeWrapper(this, android.R.style.Theme_DeviceDefault_Dialog_Alert);
         activeSyncDialog = new AlertDialog.Builder(ctx)
-            .setTitle("手錶 ↔ 手機 同步\n角色：" + roleText + "\n" + summary + " (" + ip + ")")
+            .setTitle("超數碼暴龍合集 • 同步與備份\n角色：" + roleText + "\n" + summary + " (" + ip + ")")
             .setItems(options, (d, which) -> {
                 if (which == 0) {
                     showNotifyTargetDialog();
                 } else if (which == 1) {
-                    pushWatchProgressNow();
+                    boolean nextBackup = !backupOn;
+                    VPetBackupAgent.setCloudBackupEnabled(MainActivity.this, nextBackup);
+                    Toast.makeText(
+                        MainActivity.this,
+                        nextBackup
+                            ? "已開啟雲端備份（系統會喺 Wi-Fi＋充電時自動上傳）"
+                            : "已關閉雲端備份（重裝唔會還原舊存檔）",
+                        Toast.LENGTH_LONG
+                    ).show();
                 } else if (which == 2) {
+                    pushWatchProgressNow();
+                } else if (which == 3) {
                     autoPullFromPhoneMaster(true);
-                } else if (which == 6) {
+                } else if (which == 7) {
                     boolean nextFollow = !followPhone;
                     VPetEngine.setFollowPhoneRole(MainActivity.this, nextFollow);
                     if (nextFollow) {
@@ -302,8 +647,10 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
                         nextFollow ? "已切換為：跟從手機主體" : "已切換為：主體模式",
                         Toast.LENGTH_LONG
                     ).show();
+                } else if (which == 8) {
+                    confirmFullReset();
                 } else {
-                    startSyncFlow(which - 3);
+                    startSyncFlow(which - 4);
                 }
             })
             .setNegativeButton("取消", (d, w) -> {
@@ -312,6 +659,21 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
                     startPhoneMasterResponder();
                 }
             })
+            .show();
+    }
+
+    private void confirmFullReset() {
+        dismissActiveSyncDialog();
+        Context ctx = new ContextThemeWrapper(this, android.R.style.Theme_DeviceDefault_Dialog_Alert);
+        activeSyncDialog = new AlertDialog.Builder(ctx)
+            .setTitle("確定重設存檔？")
+            .setMessage("會清除目前數碼暴龍、冷凍備份槽、關卡同圖鑑進度，並重新進入揀蛋畫面（GZ / ZERO）。\n(解像度 / 音量 / 亮度設定會保留)")
+            .setPositiveButton("確定重設", (d, w) -> {
+                engine.fullResetToEggSelect();
+                if (shellView != null) shellView.invalidate();
+                Toast.makeText(MainActivity.this, "已重設！請揀選 GZ 或 ZERO 數碼蛋。", Toast.LENGTH_LONG).show();
+            })
+            .setNegativeButton("取消", null)
             .show();
     }
 
@@ -627,6 +989,11 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
         if (engine.syncDialogRequested) {
             engine.syncDialogRequested = false;
             showSyncDialog();
+        }
+        if (evoPanel != null && evoPanel.getVisibility() == View.VISIBLE) {
+            if ((frameTimeNanos % 1_000_000_000L) < 35_000_000L || lastEvoSig.isEmpty()) {
+                updateEvoPanel(false);
+            }
         }
         shellView.invalidate();
         Choreographer.getInstance().postFrameCallback(this);

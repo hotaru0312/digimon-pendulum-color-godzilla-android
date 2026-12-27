@@ -139,6 +139,10 @@ public class PendulumShellView extends View {
         return safeTopInset;
     }
 
+    public int getSafeBottomInset() {
+        return safeBottomInset;
+    }
+
     public boolean isCurrentRoundWatch() {
         int w = getWidth();
         int h = getHeight();
@@ -399,8 +403,8 @@ public class PendulumShellView extends View {
             }
 
             case RESET_CONFIRM:
-                // Visual menu_ok_ng.png has OK (YES = index 1) on top row and NG (NO = index 0) on bottom row!
-                engine.selectMenuRowDirectly(ly < 48f ? 1 : 0);
+                // Visual menu_ok_ng.png has OK (index 0) on top row and NG (index 1) on bottom row!
+                engine.selectMenuRowDirectly(ly < 48f ? 0 : 1);
                 break;
 
             case HEAL_SELECT:

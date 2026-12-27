@@ -130,9 +130,24 @@ public class SpriteBank {
     }
 
     public Bitmap getEgg(String eggType) {
-        String fn = "Ghidorah".equalsIgnoreCase(eggType)
-            ? "eggs/digitama_ghidorah_0.png"
-            : "eggs/digitama_godzilla_0.png";
+        String fn;
+        if ("Ghidorah".equalsIgnoreCase(eggType)) {
+            fn = "eggs/digitama_ghidorah_0.png";
+        } else if ("VirusBusters".equalsIgnoreCase(eggType)) {
+            fn = "eggs/digitama_vbuc_0.png";
+        } else if ("NatureSpirits".equalsIgnoreCase(eggType)) {
+            fn = "eggs/digitama_nspc_0.png";
+        } else if ("DeepSavers".equalsIgnoreCase(eggType)) {
+            fn = "eggs/digitama_dsac_0.png";
+        } else if ("NightmareSoldiers".equalsIgnoreCase(eggType)) {
+            fn = "eggs/digitama_nsoc_0.png";
+        } else if ("WindGuardians".equalsIgnoreCase(eggType)) {
+            fn = "eggs/digitama_wguc_0.png";
+        } else if ("MetalEmpire".equalsIgnoreCase(eggType)) {
+            fn = "eggs/digitama_memc_0.png";
+        } else {
+            fn = "eggs/digitama_godzilla_0.png";
+        }
         return get(fn);
     }
 
