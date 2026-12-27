@@ -28,13 +28,20 @@ import java.util.UUID;
 public class BluetoothSyncManager {
 
     public static final UUID SERVICE_UUID = UUID.fromString("e8a7f3c1-4b29-4f8d-9c12-772200aabb01");
+    public static final UUID ALERT_UUID = UUID.fromString("e8a7f3c1-4b29-4f8d-9c12-772200aabb02");
     private static final String SERVICE_NAME = "VPetBtSync";
+    private static final String ALERT_SERVICE_NAME = "VPetBtAlert";
 
     private static final Object GLOBAL_BT_LOCK = new Object();
     private static volatile BluetoothSyncManager activeServerInstance = null;
 
+    private static final Object GLOBAL_ALERT_LOCK = new Object();
+    private static volatile BluetoothSyncManager activeAlertServerInstance = null;
+
     private volatile boolean serverRunning = false;
     private BluetoothServerSocket serverSocket;
+    private volatile boolean alertServerRunning = false;
+    private BluetoothServerSocket alertServerSocket;
     private final String selfName = buildDeviceName();
 
     private static String buildDeviceName() {
@@ -299,6 +306,126 @@ public class BluetoothSyncManager {
                 if (cb != null) cb.onError("藍牙傳送失敗：" + e.getMessage());
             }
         }, "VPetBtPush").start();
+    }
+
+    public void startAlertServer(Context ctx) {
+        if (ctx == null || !isBluetoothReady(ctx)) return;
+        synchronized (GLOBAL_ALERT_LOCK) {
+            if (activeAlertServerInstance == this && alertServerRunning) {
+                return;
+            }
+            if (activeAlertServerInstance != null && activeAlertServerInstance != this) {
+                activeAlertServerInstance.stopAlertServerInternal();
+                activeAlertServerInstance = null;
+            }
+            activeAlertServerInstance = this;
+        }
+        alertServerRunning = true;
+        final Context appCtx = ctx.getApplicationContext();
+        new Thread(() -> {
+            try {
+                if (!hasConnectPermission(appCtx)) return;
+                BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
+                if (adapter == null || !adapter.isEnabled()) return;
+                alertServerSocket = adapter.listenUsingInsecureRfcommWithServiceRecord(ALERT_SERVICE_NAME, ALERT_UUID);
+                while (alertServerRunning) {
+                    BluetoothSocket client = null;
+                    try {
+                        client = alertServerSocket.accept();
+                        if (!alertServerRunning) {
+                            closeSocket(client);
+                            break;
+                        }
+                        final BluetoothSocket accepted = client;
+                        new Thread(() -> handleAlertClient(appCtx, accepted), "VPetBtAlertRx").start();
+                    } catch (Exception e) {
+                        closeSocket(client);
+                        if (!alertServerRunning) break;
+                    }
+                }
+            } catch (Throwable ignored) {
+            } finally {
+                stopAlertServerInternal();
+            }
+        }, "VPetBtAlertServer").start();
+    }
+
+    public void stopAlertServer() {
+        synchronized (GLOBAL_ALERT_LOCK) {
+            if (activeAlertServerInstance == this) {
+                activeAlertServerInstance = null;
+            }
+        }
+        stopAlertServerInternal();
+    }
+
+    private void stopAlertServerInternal() {
+        alertServerRunning = false;
+        try {
+            if (alertServerSocket != null) {
+                alertServerSocket.close();
+                alertServerSocket = null;
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static void handleAlertClient(Context ctx, BluetoothSocket sock) {
+        try {
+            BufferedReader in = new BufferedReader(new InputStreamReader(sock.getInputStream(), StandardCharsets.UTF_8));
+            String line = in.readLine();
+            if (line == null || line.isEmpty()) return;
+            JSONObject rx = new JSONObject(line);
+            if (!"ALERT".equals(rx.optString("op"))) return;
+            int id = rx.optInt("id", VPetNotificationHelper.NOTIF_ID_HUNGER);
+            String title = rx.optString("title", "數碼暴龍呼喚");
+            String body = rx.optString("body", "");
+            String sprite = rx.optString("sprite", "monsters/godzilla_1954_0.png");
+            VPetNotificationHelper.postRemoteAlert(ctx, id, title, body, sprite, true);
+        } catch (Throwable ignored) {
+        } finally {
+            closeSocket(sock);
+        }
+    }
+
+    public static void broadcastCareAlert(final Context ctx, final int notifId, final String title, final String body, final String spriteAsset) {
+        if (ctx == null || !isBluetoothReady(ctx)) return;
+        final Context appCtx = ctx.getApplicationContext();
+        new Thread(() -> {
+            try {
+                if (!hasConnectPermission(appCtx)) return;
+                BluetoothAdapter adapter = BluetoothAdapter.getDefaultAdapter();
+                if (adapter == null || !adapter.isEnabled()) return;
+                Set<BluetoothDevice> bonded = adapter.getBondedDevices();
+                if (bonded == null || bonded.isEmpty()) return;
+                JSONObject o = new JSONObject();
+                o.put("op", "ALERT");
+                o.put("id", notifId);
+                o.put("title", title);
+                o.put("body", body);
+                o.put("sprite", spriteAsset != null ? spriteAsset : "monsters/godzilla_1954_0.png");
+                String payload = o.toString() + "\n";
+                for (BluetoothDevice dev : bonded) {
+                    BluetoothSocket sock = null;
+                    try {
+                        sock = dev.createInsecureRfcommSocketToServiceRecord(ALERT_UUID);
+                        try {
+                            adapter.cancelDiscovery();
+                        } catch (Throwable ignored) {
+                        }
+                        sock.connect();
+                        BufferedWriter out = new BufferedWriter(new OutputStreamWriter(sock.getOutputStream(), StandardCharsets.UTF_8));
+                        out.write(payload);
+                        out.flush();
+                        try { Thread.sleep(100); } catch (InterruptedException ignored) {}
+                    } catch (Throwable ignored) {
+                    } finally {
+                        closeSocket(sock);
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+        }, "VPetBtAlertTx").start();
     }
 
     private static void closeSocket(BluetoothSocket sock) {

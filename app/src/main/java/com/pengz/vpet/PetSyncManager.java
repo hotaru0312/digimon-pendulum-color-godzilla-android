@@ -699,7 +699,7 @@ public class PetSyncManager {
                         String title = rx.optString("title", "數碼暴龍呼喚");
                         String body = rx.optString("body", "");
                         String sprite = rx.optString("sprite", "monsters/godzilla_1954_0.png");
-                        VPetNotificationHelper.postRemoteAlert(ctx, id, title, body, sprite);
+                        VPetNotificationHelper.postRemoteAlert(ctx, id, title, body, sprite, true);
                     } catch (java.net.SocketTimeoutException ignored) {
                     } catch (Exception ignored) {}
                 }

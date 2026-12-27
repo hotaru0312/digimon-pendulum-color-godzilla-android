@@ -246,9 +246,15 @@ public class VPetNotificationHelper {
     }
 
     public static void postRemoteAlert(Context ctx, int notifId, String title, String body, String spriteAsset) {
+        postRemoteAlert(ctx, notifId, title, body, spriteAsset, false);
+    }
+
+    public static void postRemoteAlert(Context ctx, int notifId, String title, String body, String spriteAsset, boolean fromMaster) {
         if (ctx == null || !canPostNotifications(ctx)) return;
-        int mode = VPetEngine.getNotifyTargetMode(ctx);
-        if (mode == 0) return; // Phone Only -> Watch stays quiet
+        if (!fromMaster) {
+            int mode = VPetEngine.getNotifyTargetMode(ctx);
+            if (mode == 0) return; // Phone Only -> Watch stays quiet
+        }
         ensureChannels(ctx);
         NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
@@ -267,8 +273,10 @@ public class VPetNotificationHelper {
         if (shouldNotifyHere(ctx, mode)) {
             deliverNotification(ctx, nm, notifId, title, body, largeSpriteAsset);
         }
-        // When running on Phone Master and user chose Watch Only (1) or Both (2), forward to Watch!
+        // When running on Phone Master and user chose Watch Only (1) or Both (2), forward to Watch
+        // over BOTH Bluetooth RFCOMM (no Wi-Fi needed) and Wi-Fi UDP broadcast fallback!
         if (!VPetEngine.isHardwareWatch(ctx) && (mode == 1 || mode == 2)) {
+            BluetoothSyncManager.broadcastCareAlert(ctx, notifId, title, body, largeSpriteAsset);
             PetSyncManager.broadcastCareAlert(notifId, title, body, largeSpriteAsset);
         }
     }

@@ -118,11 +118,13 @@ public class VPetBackgroundService extends Service {
                 }
             };
             bgSyncResponder.startMasterResponder(provider);
+            bgBtServer.stopAlertServer();
             bgBtServer.startServer(this, provider);
         } else {
             bgSyncResponder.stopMasterResponder();
             bgBtServer.stopServer();
             bgSyncResponder.startWatchAlertListener(this);
+            bgBtServer.startAlertServer(this);
         }
 
         if (!loopScheduled && handler != null) {
@@ -181,6 +183,7 @@ public class VPetBackgroundService extends Service {
     public void onDestroy() {
         bgSyncResponder.stopMasterResponder();
         bgBtServer.stopServer();
+        bgBtServer.stopAlertServer();
         bgSyncResponder.stopWatchAlertListener();
         if (handler != null) {
             handler.removeCallbacks(tickRunnable);
