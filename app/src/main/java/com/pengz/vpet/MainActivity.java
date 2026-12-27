@@ -402,7 +402,7 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
         boolean isCwaAse = "cwac".equals(ver) || "asec".equals(ver);
         String callReasons = m.getActiveCallReasons();
         String sig = m.slug + "|" + m.isEgg + "|" + m.eggType + "|" + m.careMistakes + "|"
-            + m.hunger + "|" + m.strength + "|" + m.stageTrainings + "|" + gVis + "|" + redG + "|" + m.stageBattles + "|"
+            + m.hunger + "|" + m.strength + "|" + m.stageTrainings + "|" + m.gCellPoints + "|" + gVis + "|" + redG + "|" + m.stageBattles + "|"
             + m.lifetimeBattles + "|" + winPct + "|" + m.poopCount + "|" + slot6 + "|"
             + m.defeatedGMons + "|" + m.coldMode + "|" + callReasons + "|" + evoPanelCollapsed;
         if (!force && sig.equals(lastEvoSig)) return;
@@ -446,9 +446,10 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
 
         String callSuffix = callReasons.isEmpty() ? "" : ("\n⚠ 呼叫中：" + callReasons);
         if (isGz) {
-            evoStatsTv.setText("失誤:" + m.careMistakes + "  G細胞:" + gVis + (redG ? "(紅)" : "(藍)")
-                + "  本階戰:" + m.stageBattles + "  總戰:" + m.lifetimeBattles
-                + "  勝率:" + winPct + "%  屎:" + m.poopCount + "/8" + callSuffix);
+            int maxG = def != null ? GameDatabase.getMaxGCellPoints(def.stage) : 28;
+            evoStatsTv.setText("力量:" + m.strength + "/4  失誤:" + m.careMistakes
+                + "  G細胞:" + gVis + "/14" + (redG ? "(紅)" : "(藍)") + "[" + m.gCellPoints + "/" + maxG + "pt]"
+                + "  本階戰:" + m.stageBattles + "  勝率:" + winPct + "%  屎:" + m.poopCount + "/8" + callSuffix);
         } else if (isCwaAse) {
             int maxMood = def != null ? def.conditionHearts : 5;
             int remMood = Math.max(0, maxMood - m.careMistakes);

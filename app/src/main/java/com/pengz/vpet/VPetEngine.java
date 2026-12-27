@@ -2266,6 +2266,7 @@ public class VPetEngine {
         boolean already99 = (m.weight >= 99);
         if (feedingMeat) {
             m.hunger = Math.min(4, m.hunger + 1);
+            m.hungerTimerSeconds = 0;
             m.starvationCount = 0;
             m.callHungerActive = false;
             if (!"I".equals(def.stage)) m.weight = Math.min(99, m.weight + 1);
@@ -2273,6 +2274,7 @@ public class VPetEngine {
         } else {
             if (!m.sick) {
                 m.strength = Math.min(4, m.strength + 1);
+                m.strengthTimerSeconds = 0;
                 m.callStrengthActive = false;
             }
             if (!"I".equals(def.stage)) m.weight = Math.min(99, m.weight + 2);
@@ -2344,12 +2346,14 @@ public class VPetEngine {
         }
         if (strGain > 0) {
             m.strength = Math.min(4, m.strength + strGain);
+            m.strengthTimerSeconds = 0;
             m.callStrengthActive = false;
         }
         if (!"I".equals(def.stage)) {
             m.weight = Math.max(def.minWeight, m.weight - wtDrop);
         }
         adjustGCellPoints(gDelta);
+        saveNow();
     }
 
     public List<GameDatabase.QuestStage> getActiveQuestList() {
