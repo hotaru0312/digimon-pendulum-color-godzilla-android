@@ -672,7 +672,22 @@ public class PendulumLcdRenderer {
         PetState.MonsterInstance m = engine.state.active;
         GameDatabase.MonsterDef def = engine.getActiveDef();
 
-        switch (engine.statsPage % engine.getStatsPageCount()) {
+        String av = engine.getActiveVersion();
+        int page = engine.statsPage % engine.getStatsPageCount();
+        if (!"gz".equals(av)) {
+            if (page == 4) {
+                // Non-GZ Effort hearts + raw training count (00..99) right after COND/MOOD
+                drawBitmapExact(engine.sprites.get("rom_ui/stat_effort.png"), 0, 24);
+                drawRomNumber(engine, Math.min(99, m.stageTrainings), 2, 72, 24, false, true);
+                drawRomHearts(engine, Math.min(4, m.stageTrainings / 4));
+                return;
+            }
+            if (page > 4) {
+                page -= 1; // 5->4(DP), 6->5(B/J), 7->6(Win%)
+            }
+        }
+
+        switch (page) {
             case 0: {
                 int days = (int) Math.min(99L, m.ageSeconds / 86400L);
                 drawBitmapExact(engine.sprites.get("rom_ui/stat_scale.png"), 0, 24);
@@ -692,7 +707,6 @@ public class PendulumLcdRenderer {
                 break;
             }
             case 3: {
-                String av = engine.getActiveVersion();
                 if ("cwac".equals(av) || "asec".equals(av)) {
                     int maxMood = Math.max(5, def.conditionHearts);
                     int remMood = Math.max(0, maxMood - m.careMistakes);
@@ -736,13 +750,6 @@ public class PendulumLcdRenderer {
                 drawRomNumber(engine, m.lifetimeBattles, 3, 58, 24, false, false);
                 drawRomNumber(engine, m.getWinRatioPercent(), 3, 24, 48, true, false);
                 drawBitmapExact(engine.sprites.get("rom_ui/char_pct.png"), 64, 48);
-                break;
-            }
-            case 7: {
-                // Non-GZ Effort hearts + raw training count (00..99)
-                drawBitmapExact(engine.sprites.get("rom_ui/stat_effort.png"), 0, 24);
-                drawRomNumber(engine, Math.min(99, m.stageTrainings), 2, 72, 24, false, true);
-                drawRomHearts(engine, Math.min(4, m.stageTrainings / 4));
                 break;
             }
         }
