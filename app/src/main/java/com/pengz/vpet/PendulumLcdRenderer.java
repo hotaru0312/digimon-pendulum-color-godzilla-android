@@ -672,7 +672,7 @@ public class PendulumLcdRenderer {
         PetState.MonsterInstance m = engine.state.active;
         GameDatabase.MonsterDef def = engine.getActiveDef();
 
-        switch (engine.statsPage) {
+        switch (engine.statsPage % engine.getStatsPageCount()) {
             case 0: {
                 int days = (int) Math.min(99L, m.ageSeconds / 86400L);
                 drawBitmapExact(engine.sprites.get("rom_ui/stat_scale.png"), 0, 24);
@@ -736,6 +736,13 @@ public class PendulumLcdRenderer {
                 drawRomNumber(engine, m.lifetimeBattles, 3, 58, 24, false, false);
                 drawRomNumber(engine, m.getWinRatioPercent(), 3, 24, 48, true, false);
                 drawBitmapExact(engine.sprites.get("rom_ui/char_pct.png"), 64, 48);
+                break;
+            }
+            case 7: {
+                // Non-GZ Effort hearts + raw training count (00..99)
+                drawBitmapExact(engine.sprites.get("rom_ui/stat_effort.png"), 0, 24);
+                drawRomNumber(engine, Math.min(99, m.stageTrainings), 2, 72, 24, false, true);
+                drawRomHearts(engine, Math.min(4, m.stageTrainings / 4));
                 break;
             }
         }

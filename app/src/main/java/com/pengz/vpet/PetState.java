@@ -64,7 +64,7 @@ public class PetState {
 
         // Training & Encounter counters
         public int trainingCountTotal = 0;
-        public int stageTrainings = 0; // 0..16 (FULL), resets on evolution (PenC 8/9)
+        public int stageTrainings = 0; // 0..99, resets on evolution (PenC 8/9 FULL at 16, MH20/DMC need 24-32+)
         public int encounterPointer = 0;
 
         // Dying / dead state

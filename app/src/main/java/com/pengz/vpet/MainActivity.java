@@ -486,15 +486,16 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
         } else if (isCwaAse) {
             int maxMood = def != null ? def.conditionHearts : 5;
             int remMood = Math.max(0, maxMood - m.careMistakes);
-            String trStr = m.stageTrainings >= 16 ? "FULL(16)" : (m.stageTrainings + "/16");
+            String trStr = m.stageTrainings >= 16 ? ("FULL(" + m.stageTrainings + ")") : (m.stageTrainings + "/16");
             evoStatsTv.setText("Mood:" + remMood + "/" + maxMood + "  飽肚:" + m.hunger + "/4"
                 + "  訓練:" + trStr
                 + "  本階戰:" + m.stageBattles + "  勝率:" + winPct + "%" + callSuffix);
         } else {
             int maxCond = def != null ? def.conditionHearts : 4;
             int remCond = Math.max(0, maxCond - m.careMistakes);
+            int effortHearts = Math.min(4, m.stageTrainings / 4);
             evoStatsTv.setText("COND:" + remCond + "/" + maxCond + "  飽肚:" + m.hunger + "/4"
-                + "  Effort(體力):" + m.strength + "/4"
+                + "  力量:" + m.strength + "/4  Effort:" + effortHearts + "/4  訓練:" + m.stageTrainings + "次"
                 + "  本階戰:" + m.stageBattles + "  勝率:" + winPct + "%"
                 + "  Slot6:" + (slot6 ? "已開" : "未開") + callSuffix);
         }

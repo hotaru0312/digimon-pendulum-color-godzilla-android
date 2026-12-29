@@ -1652,10 +1652,12 @@ public class VPetEngine {
                     sound.play("select");
                 }
                 break;
-            case STATS_VIEW:
-                statsPage = (statsPage + 1) % 7;
+            case STATS_VIEW: {
+                int cnt = getStatsPageCount();
+                statsPage = (statsPage + 1) % cnt;
                 sound.play("select");
                 break;
+            }
             case ALBUM_LIST:
                 if (!albumSlots.isEmpty()) {
                     albumIndex = (albumIndex + 1) % albumSlots.size();
@@ -1698,10 +1700,15 @@ public class VPetEngine {
         }
     }
 
+    public int getStatsPageCount() {
+        return "gz".equals(getActiveVersion()) ? 7 : 8;
+    }
+
     public synchronized void stepBackward() {
         sound.hapticClick(18);
         if (mode == ScreenMode.STATS_VIEW) {
-            statsPage = (statsPage + 6) % 7;
+            int cnt = getStatsPageCount();
+            statsPage = (statsPage + cnt - 1) % cnt;
             sound.play("select");
         } else if (mode == ScreenMode.ALBUM_LIST && !albumSlots.isEmpty()) {
             albumIndex = (albumIndex + albumSlots.size() - 1) % albumSlots.size();
@@ -1831,10 +1838,12 @@ public class VPetEngine {
             case MENU_LIST:
                 handleMenuConfirm();
                 break;
-            case STATS_VIEW:
-                statsPage = (statsPage + 1) % 7;
+            case STATS_VIEW: {
+                int cnt = getStatsPageCount();
+                statsPage = (statsPage + 1) % cnt;
                 sound.play("select");
                 break;
+            }
             case ALBUM_LIST:
                 if (!albumSlugs.isEmpty()) {
                     int idx = Math.min(albumIndex, albumSlugs.size() - 1);
@@ -2619,7 +2628,7 @@ public class VPetEngine {
         PetState.MonsterInstance m = state.active;
         GameDatabase.MonsterDef def = getActiveDef();
         m.trainingCountTotal++;
-        m.stageTrainings = Math.min(16, m.stageTrainings + 1);
+        m.stageTrainings = Math.min(99, m.stageTrainings + 1);
         anguirusAssist = "gz".equals(getActiveVersion()) && (m.trainingCountTotal % 5 == 0);
         computedSuperHits = GameDatabase.getSuperHits(def.attribute, getActiveVisibleGCells(), shakeCount);
         mode = ScreenMode.TRAIN_PLAY;
@@ -2690,7 +2699,7 @@ public class VPetEngine {
         if (dmc1Round >= 5) {
             PetState.MonsterInstance m = state.active;
             m.trainingCountTotal++;
-            m.stageTrainings = Math.min(16, m.stageTrainings + 1);
+            m.stageTrainings = Math.min(99, m.stageTrainings + 1);
             computedSuperHits = (dmc1Hits >= 3) ? 4 : 0; // >=3/5 hits = official DMC Ver.1 success!
             mode = ScreenMode.TRAIN_PLAY;
             animTimer = 0f;
@@ -2712,7 +2721,7 @@ public class VPetEngine {
         dmhBarStopped = true;
         PetState.MonsterInstance m = state.active;
         m.trainingCountTotal++;
-        m.stageTrainings = Math.min(16, m.stageTrainings + 1);
+        m.stageTrainings = Math.min(99, m.stageTrainings + 1);
         // Official Stop-Bar (DMC2/5, DMXW, MH20): stop near full (>=82%) to succeed!
         boolean success = (dmhBarValue >= 82f);
         computedSuperHits = success ? 4 : 0;
@@ -2740,7 +2749,7 @@ public class VPetEngine {
     private void finishDmc3MashTraining() {
         PetState.MonsterInstance m = state.active;
         m.trainingCountTotal++;
-        m.stageTrainings = Math.min(16, m.stageTrainings + 1);
+        m.stageTrainings = Math.min(99, m.stageTrainings + 1);
         boolean success = (dmc3MashPower >= 100);
         computedSuperHits = success ? 4 : 0;
         mode = ScreenMode.TRAIN_PLAY;
@@ -2760,7 +2769,7 @@ public class VPetEngine {
         dmc4Stopped = true;
         PetState.MonsterInstance m = state.active;
         m.trainingCountTotal++;
-        m.stageTrainings = Math.min(16, m.stageTrainings + 1);
+        m.stageTrainings = Math.min(99, m.stageTrainings + 1);
         int val = Math.round(dmc4Counter);
         boolean success = (val >= 90); // near 100 smashes the rock (authentic DMC4)
         computedSuperHits = success ? 4 : 0;
