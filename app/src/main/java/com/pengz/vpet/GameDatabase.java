@@ -466,6 +466,33 @@ public class GameDatabase {
         return quests;
     }
 
+    public List<String> getOrderForVersion(String version) {
+        if ("vbuc".equals(version) && !vbucOrder.isEmpty()) return vbucOrder;
+        if ("nspc".equals(version) && !nspcOrder.isEmpty()) return nspcOrder;
+        if ("dsac".equals(version) && !dsacOrder.isEmpty()) return dsacOrder;
+        if ("nsoc".equals(version) && !nsocOrder.isEmpty()) return nsocOrder;
+        if ("wguc".equals(version) && !wgucOrder.isEmpty()) return wgucOrder;
+        if ("memc".equals(version) && !memcOrder.isEmpty()) return memcOrder;
+        if ("swac".equals(version) && !swacOrder.isEmpty()) return swacOrder;
+        if ("tbrc".equals(version) && !tbrcOrder.isEmpty()) return tbrcOrder;
+        if ("cwac".equals(version) && !cwacOrder.isEmpty()) return cwacOrder;
+        if ("asec".equals(version) && !asecOrder.isEmpty()) return asecOrder;
+        if ("dmc1".equals(version) && !dmc1Order.isEmpty()) return dmc1Order;
+        if ("dmc2".equals(version) && !dmc2Order.isEmpty()) return dmc2Order;
+        if ("dmc3".equals(version) && !dmc3Order.isEmpty()) return dmc3Order;
+        if ("dmc4".equals(version) && !dmc4Order.isEmpty()) return dmc4Order;
+        if ("dmc5".equals(version) && !dmc5Order.isEmpty()) return dmc5Order;
+        if ("dmgz".equals(version) && !dmgzOrder.isEmpty()) return dmgzOrder;
+        if ("dmxw".equals(version) && !dmxwOrder.isEmpty()) return dmxwOrder;
+        if ("dmh".equals(version) && !dmhOrder.isEmpty()) return dmhOrder;
+        List<String> gzList = new ArrayList<>();
+        for (int num = 1; num <= 57; num++) {
+            MonsterDef d = byLibraryNumber.get(num);
+            if (d != null) gzList.add(d.slug);
+        }
+        return gzList;
+    }
+
     public String getJogressResult(String activeSlug, String partnerSlug) {
         Map<String, String> map = jogressMatrix.get(activeSlug);
         if (map != null) {

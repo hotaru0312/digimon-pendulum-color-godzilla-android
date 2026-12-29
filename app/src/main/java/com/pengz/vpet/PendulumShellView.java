@@ -463,6 +463,22 @@ public class PendulumShellView extends View {
                 engine.pressB();
                 break;
 
+            case DMC1_TRAIN_HIGHLOW:
+                // Tap top half = A:HI (high attack), bottom half = B:LO (low attack)
+                if (ly < 48f) {
+                    engine.pressA();
+                } else {
+                    engine.pressB();
+                }
+                break;
+
+            case DMH_TRAIN_STOPBAR:
+            case DMC3_TRAIN_MASH:
+            case DMC4_TRAIN_STOPNUM:
+                // Tap anywhere on LCD acts as A/B press (stop bar / mash / stop 100)
+                engine.pressB();
+                break;
+
             default:
                 break;
         }

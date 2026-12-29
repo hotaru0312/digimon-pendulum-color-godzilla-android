@@ -520,16 +520,49 @@ public class PendulumLcdRenderer {
     }
 
     private void renderDmc1HighLow(VPetEngine engine) {
+        // Top row: 5 round progress pips using official ROM O / X badges
+        Bitmap hitO = engine.sprites.get("rom_ui/hit_o.png");
+        Bitmap hitX = engine.sprites.get("rom_ui/hit_x.png");
+        for (int i = 0; i < 5; i++) {
+            int px = 12 + i * 15;
+            int res = engine.dmc1Results[i];
+            if (res == 1 && hitO != null) {
+                drawBitmapScaled(hitO, px, 20, 12, 12);
+            } else if (res == 0 && hitX != null) {
+                drawBitmapScaled(hitX, px, 20, 12, 12);
+            } else {
+                pxPaint.setColor(i == engine.dmc1Round ? Color.rgb(250, 200, 30) : Color.rgb(160, 170, 180));
+                lcdCanvas.drawRect(px + 2, 22, px + 10, 30, pxPaint);
+            }
+        }
+        // Left: compact sparring partner (never overlaps center buttons!)
+        String oppSlug = "dmgz".equals(engine.getActiveVersion()) ? "dmgz_agu" : "dmc1_agu";
+        Bitmap opp = engine.sprites.getMonsterPose(oppSlug, "idle_0", true);
+        if (opp != null) {
+            int os = Math.min(26, Math.max(opp.getWidth(), opp.getHeight()));
+            drawBitmapScaled(opp, 3, 68 - os, os, os);
+        }
+        // Right: player Digimon (compact if huge)
         Bitmap spr = engine.sprites.getMonsterPose(engine.state.active.slug, "idle_0", false);
-        drawMonsterCenteredAt(spr, 26, 73);
-        PixelFont.drawCentered(lcdCanvas, "A:HI", 68, 24, INK_BLACK, 1, pxPaint);
-        PixelFont.drawCentered(lcdCanvas, "B:LO", 68, 36, INK_BLACK, 1, pxPaint);
-        PixelFont.drawCentered(lcdCanvas, (engine.dmc1Round + 1) + "/5", 68, 50, INK_BLACK, 1, pxPaint);
-        PixelFont.drawCentered(lcdCanvas, "H:" + engine.dmc1Hits, 68, 62, INK_BLACK, 1, pxPaint);
+        if (spr != null) {
+            int ps = Math.min(26, Math.max(spr.getWidth(), spr.getHeight()));
+            drawBitmapScaled(spr, 93 - ps, 68 - ps, ps, ps);
+        }
+        // Center: crisp tappable A:HI (top) and B:LO (bottom) pill buttons
+        pxPaint.setColor(engine.dmc1LastChoice == 0 ? Color.rgb(220, 45, 35) : Color.argb(215, 25, 30, 40));
+        lcdCanvas.drawRect(32, 34, 64, 46, pxPaint);
+        PixelFont.drawCentered(lcdCanvas, "A:HI", 48, 36, Color.WHITE, 1, pxPaint);
+
+        pxPaint.setColor(engine.dmc1LastChoice == 1 ? Color.rgb(220, 45, 35) : Color.argb(215, 25, 30, 40));
+        lcdCanvas.drawRect(32, 49, 64, 61, pxPaint);
+        PixelFont.drawCentered(lcdCanvas, "B:LO", 48, 51, Color.WHITE, 1, pxPaint);
+
         if (engine.dmc1LastHit == 1) {
-            PixelFont.drawCentered(lcdCanvas, "HIT!", 28, 22, Color.rgb(220, 40, 20), 1, pxPaint);
+            PixelFont.drawCentered(lcdCanvas, "HIT!", 48, 65, Color.rgb(220, 40, 20), 1, pxPaint);
         } else if (engine.dmc1LastHit == 0) {
-            PixelFont.drawCentered(lcdCanvas, "MISS", 28, 22, INK_BLACK, 1, pxPaint);
+            PixelFont.drawCentered(lcdCanvas, "MISS", 48, 65, INK_BLACK, 1, pxPaint);
+        } else {
+            PixelFont.drawCentered(lcdCanvas, "3/5 WIN", 48, 65, INK_BLACK, 1, pxPaint);
         }
     }
 
@@ -564,9 +597,10 @@ public class PendulumLcdRenderer {
             return;
         }
         if ("FOOD_ROOT".equals(id)) {
+            boolean gzFood = useGodzillaFood(engine);
             drawRomCursor(engine, 12, cur == 0 ? 24 : 48);
-            drawBitmapExact(engine.sprites.get("orig_ui/food_meat.png"), 42, 24);
-            drawBitmapExact(engine.sprites.get("orig_ui/food_protein.png"), 42, 48);
+            drawBitmapExact(engine.sprites.get(gzFood ? "orig_ui/food_meat.png" : "orig_ui/food_digimon_meat.png"), 42, 24);
+            drawBitmapExact(engine.sprites.get(gzFood ? "orig_ui/food_protein.png" : "orig_ui/food_digimon_protein.png"), 42, 48);
             return;
         }
         if ("BATTLE_ROOT".equals(id)) {
@@ -726,9 +760,11 @@ public class PendulumLcdRenderer {
 
     // --- Genuine Bandai ROM Album Screen ---
     private void renderAlbumList(VPetEngine engine) {
-        if (engine.albumSlots.isEmpty()) return;
-        int libNum = engine.albumSlots.get(engine.albumIndex);
-        GameDatabase.MonsterDef d = engine.db.byLibraryNumber.get(libNum);
+        if (engine.albumSlugs.isEmpty()) return;
+        int idx = Math.min(engine.albumIndex, engine.albumSlugs.size() - 1);
+        String slug = engine.albumSlugs.get(idx);
+        GameDatabase.MonsterDef d = engine.db.monsters.get(slug);
+        int dispNum = (idx < engine.albumSlots.size()) ? engine.albumSlots.get(idx) : (idx + 1);
         boolean unlocked = (d != null && engine.state.unlockedSlugs.contains(d.slug));
 
         if (unlocked && d != null) {
@@ -739,12 +775,13 @@ public class PendulumLcdRenderer {
             drawMonsterCenteredAt(engine.sprites.get("rom_ui/album_locked.png"), 26, 73);
         }
         drawRomCursor(engine, 52, 24);
-        drawRomNumber(engine, libNum, 2, 68, 48, true, true);
+        drawRomNumber(engine, dispNum, 2, 68, 48, true, true);
     }
 
     private void renderAlbumCutin(VPetEngine engine) {
-        int libNum = engine.albumSlots.get(engine.albumIndex);
-        GameDatabase.MonsterDef d = engine.db.byLibraryNumber.get(libNum);
+        if (engine.albumSlugs.isEmpty()) return;
+        int idx = Math.min(engine.albumIndex, engine.albumSlugs.size() - 1);
+        GameDatabase.MonsterDef d = engine.db.monsters.get(engine.albumSlugs.get(idx));
         if (d == null) return;
         drawCutinBanner(engine, d.slug, engine.animTimer);
     }
@@ -757,6 +794,11 @@ public class PendulumLcdRenderer {
         }
     }
 
+    private boolean useGodzillaFood(VPetEngine engine) {
+        String v = engine.getActiveVersion();
+        return "gz".equals(v) || "dmgz".equals(v);
+    }
+
     // --- Genuine 4-Frame ROM Eating Animation ---
     private void renderFeedAnim(VPetEngine engine) {
         PetState.MonsterInstance m = engine.state.active;
@@ -765,16 +807,30 @@ public class PendulumLcdRenderer {
         Bitmap petBmp = engine.sprites.getMonsterPose(m.slug, pose, false);
         drawMonsterCenteredAt(petBmp, 62, 73);
 
+        boolean gzFood = useGodzillaFood(engine);
         String asset = null;
         if (engine.feedingMeat) {
-            if (phase == 0) asset = "orig_ui/food_meat.png";
-            else if (phase == 1) asset = "orig_ui/food_meat_half.png";
-            else if (phase == 2) asset = "orig_ui/food_meat_bite2.png";
-            else asset = "orig_ui/food_meat_bone.png";
+            if (gzFood) {
+                if (phase == 0) asset = "orig_ui/food_meat.png";
+                else if (phase == 1) asset = "orig_ui/food_meat_half.png";
+                else if (phase == 2) asset = "orig_ui/food_meat_bite2.png";
+                else asset = "orig_ui/food_meat_bone.png";
+            } else {
+                if (phase == 0) asset = "orig_ui/food_digimon_meat.png";
+                else if (phase == 1) asset = "orig_ui/food_digimon_meat_half.png";
+                else if (phase == 2) asset = "orig_ui/food_digimon_meat_bite2.png";
+                else asset = "orig_ui/food_digimon_meat_bone.png";
+            }
         } else {
-            if (phase == 0) asset = "orig_ui/food_protein.png";
-            else if (phase == 1) asset = "orig_ui/food_protein_half.png";
-            else if (phase == 2) asset = "orig_ui/food_protein_bite2.png";
+            if (gzFood) {
+                if (phase == 0) asset = "orig_ui/food_protein.png";
+                else if (phase == 1) asset = "orig_ui/food_protein_half.png";
+                else if (phase == 2) asset = "orig_ui/food_protein_bite2.png";
+            } else {
+                if (phase == 0) asset = "orig_ui/food_digimon_protein.png";
+                else if (phase == 1) asset = "orig_ui/food_digimon_protein_half.png";
+                else if (phase == 2) asset = "orig_ui/food_digimon_protein_bite2.png";
+            }
         }
         if (asset != null) {
             drawBitmapExact(engine.sprites.get(asset), 10, 46);
@@ -853,7 +909,7 @@ public class PendulumLcdRenderer {
             Bitmap petBmp = engine.sprites.getMonsterPose(m.slug, "atk", false);
             drawMonsterCenteredAt(petBmp, 60, 73);
 
-            if (engine.anguirusAssist) {
+            if (engine.anguirusAssist && "gz".equals(engine.getActiveVersion())) {
                 Bitmap ang = engine.sprites.get("monsters/anguirus_" + pFrame + ".png");
                 drawMonsterCenteredAt(ang, 32, 74);
             }
@@ -869,13 +925,37 @@ public class PendulumLcdRenderer {
             }
             lcdCanvas.restore();
         } else {
-            String bldgAsset = "orig_ui/train_building.png";
-            if (t > 1.75f && engine.computedSuperHits >= 3) {
-                bldgAsset = "orig_ui/train_building_broken.png";
-            } else if (t > 1.55f && engine.computedSuperHits >= 1) {
-                bldgAsset = "orig_ui/train_building_mid.png";
+            if (useGodzillaFood(engine)) {
+                String bldgAsset = "orig_ui/train_building.png";
+                if (t > 1.75f && engine.computedSuperHits >= 3) {
+                    bldgAsset = "orig_ui/train_building_broken.png";
+                } else if (t > 1.55f && engine.computedSuperHits >= 1) {
+                    bldgAsset = "orig_ui/train_building_mid.png";
+                }
+                drawMonsterCenteredAt(engine.sprites.get(bldgAsset), 38, 73);
+            } else {
+                String v = engine.getActiveVersion();
+                String dummySlug = "dmc1_agu";
+                if ("dmc2".equals(v)) dummySlug = "dmc2_gabu";
+                else if ("dmc3".equals(v)) dummySlug = "dmc3_pata";
+                else if ("dmc4".equals(v)) dummySlug = "dmc4_piyo";
+                else if ("dmc5".equals(v)) dummySlug = "dmc5_gazi";
+                else if ("dmxw".equals(v)) dummySlug = "dmxw_shout";
+                else if ("dmh".equals(v)) dummySlug = "dmh_rathalos";
+                else if ("vbuc".equals(v)) dummySlug = "vb_agu";
+                else if ("nspc".equals(v)) dummySlug = "nsp_tento";
+                else if ("dsac".equals(v)) dummySlug = "dsa_goma";
+                else if ("nsoc".equals(v)) dummySlug = "nso_baku";
+                else if ("wguc".equals(v)) dummySlug = "wgu_piyo";
+                else if ("memc".equals(v)) dummySlug = "mem_toyagu";
+                else if ("swac".equals(v)) dummySlug = "swa_kaka";
+                else if ("tbrc".equals(v)) dummySlug = "tbr_wanko";
+                else if ("cwac".equals(v)) dummySlug = "cwa_corona";
+                else if ("asec".equals(v)) dummySlug = "ase_luna";
+                boolean knocked = (t > 1.55f && engine.computedSuperHits >= 1);
+                Bitmap dummy = engine.sprites.getMonsterPose(dummySlug, knocked ? "lose" : "idle_0", true);
+                drawMonsterCenteredAt(dummy, 38, 73);
             }
-            drawMonsterCenteredAt(engine.sprites.get(bldgAsset), 38, 73);
 
             if (t <= 1.65f) {
                 int ox = 72 - (int) (((t - 1.15f) / 0.50f) * 32f);
@@ -893,6 +973,21 @@ public class PendulumLcdRenderer {
     }
 
     private void renderTrainResult(VPetEngine engine) {
+        if (engine.isActiveBrickColor()) {
+            boolean win = engine.computedSuperHits >= 3;
+            Bitmap spr = engine.sprites.getMonsterPose(engine.state.active.slug, win ? "happy" : "lose", false);
+            drawMonsterCenteredAt(spr, 32, 72);
+            if (win) {
+                Bitmap ok = engine.sprites.get("rom_ui/icon_ok_badge.png");
+                if (ok != null) drawBitmapScaled(ok, 56, 26, 26, 26);
+                PixelFont.drawCentered(lcdCanvas, "WIN!", 69, 56, Color.rgb(220, 40, 20), 1, pxPaint);
+            } else {
+                Bitmap x = engine.sprites.get("rom_ui/hit_x.png");
+                if (x != null) drawBitmapScaled(x, 58, 28, 22, 22);
+                PixelFont.drawCentered(lcdCanvas, "MISS", 69, 56, INK_BLACK, 1, pxPaint);
+            }
+            return;
+        }
         if (engine.computedSuperHits >= 5) {
             drawFullBanner(engine.sprites.get("orig_ui/banner_megahit.png"));
         } else {

@@ -198,6 +198,7 @@ public class VPetEngine {
     // Stats (7 authentic Bandai pages!) & Album state
     public int statsPage = 0; // 0..6
     public List<Integer> albumSlots = new ArrayList<>();
+    public List<String> albumSlugs = new ArrayList<>();
     public int albumIndex = 0;
 
     // Idle roaming animation state
@@ -261,6 +262,8 @@ public class VPetEngine {
     public int dmc1Round = 0;
     public int dmc1Hits = 0;
     public int dmc1LastHit = -1; // -1 none, 0 miss, 1 hit
+    public int dmc1LastChoice = -1; // -1 none, 0 HI(A), 1 LO(B)
+    public int[] dmc1Results = new int[]{-1, -1, -1, -1, -1};
     public int[] dmc1Pattern = new int[]{0, 1, 0, 1, 1}; // 0=high(A), 1=low(B) opponent dodge
     public float dmhBarValue = 0f; // 0..100
     public float dmhBarDir = 1f;
@@ -1833,9 +1836,9 @@ public class VPetEngine {
                 sound.play("select");
                 break;
             case ALBUM_LIST:
-                if (!albumSlots.isEmpty()) {
-                    int libNum = albumSlots.get(albumIndex);
-                    GameDatabase.MonsterDef d = db.byLibraryNumber.get(libNum);
+                if (!albumSlugs.isEmpty()) {
+                    int idx = Math.min(albumIndex, albumSlugs.size() - 1);
+                    GameDatabase.MonsterDef d = db.monsters.get(albumSlugs.get(idx));
                     if (d != null && state.unlockedSlugs.contains(d.slug)) {
                         mode = ScreenMode.ALBUM_CUTIN;
                         animTimer = 0f;
@@ -2448,16 +2451,23 @@ public class VPetEngine {
 
     private void buildAlbumSlots() {
         albumSlots.clear();
-        for (int num = 1; num <= 57; num++) {
-            GameDatabase.MonsterDef d = db.byLibraryNumber.get(num);
+        albumSlugs.clear();
+        String ver = getActiveVersion();
+        List<String> verOrder = db.getOrderForVersion(ver);
+        for (int i = 0; i < verOrder.size(); i++) {
+            String slug = verOrder.get(i);
+            GameDatabase.MonsterDef d = db.monsters.get(slug);
             if (d == null) continue;
-            if ("Ghidorah".equals(d.egg) && !state.ghidorahEggUnlocked && !state.unlockedSlugs.contains(d.slug)) {
-                continue;
+            if ("gz".equals(ver)) {
+                if ("Ghidorah".equals(d.egg) && !state.ghidorahEggUnlocked && !state.unlockedSlugs.contains(d.slug)) {
+                    continue;
+                }
+                if ("VI+".equals(d.stage) && !state.unlockedSlugs.contains(d.slug)) {
+                    continue;
+                }
             }
-            if ("VI+".equals(d.stage) && !state.unlockedSlugs.contains(d.slug)) {
-                continue;
-            }
-            albumSlots.add(num);
+            albumSlugs.add(slug);
+            albumSlots.add((d.libraryNumber > 0) ? d.libraryNumber : (i + 1));
         }
     }
 
@@ -2610,7 +2620,7 @@ public class VPetEngine {
         GameDatabase.MonsterDef def = getActiveDef();
         m.trainingCountTotal++;
         m.stageTrainings = Math.min(16, m.stageTrainings + 1);
-        anguirusAssist = (m.trainingCountTotal % 5 == 0);
+        anguirusAssist = "gz".equals(getActiveVersion()) && (m.trainingCountTotal % 5 == 0);
         computedSuperHits = GameDatabase.getSuperHits(def.attribute, getActiveVisibleGCells(), shakeCount);
         mode = ScreenMode.TRAIN_PLAY;
         animTimer = 0f;
@@ -2652,10 +2662,13 @@ public class VPetEngine {
     }
 
     private void startDmc1HighLowTraining() {
+        anguirusAssist = false;
         dmc1Round = 0;
         dmc1Hits = 0;
         dmc1LastHit = -1;
+        dmc1LastChoice = -1;
         for (int i = 0; i < 5; i++) {
+            dmc1Results[i] = -1;
             dmc1Pattern[i] = rng.nextInt(2); // 0=HIGH(A), 1=LOW(B)
         }
         mode = ScreenMode.DMC1_TRAIN_HIGHLOW;
@@ -2664,7 +2677,9 @@ public class VPetEngine {
     public void submitDmc1HighLowChoice(int choice) {
         if (mode != ScreenMode.DMC1_TRAIN_HIGHLOW) return;
         boolean hit = (choice != dmc1Pattern[dmc1Round]); // land attack when opponent guards opposite
+        dmc1LastChoice = choice;
         dmc1LastHit = hit ? 1 : 0;
+        dmc1Results[dmc1Round] = hit ? 1 : 0;
         if (hit) {
             dmc1Hits++;
             sound.play("attackHit");
@@ -2684,6 +2699,7 @@ public class VPetEngine {
     }
 
     private void startDmhStopBarTraining(float speed) {
+        anguirusAssist = false;
         dmhBarValue = 0f;
         dmhBarDir = 1f;
         dmhBarStopped = false;
@@ -2706,6 +2722,7 @@ public class VPetEngine {
     }
 
     private void startDmc3MashTraining() {
+        anguirusAssist = false;
         dmc3MashPower = 0;
         animTimer = 0f;
         mode = ScreenMode.DMC3_TRAIN_MASH;
@@ -2732,6 +2749,7 @@ public class VPetEngine {
     }
 
     private void startDmc4StopNumTraining() {
+        anguirusAssist = false;
         dmc4Counter = 0f;
         dmc4Stopped = false;
         mode = ScreenMode.DMC4_TRAIN_STOPNUM;
