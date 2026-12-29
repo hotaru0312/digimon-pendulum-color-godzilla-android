@@ -160,6 +160,9 @@ public class PendulumLcdRenderer {
             case SIM_PARTNER_SELECT:
                 renderSimPartnerSelect(engine);
                 break;
+            case BACKUP_SELECT:
+                renderBackupSelect(engine);
+                break;
             case BATTLE_CUTIN:
                 renderBattleCutin(engine);
                 break;
@@ -223,7 +226,7 @@ public class PendulumLcdRenderer {
     }
 
     private void drawFlashingBanner(VPetEngine engine, String frame0, String frame1) {
-        boolean alt = ((int) (engine.animTimer * 8f)) % 2 == 1;
+        boolean alt = ((int) (engine.animTimer * 4.5f)) % 2 == 1;
         Bitmap b = engine.sprites.get(alt ? frame1 : frame0);
         if (b == null) b = engine.sprites.get(frame0);
         drawFullBanner(b);
@@ -813,7 +816,7 @@ public class PendulumLcdRenderer {
     }
 
     private void renderQuestEnemyAppear(VPetEngine engine) {
-        int tick = (int) (engine.animTimer * 4f);
+        int tick = (int) (engine.animTimer * 2.5f);
         Bitmap eBmp = engine.sprites.getMonsterPose(engine.enemySlug, (tick % 2 == 0) ? "idle_0" : "idle_1", true);
         drawMonsterCenteredAt(eBmp, 32, 73);
     }
@@ -846,6 +849,27 @@ public class PendulumLcdRenderer {
         drawRomNumber(engine, engine.simPartnerCursor + 1, 2, 68, 48, true, true);
     }
 
+    private void renderBackupSelect(VPetEngine engine) {
+        String title = (engine.backupPickerPurpose == 1) ? "VS"
+            : (engine.backupPickerPurpose == 2 ? "JOG" : "SWAP");
+        int count = engine.state.backupSlots.size();
+        int cur = engine.backupPickerCursor;
+        PixelFont.drawCentered(lcdCanvas, title, 68, 22, INK_BLACK, 1, pxPaint);
+        drawRomCursor(engine, 46, 36);
+        if (cur >= 0 && cur < count) {
+            PetState.MonsterInstance bi = engine.state.backupSlots.get(cur);
+            Bitmap spr = bi.isEgg
+                ? engine.sprites.getEgg(bi.eggType)
+                : engine.sprites.getMonsterPose(bi.slug, "idle_0", false);
+            drawMonsterCenteredAt(spr, 26, 70);
+            drawRomNumber(engine, cur + 1, 2, 64, 48, true, true);
+        } else {
+            Bitmap egg = engine.sprites.getEgg("Godzilla");
+            drawMonsterCenteredAt(egg, 26, 70);
+            PixelFont.drawCentered(lcdCanvas, "+NEW", 70, 50, INK_BLACK, 1, pxPaint);
+        }
+    }
+
     private void renderBattleCutin(VPetEngine engine) {
         drawCutinBanner(engine, engine.battleDisplayPlayerSlug, engine.animTimer);
     }
@@ -858,8 +882,9 @@ public class PendulumLcdRenderer {
     }
 
     private void renderBattlePlay(VPetEngine engine) {
-        float localT = (engine.animTimer % 0.90f) / 0.90f;
-        int pFrame = ((int) (engine.animTimer * 8f)) % 2;
+        float dur = VPetEngine.BATTLE_EXCHANGE_SEC;
+        float localT = (engine.animTimer % dur) / dur;
+        int pFrame = ((int) (engine.animTimer * 3.5f)) % 2;
         int ex = Math.min(4, engine.exchangeIndex);
 
         if (localT < 0.30f) {
@@ -880,7 +905,7 @@ public class PendulumLcdRenderer {
             lcdCanvas.restore();
         } else if (localT < 0.50f) {
             if (engine.playerExchangeHit[ex]) {
-                boolean blink = ((int) (engine.animTimer * 16f)) % 2 == 0;
+                boolean blink = ((int) (engine.animTimer * 6f)) % 2 == 0;
                 if (blink) {
                     drawFlashingBanner(engine, "orig_ui/banner_hit_skull.png", "orig_ui/banner_hit_skull_1.png");
                 } else {
@@ -917,7 +942,7 @@ public class PendulumLcdRenderer {
             lcdCanvas.restore();
         } else {
             if (engine.enemyExchangeHit[ex]) {
-                boolean blink = ((int) (engine.animTimer * 16f)) % 2 == 0;
+                boolean blink = ((int) (engine.animTimer * 6f)) % 2 == 0;
                 if (blink) {
                     drawFlashingBanner(engine, "orig_ui/banner_hit_skull.png", "orig_ui/banner_hit_skull_1.png");
                 } else {
@@ -939,7 +964,7 @@ public class PendulumLcdRenderer {
     }
 
     private void renderBattleResult(VPetEngine engine) {
-        int tick = (int) (engine.animTimer * 4f);
+        int tick = (int) (engine.animTimer * 2.5f);
         Bitmap pBmp = engine.sprites.getMonsterPose(
             engine.battleDisplayPlayerSlug,
             engine.battleWon ? ((tick % 2 == 0) ? "happy" : "idle_1") : "lose",

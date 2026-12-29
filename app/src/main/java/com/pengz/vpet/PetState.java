@@ -227,8 +227,15 @@ public class PetState {
         }
     }
 
+    public static final int MAX_BACKUP_SLOTS = 10;
+
     public MonsterInstance active = new MonsterInstance();
-    public MonsterInstance backup = null;
+    public MonsterInstance backup = null; // mirrors backupSlots.get(0) for backward compatibility
+    public final java.util.List<MonsterInstance> backupSlots = new java.util.ArrayList<>();
+
+    public void syncPrimaryBackup() {
+        backup = backupSlots.isEmpty() ? null : backupSlots.get(0);
+    }
 
     public final Set<String> unlockedSlugs = new HashSet<>();
     public final Set<String> unlockedBackgroundIds = new HashSet<>();
@@ -290,9 +297,15 @@ public class PetState {
     public JSONObject toJson() throws Exception {
         JSONObject root = new JSONObject();
         root.put("active", active.toJson());
+        syncPrimaryBackup();
         if (backup != null) {
             root.put("backup", backup.toJson());
         }
+        JSONArray bArr = new JSONArray();
+        for (MonsterInstance bi : backupSlots) {
+            if (bi != null) bArr.put(bi.toJson());
+        }
+        root.put("backupSlots", bArr);
         JSONArray uSlugs = new JSONArray();
         for (String s : unlockedSlugs) uSlugs.put(s);
         root.put("unlockedSlugs", uSlugs);
@@ -345,7 +358,18 @@ public class PetState {
         PetState st = new PetState();
         st.active = MonsterInstance.fromJson(root.optJSONObject("active"));
         if (st.active == null) st.active = new MonsterInstance();
-        st.backup = MonsterInstance.fromJson(root.optJSONObject("backup"));
+        JSONArray bArr = root.optJSONArray("backupSlots");
+        if (bArr != null) {
+            for (int i = 0; i < bArr.length() && st.backupSlots.size() < MAX_BACKUP_SLOTS; i++) {
+                MonsterInstance bi = MonsterInstance.fromJson(bArr.optJSONObject(i));
+                if (bi != null) st.backupSlots.add(bi);
+            }
+        }
+        if (st.backupSlots.isEmpty()) {
+            MonsterInstance legacy = MonsterInstance.fromJson(root.optJSONObject("backup"));
+            if (legacy != null) st.backupSlots.add(legacy);
+        }
+        st.syncPrimaryBackup();
 
         JSONArray uSlugs = root.optJSONArray("unlockedSlugs");
         if (uSlugs != null) {

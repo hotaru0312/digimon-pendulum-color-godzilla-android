@@ -273,7 +273,8 @@ public class PendulumShellView extends View {
                 if (engine.mode == VPetEngine.ScreenMode.STATS_VIEW
                     || engine.mode == VPetEngine.ScreenMode.ALBUM_LIST
                     || engine.mode == VPetEngine.ScreenMode.QUEST_SELECT
-                    || engine.mode == VPetEngine.ScreenMode.SIM_PARTNER_SELECT) {
+                    || engine.mode == VPetEngine.ScreenMode.SIM_PARTNER_SELECT
+                    || engine.mode == VPetEngine.ScreenMode.BACKUP_SELECT) {
                     engine.stepBackward();
                 } else {
                     engine.pressC();
@@ -422,6 +423,7 @@ public class PendulumShellView extends View {
             case ALBUM_LIST:
             case EGG_SELECT:
             case SIM_PARTNER_SELECT:
+            case BACKUP_SELECT:
                 if (lx >= 52f) {
                     engine.pressA();
                 } else {

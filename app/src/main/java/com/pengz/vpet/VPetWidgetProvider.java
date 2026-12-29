@@ -187,10 +187,8 @@ public class VPetWidgetProvider extends AppWidgetProvider {
             Bitmap dead = cachedSprites.get((step % 2 == 0) ? "rom_ui/dead_comp_0.png" : "rom_ui/dead_comp_1.png");
             drawExact(c, dead, 24, 24, pxPaint);
         } else if (m.coldMode) {
-            Bitmap pet = m.isEgg ? cachedSprites.getEgg(m.eggType) : cachedSprites.getMonsterPose(m.slug, "idle_0", false);
-            drawCenteredMonster(c, pet, 48, 70, pxPaint);
-            Bitmap ice = cachedSprites.get("orig_ui/cold_fridge_ice.png");
-            drawExact(c, ice, 24, 24, pxPaint);
+            Bitmap fridge = cachedSprites.get("orig_ui/cold_fridge.png");
+            drawExact(c, fridge, 24, 24, pxPaint);
         } else if (m.isEgg) {
             Bitmap egg = cachedSprites.getEgg(m.eggType);
             int bobY = (step % 2 == 0) ? 72 : 70;

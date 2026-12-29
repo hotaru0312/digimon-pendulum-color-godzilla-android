@@ -139,6 +139,7 @@ public class VPetEngine {
         CONNECT_LINK_WAIT,
         CODE_ENTRY,
         SIM_PARTNER_SELECT,
+        BACKUP_SELECT,
         BATTLE_CUTIN,
         BATTLE_READY,
         BATTLE_COUNT,
@@ -186,6 +187,8 @@ public class VPetEngine {
 
     // Egg select state
     public int eggCursor = 0; // 0 = Godzilla, 1 = Ghidorah
+    public int backupPickerPurpose = 0; // 0 = CHANGE/SWAP, 1 = BATTLE, 2 = JOGRESS
+    public int backupPickerCursor = 0;
 
     // Stats (7 authentic Bandai pages!) & Album state
     public int statsPage = 0; // 0..6
@@ -866,26 +869,26 @@ public class VPetEngine {
                 }
                 break;
             case QUEST_WARNING:
-                if (animTimer >= 1.3f) {
+                if (animTimer >= 2.2f) {
                     mode = ScreenMode.QUEST_ENEMY_APPEAR;
                     animTimer = 0f;
                 }
                 break;
             case QUEST_ENEMY_APPEAR:
-                if (animTimer >= 1.1f) {
+                if (animTimer >= 2.0f) {
                     mode = ScreenMode.BATTLE_START_BANNER;
                     animTimer = 0f;
                     sound.play("startBattle");
                 }
                 break;
             case BATTLE_START_BANNER:
-                if (animTimer >= 1.0f) {
+                if (animTimer >= 1.8f) {
                     mode = ScreenMode.BATTLE_CUTIN;
                     animTimer = 0f;
                 }
                 break;
             case BATTLE_CUTIN:
-                if (animTimer >= 1.2f) {
+                if (animTimer >= 2.0f) {
                     if (battleKind == BattleKind.CONNECT_DMC) {
                         computedSuperHits = 3;
                         prepareBattleSimulation();
@@ -899,7 +902,7 @@ public class VPetEngine {
                 }
                 break;
             case BATTLE_READY:
-                if (animTimer >= 1.3f) {
+                if (animTimer >= 2.0f) {
                     mode = ScreenMode.BATTLE_COUNT;
                     shakeCount = 0;
                     animTimer = 0f;
@@ -912,7 +915,7 @@ public class VPetEngine {
                 }
                 break;
             case BATTLE_MODE_CHANGE:
-                if (animTimer >= 1.5f) {
+                if (animTimer >= 2.2f) {
                     battleDisplayPlayerSlug = "supermechagodzilla";
                     prepareBattleSimulation();
                     mode = ScreenMode.BATTLE_PLAY;
@@ -924,12 +927,12 @@ public class VPetEngine {
                 updateBattleAnimation();
                 break;
             case BATTLE_RESULT:
-                if (animTimer >= 1.9f) {
+                if (animTimer >= 3.0f) {
                     onBattleResultFinished();
                 }
                 break;
             case QUEST_CLEAR:
-                if (animTimer >= 2.2f) {
+                if (animTimer >= 3.2f) {
                     if (questGMonTriggerPending && "metalgaruru".equals(state.active.slug)) {
                         questGMonTriggerPending = false;
                         triggerEvolution("metalgaruru_g");
@@ -1511,6 +1514,14 @@ public class VPetEngine {
                     sound.play("select");
                 }
                 break;
+            case BACKUP_SELECT: {
+                int optCount = getBackupPickerOptionCount();
+                if (optCount > 0) {
+                    backupPickerCursor = (backupPickerCursor + 1) % optCount;
+                    sound.play("select");
+                }
+                break;
+            }
             case CODE_ENTRY:
                 codeDigits[codeCursor] = (codeDigits[codeCursor] + 1) & 0x0F;
                 sound.play("select");
@@ -1542,6 +1553,12 @@ public class VPetEngine {
         } else if (mode == ScreenMode.SIM_PARTNER_SELECT && !simPartnerSlugs.isEmpty()) {
             simPartnerCursor = (simPartnerCursor + simPartnerSlugs.size() - 1) % simPartnerSlugs.size();
             sound.play("select");
+        } else if (mode == ScreenMode.BACKUP_SELECT) {
+            int optCount = getBackupPickerOptionCount();
+            if (optCount > 0) {
+                backupPickerCursor = (backupPickerCursor + optCount - 1) % optCount;
+                sound.play("select");
+            }
         } else {
             pressA();
         }
@@ -1661,6 +1678,9 @@ public class VPetEngine {
             case SIM_PARTNER_SELECT:
                 confirmSimPartner();
                 break;
+            case BACKUP_SELECT:
+                confirmBackupSelection();
+                break;
             case CODE_ENTRY:
                 if (codeCursor < 3) {
                     codeCursor++;
@@ -1739,6 +1759,11 @@ public class VPetEngine {
                     selectedIcon = -1;
                     sound.play("cancel");
                 }
+                break;
+            case BACKUP_SELECT:
+                mode = ScreenMode.IDLE;
+                selectedIcon = -1;
+                sound.play("cancel");
                 break;
             case SIM_PARTNER_SELECT:
             case MENU_LIST:
@@ -2231,11 +2256,28 @@ public class VPetEngine {
         }
     }
 
+    private int getBackupPickerOptionCount() {
+        int n = state.backupSlots.size();
+        if (backupPickerPurpose == 0 && n < PetState.MAX_BACKUP_SLOTS) {
+            return n + 1; // extra "+NEW" egg option when below 10 slots
+        }
+        return n;
+    }
+
+    private void openBackupPicker(int purpose) {
+        backupPickerPurpose = purpose;
+        backupPickerCursor = 0;
+        mode = ScreenMode.BACKUP_SELECT;
+        sound.play("confirm");
+    }
+
     private void performBackupSwap() {
         PetState.MonsterInstance current = state.active;
         current.encounterPointer = 0;
-        if (state.backup == null) {
-            state.backup = current;
+        if (state.backupSlots.isEmpty()) {
+            current.coldMode = true;
+            state.backupSlots.add(current);
+            state.syncPrimaryBackup();
             sound.play("confirm");
             eggCursor = 0;
             state.active = new PetState.MonsterInstance();
@@ -2243,7 +2285,33 @@ public class VPetEngine {
             mode = ScreenMode.EGG_SELECT;
             saveNow();
         } else {
-            PetState.MonsterInstance restored = state.backup;
+            openBackupPicker(0);
+        }
+    }
+
+    private void confirmBackupSelection() {
+        int count = state.backupSlots.size();
+        if (backupPickerPurpose == 0) {
+            // SWAP / CHANGE
+            PetState.MonsterInstance current = state.active;
+            current.encounterPointer = 0;
+            if (backupPickerCursor >= count && count < PetState.MAX_BACKUP_SLOTS) {
+                current.coldMode = true;
+                state.backupSlots.add(current);
+                state.syncPrimaryBackup();
+                sound.play("confirm");
+                eggCursor = 0;
+                state.active = new PetState.MonsterInstance();
+                state.active.leftTraitedEgg = false;
+                mode = ScreenMode.EGG_SELECT;
+                saveNow();
+                return;
+            }
+            if (backupPickerCursor < 0 || backupPickerCursor >= count) {
+                mode = ScreenMode.IDLE;
+                return;
+            }
+            PetState.MonsterInstance restored = state.backupSlots.get(backupPickerCursor);
             restored.hunger = 0;
             restored.strength = 0;
             restored.coldMode = false;
@@ -2251,12 +2319,26 @@ public class VPetEngine {
             restored.hungerTimerSeconds = 0;
             restored.strengthTimerSeconds = 0;
             restored.poopTimerSeconds = 0;
-            state.backup = current;
+            current.coldMode = true;
+            state.backupSlots.set(backupPickerCursor, current);
+            state.syncPrimaryBackup();
             state.active = restored;
             sound.play("confirm");
             mode = ScreenMode.IDLE;
             selectedIcon = -1;
             saveNow();
+        } else if (backupPickerPurpose == 1) {
+            if (backupPickerCursor >= 0 && backupPickerCursor < count) {
+                startColdBackupBattleAt(backupPickerCursor);
+            } else {
+                triggerRefuse();
+            }
+        } else if (backupPickerPurpose == 2) {
+            if (backupPickerCursor >= 0 && backupPickerCursor < count) {
+                executeBackupJogressAt(backupPickerCursor);
+            } else {
+                triggerRefuse();
+            }
         }
     }
 
@@ -2400,11 +2482,28 @@ public class VPetEngine {
     }
 
     private void startColdBackupBattle() {
-        if (state.backup == null || state.backup.isEgg || state.backup.dead || state.active.dp <= 0) {
+        if (state.backupSlots.isEmpty() || state.active.dp <= 0) {
             triggerRefuse();
             return;
         }
-        GameDatabase.MonsterDef bDef = db.monsters.get(state.backup.slug);
+        if (state.backupSlots.size() == 1) {
+            startColdBackupBattleAt(0);
+        } else {
+            openBackupPicker(1);
+        }
+    }
+
+    private void startColdBackupBattleAt(int slotIdx) {
+        if (slotIdx < 0 || slotIdx >= state.backupSlots.size() || state.active.dp <= 0) {
+            triggerRefuse();
+            return;
+        }
+        PetState.MonsterInstance target = state.backupSlots.get(slotIdx);
+        if (target == null || target.isEgg || target.dead) {
+            triggerRefuse();
+            return;
+        }
+        GameDatabase.MonsterDef bDef = db.monsters.get(target.slug);
         if (bDef == null) {
             triggerRefuse();
             return;
@@ -2592,9 +2691,11 @@ public class VPetEngine {
         battleWon = (simEHp <= 0);
     }
 
+    public static final float BATTLE_EXCHANGE_SEC = 2.15f;
+
     private void updateBattleAnimation() {
         int maxExchanges = (battleKind == BattleKind.CONNECT_DMC) ? 4 : 5;
-        int stepIdx = (int) (animTimer / 0.90f);
+        int stepIdx = (int) (animTimer / BATTLE_EXCHANGE_SEC);
         if (stepIdx > exchangeIndex && exchangeIndex < maxExchanges) {
             if (playerExchangeHit[exchangeIndex]) {
                 enemyHp = Math.max(0, enemyHp - playerExchangeDmg[exchangeIndex]);
@@ -2982,17 +3083,35 @@ public class VPetEngine {
     }
 
     private void executeBackupJogress() {
-        if (state.backup == null || state.backup.isEgg) {
+        if (state.backupSlots.isEmpty()) {
             triggerRefuse();
             return;
         }
-        String partnerSlug = state.backup.slug;
+        if (state.backupSlots.size() == 1) {
+            executeBackupJogressAt(0);
+        } else {
+            openBackupPicker(2);
+        }
+    }
+
+    private void executeBackupJogressAt(int slotIdx) {
+        if (slotIdx < 0 || slotIdx >= state.backupSlots.size()) {
+            triggerRefuse();
+            return;
+        }
+        PetState.MonsterInstance partner = state.backupSlots.get(slotIdx);
+        if (partner == null || partner.isEgg) {
+            triggerRefuse();
+            return;
+        }
+        String partnerSlug = partner.slug;
         String resultSlug = db.getJogressResult(state.active.slug, partnerSlug);
         if (resultSlug == null) {
             triggerRefuse();
             return;
         }
-        state.backup = null;
+        state.backupSlots.remove(slotIdx);
+        state.syncPrimaryBackup();
         startJogressSequence(partnerSlug, resultSlug);
     }
 
