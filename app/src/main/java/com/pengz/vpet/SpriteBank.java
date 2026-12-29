@@ -153,6 +153,22 @@ public class SpriteBank {
             fn = "eggs/digitama_cwac_0.png";
         } else if ("AstralSentinel".equalsIgnoreCase(eggType)) {
             fn = "eggs/digitama_asec_0.png";
+        } else if ("DMC1".equalsIgnoreCase(eggType)) {
+            fn = "eggs/digitama_dmc1_0.png";
+        } else if ("DMC2".equalsIgnoreCase(eggType)) {
+            fn = "eggs/digitama_dmc2_0.png";
+        } else if ("DMC3".equalsIgnoreCase(eggType)) {
+            fn = "eggs/digitama_dmc3_0.png";
+        } else if ("DMC4".equalsIgnoreCase(eggType)) {
+            fn = "eggs/digitama_dmc4_0.png";
+        } else if ("DMC5".equalsIgnoreCase(eggType)) {
+            fn = "eggs/digitama_dmc5_0.png";
+        } else if ("BrickGodzilla".equalsIgnoreCase(eggType)) {
+            fn = "eggs/digitama_dmgz_0.png";
+        } else if ("XrosWars".equalsIgnoreCase(eggType)) {
+            fn = "eggs/digitama_dmxw_0.png";
+        } else if ("MonsterHunter".equalsIgnoreCase(eggType)) {
+            fn = "eggs/digitama_dmh_0.png";
         } else {
             fn = "eggs/digitama_godzilla_0.png";
         }

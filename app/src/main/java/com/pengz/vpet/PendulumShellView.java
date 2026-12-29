@@ -378,8 +378,7 @@ public class PendulumShellView extends View {
                     if (engine.menuCursor < 2) {
                         engine.selectMenuRowDirectly(ly < 48f ? 0 : 1);
                     } else {
-                        if (ly < 48f) engine.selectMenuRowDirectly(2);
-                        else engine.pressA();
+                        engine.selectMenuRowDirectly(ly < 48f ? 2 : 3);
                     }
                     break;
                 }

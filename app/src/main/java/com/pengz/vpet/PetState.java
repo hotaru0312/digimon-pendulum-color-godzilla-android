@@ -252,6 +252,14 @@ public class PetState {
     public int highestTbrcQuestCleared = 0; // 0..10
     public int highestCwacQuestCleared = 0; // 0..10
     public int highestAsecQuestCleared = 0; // 0..10
+    public int highestDmc1QuestCleared = 0; // 0..8
+    public int highestDmc2QuestCleared = 0; // 0..8
+    public int highestDmc3QuestCleared = 0; // 0..8
+    public int highestDmc4QuestCleared = 0; // 0..8
+    public int highestDmc5QuestCleared = 0; // 0..8
+    public int highestDmgzQuestCleared = 0; // 0..8
+    public int highestDmxwQuestCleared = 0; // 0..8
+    public int highestDmhQuestCleared = 0; // 0..8
     public boolean vbucSlot6Unlocked = false;
     public boolean nspSlot6Unlocked = false;
     public boolean dsaSlot6Unlocked = false;
@@ -292,6 +300,15 @@ public class PetState {
         unlockedBackgroundIds.add("tbr_field");
         unlockedBackgroundIds.add("cwa_field");
         unlockedBackgroundIds.add("ase_field");
+        unlockedBackgroundIds.add("dmc1_field");
+        unlockedBackgroundIds.add("dmc1_grid");
+        unlockedBackgroundIds.add("dmc2_field");
+        unlockedBackgroundIds.add("dmc3_field");
+        unlockedBackgroundIds.add("dmc4_field");
+        unlockedBackgroundIds.add("dmc5_field");
+        unlockedBackgroundIds.add("dmgz_field");
+        unlockedBackgroundIds.add("dmxw_field");
+        unlockedBackgroundIds.add("dmh_field");
     }
 
     public JSONObject toJson() throws Exception {
@@ -327,6 +344,14 @@ public class PetState {
         root.put("highestTbrcQuestCleared", highestTbrcQuestCleared);
         root.put("highestCwacQuestCleared", highestCwacQuestCleared);
         root.put("highestAsecQuestCleared", highestAsecQuestCleared);
+        root.put("highestDmc1QuestCleared", highestDmc1QuestCleared);
+        root.put("highestDmc2QuestCleared", highestDmc2QuestCleared);
+        root.put("highestDmc3QuestCleared", highestDmc3QuestCleared);
+        root.put("highestDmc4QuestCleared", highestDmc4QuestCleared);
+        root.put("highestDmc5QuestCleared", highestDmc5QuestCleared);
+        root.put("highestDmgzQuestCleared", highestDmgzQuestCleared);
+        root.put("highestDmxwQuestCleared", highestDmxwQuestCleared);
+        root.put("highestDmhQuestCleared", highestDmhQuestCleared);
         root.put("vbucSlot6Unlocked", vbucSlot6Unlocked);
         root.put("nspSlot6Unlocked", nspSlot6Unlocked);
         root.put("dsaSlot6Unlocked", dsaSlot6Unlocked);
@@ -404,6 +429,14 @@ public class PetState {
         st.highestTbrcQuestCleared = root.optInt("highestTbrcQuestCleared", 0);
         st.highestCwacQuestCleared = root.optInt("highestCwacQuestCleared", 0);
         st.highestAsecQuestCleared = root.optInt("highestAsecQuestCleared", 0);
+        st.highestDmc1QuestCleared = root.optInt("highestDmc1QuestCleared", 0);
+        st.highestDmc2QuestCleared = root.optInt("highestDmc2QuestCleared", 0);
+        st.highestDmc3QuestCleared = root.optInt("highestDmc3QuestCleared", 0);
+        st.highestDmc4QuestCleared = root.optInt("highestDmc4QuestCleared", 0);
+        st.highestDmc5QuestCleared = root.optInt("highestDmc5QuestCleared", 0);
+        st.highestDmgzQuestCleared = root.optInt("highestDmgzQuestCleared", 0);
+        st.highestDmxwQuestCleared = root.optInt("highestDmxwQuestCleared", 0);
+        st.highestDmhQuestCleared = root.optInt("highestDmhQuestCleared", 0);
         st.vbucSlot6Unlocked = root.optBoolean("vbucSlot6Unlocked", false);
         st.nspSlot6Unlocked = root.optBoolean("nspSlot6Unlocked", false);
         st.dsaSlot6Unlocked = root.optBoolean("dsaSlot6Unlocked", false);

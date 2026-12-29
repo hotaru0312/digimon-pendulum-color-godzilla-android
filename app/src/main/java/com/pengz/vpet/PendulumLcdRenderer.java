@@ -133,6 +133,18 @@ public class PendulumLcdRenderer {
             case BATTLE_COUNT:
                 renderOfficialCountBanner(engine);
                 break;
+            case DMC1_TRAIN_HIGHLOW:
+                renderDmc1HighLow(engine);
+                break;
+            case DMH_TRAIN_STOPBAR:
+                renderDmhStopBar(engine);
+                break;
+            case DMC3_TRAIN_MASH:
+                renderDmc3Mash(engine);
+                break;
+            case DMC4_TRAIN_STOPNUM:
+                renderDmc4StopNum(engine);
+                break;
             case TRAIN_PLAY:
                 renderTrainPlay(engine);
                 break;
@@ -446,7 +458,31 @@ public class PendulumLcdRenderer {
         } else if (engine.eggCursor == 10) {
             eggType = "AstralSentinel";
             label = "ASE";
-        } else if (engine.eggCursor == 11 && engine.state.ghidorahEggUnlocked) {
+        } else if (engine.eggCursor == 11) {
+            eggType = "DMC1";
+            label = "DMC1";
+        } else if (engine.eggCursor == 12) {
+            eggType = "DMC2";
+            label = "DMC2";
+        } else if (engine.eggCursor == 13) {
+            eggType = "DMC3";
+            label = "DMC3";
+        } else if (engine.eggCursor == 14) {
+            eggType = "DMC4";
+            label = "DMC4";
+        } else if (engine.eggCursor == 15) {
+            eggType = "DMC5";
+            label = "DMC5";
+        } else if (engine.eggCursor == 16) {
+            eggType = "BrickGodzilla";
+            label = "DMGZ";
+        } else if (engine.eggCursor == 17) {
+            eggType = "XrosWars";
+            label = "XROS";
+        } else if (engine.eggCursor == 18) {
+            eggType = "MonsterHunter";
+            label = "MH20";
+        } else if (engine.eggCursor == 19 && engine.state.ghidorahEggUnlocked) {
             eggType = "Ghidorah";
             label = "GHID";
         } else {
@@ -458,6 +494,63 @@ public class PendulumLcdRenderer {
         PixelFont.drawCentered(lcdCanvas, label, 68, 28, INK_BLACK, 1, pxPaint);
         drawRomCursor(engine, 44, 46);
         drawRomNumber(engine, engine.eggCursor + 1, 2, 64, 48, true, false);
+    }
+
+    private void renderDmc3Mash(VPetEngine engine) {
+        Bitmap spr = engine.sprites.getMonsterPose(engine.state.active.slug, "idle_0", false);
+        drawMonsterCenteredAt(spr, 28, 73);
+        PixelFont.drawCentered(lcdCanvas, "MASH!", 68, 22, INK_BLACK, 1, pxPaint);
+        int bx = 62, by = 32, bw = 12, bh = 38;
+        pxPaint.setColor(INK_BLACK);
+        lcdCanvas.drawRect(bx - 1, by - 1, bx + bw + 1, by + bh + 1, pxPaint);
+        pxPaint.setColor(Color.rgb(225, 230, 215));
+        lcdCanvas.drawRect(bx, by, bx + bw, by + bh, pxPaint);
+        int fillH = Math.max(0, Math.min(bh, (int) ((engine.dmc3MashPower / 100f) * bh)));
+        pxPaint.setColor(engine.dmc3MashPower >= 80 ? Color.rgb(220, 40, 20) : INK_BLACK);
+        lcdCanvas.drawRect(bx, by + bh - fillH, bx + bw, by + bh, pxPaint);
+    }
+
+    private void renderDmc4StopNum(VPetEngine engine) {
+        Bitmap spr = engine.sprites.getMonsterPose(engine.state.active.slug, "idle_0", false);
+        drawMonsterCenteredAt(spr, 26, 73);
+        PixelFont.drawCentered(lcdCanvas, "STOP!", 68, 24, INK_BLACK, 1, pxPaint);
+        PixelFont.drawCentered(lcdCanvas, "100", 68, 36, Color.rgb(220, 40, 20), 1, pxPaint);
+        int val = Math.min(100, Math.max(0, Math.round(engine.dmc4Counter)));
+        drawRomNumber(engine, val, 3, 52, 50, true, true);
+    }
+
+    private void renderDmc1HighLow(VPetEngine engine) {
+        Bitmap spr = engine.sprites.getMonsterPose(engine.state.active.slug, "idle_0", false);
+        drawMonsterCenteredAt(spr, 26, 73);
+        PixelFont.drawCentered(lcdCanvas, "A:HI", 68, 24, INK_BLACK, 1, pxPaint);
+        PixelFont.drawCentered(lcdCanvas, "B:LO", 68, 36, INK_BLACK, 1, pxPaint);
+        PixelFont.drawCentered(lcdCanvas, (engine.dmc1Round + 1) + "/5", 68, 50, INK_BLACK, 1, pxPaint);
+        PixelFont.drawCentered(lcdCanvas, "H:" + engine.dmc1Hits, 68, 62, INK_BLACK, 1, pxPaint);
+        if (engine.dmc1LastHit == 1) {
+            PixelFont.drawCentered(lcdCanvas, "HIT!", 28, 22, Color.rgb(220, 40, 20), 1, pxPaint);
+        } else if (engine.dmc1LastHit == 0) {
+            PixelFont.drawCentered(lcdCanvas, "MISS", 28, 22, INK_BLACK, 1, pxPaint);
+        }
+    }
+
+    private void renderDmhStopBar(VPetEngine engine) {
+        Bitmap spr = engine.sprites.getMonsterPose(engine.state.active.slug, "idle_0", false);
+        drawMonsterCenteredAt(spr, 28, 73);
+        PixelFont.drawCentered(lcdCanvas, "STOP!", 68, 22, INK_BLACK, 1, pxPaint);
+        // Vertical 0..100 oscillating power bar on right side
+        int bx = 62, by = 32, bw = 12, bh = 38;
+        pxPaint.setColor(INK_BLACK);
+        lcdCanvas.drawRect(bx - 1, by - 1, bx + bw + 1, by + bh + 1, pxPaint);
+        pxPaint.setColor(Color.rgb(225, 230, 215));
+        lcdCanvas.drawRect(bx, by, bx + bw, by + bh, pxPaint);
+        // Sweet spot (>=82%) at top in red/gold
+        int sweetH = (int) (bh * 0.18f);
+        pxPaint.setColor(Color.rgb(255, 190, 40));
+        lcdCanvas.drawRect(bx, by, bx + bw, by + sweetH, pxPaint);
+        // Current fill
+        int fillH = Math.max(0, Math.min(bh, (int) ((engine.dmhBarValue / 100f) * bh)));
+        pxPaint.setColor(engine.dmhBarValue >= 82f ? Color.rgb(220, 40, 20) : INK_BLACK);
+        lcdCanvas.drawRect(bx, by + bh - fillH, bx + bw, by + bh, pxPaint);
     }
 
     // --- Genuine Bandai ROM Over-Background Submenus ---
@@ -497,8 +590,9 @@ public class PendulumLcdRenderer {
                 drawRomCursor(engine, 0, cur == 0 ? 24 : 48);
                 drawBitmapExact(engine.sprites.get("rom_ui/menu_light_cold.png"), 24, 24);
             } else {
-                drawRomCursor(engine, 0, 24);
-                drawBitmapExact(engine.sprites.get("rom_ui/menu_change.png"), 24, 24);
+                drawRomCursor(engine, 0, cur == 2 ? 24 : 48);
+                PixelFont.draw(lcdCanvas, "CHANGE", 24, 28, INK_BLACK, 2, pxPaint);
+                PixelFont.draw(lcdCanvas, "DEL", 24, 52, INK_BLACK, 2, pxPaint);
             }
             return;
         }
@@ -851,7 +945,8 @@ public class PendulumLcdRenderer {
 
     private void renderBackupSelect(VPetEngine engine) {
         String title = (engine.backupPickerPurpose == 1) ? "VS"
-            : (engine.backupPickerPurpose == 2 ? "JOG" : "SWAP");
+            : (engine.backupPickerPurpose == 2 ? "JOG"
+            : (engine.backupPickerPurpose == 3 ? "DEL" : "SWAP"));
         int count = engine.state.backupSlots.size();
         int cur = engine.backupPickerCursor;
         PixelFont.drawCentered(lcdCanvas, title, 68, 22, INK_BLACK, 1, pxPaint);

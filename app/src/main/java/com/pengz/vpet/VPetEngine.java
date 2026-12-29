@@ -130,6 +130,10 @@ public class VPetEngine {
         REFUSE_ANIM,
         TRAIN_READY,
         TRAIN_COUNT,
+        DMC1_TRAIN_HIGHLOW,
+        DMH_TRAIN_STOPBAR,
+        DMC3_TRAIN_MASH,
+        DMC4_TRAIN_STOPNUM,
         TRAIN_PLAY,
         TRAIN_RESULT,
         QUEST_SELECT,
@@ -187,8 +191,9 @@ public class VPetEngine {
 
     // Egg select state
     public int eggCursor = 0; // 0 = Godzilla, 1 = Ghidorah
-    public int backupPickerPurpose = 0; // 0 = CHANGE/SWAP, 1 = BATTLE, 2 = JOGRESS
+    public int backupPickerPurpose = 0; // 0 = CHANGE/SWAP, 1 = BATTLE, 2 = JOGRESS, 3 = DELETE
     public int backupPickerCursor = 0;
+    public int backupDeleteSlotIndex = -1;
 
     // Stats (7 authentic Bandai pages!) & Album state
     public int statsPage = 0; // 0..6
@@ -251,6 +256,19 @@ public class VPetEngine {
     public int codeCursor = 0;
     public List<String> simPartnerSlugs = new ArrayList<>();
     public int simPartnerCursor = 0;
+
+    // Authentic DMC Ver.1 (5-round High/Low) & MH 20th (Stop-Bar meter) training state
+    public int dmc1Round = 0;
+    public int dmc1Hits = 0;
+    public int dmc1LastHit = -1; // -1 none, 0 miss, 1 hit
+    public int[] dmc1Pattern = new int[]{0, 1, 0, 1, 1}; // 0=high(A), 1=low(B) opponent dodge
+    public float dmhBarValue = 0f; // 0..100
+    public float dmhBarDir = 1f;
+    public boolean dmhBarStopped = false;
+    public float dmhBarSpeed = 115f;
+    public int dmc3MashPower = 0; // 0..100
+    public float dmc4Counter = 0f; // 0..100
+    public boolean dmc4Stopped = false;
     public boolean simForJogress = false;
 
     // Random Encounter state
@@ -568,6 +586,14 @@ public class VPetEngine {
         if ("TohoBraves".equalsIgnoreCase(egg) || "tbrc".equals(state.active.version)) return "tbrc";
         if ("CelestialWalker".equalsIgnoreCase(egg) || "cwac".equals(state.active.version)) return "cwac";
         if ("AstralSentinel".equalsIgnoreCase(egg) || "asec".equals(state.active.version)) return "asec";
+        if ("DMC1".equalsIgnoreCase(egg) || "dmc1".equals(state.active.version)) return "dmc1";
+        if ("DMC2".equalsIgnoreCase(egg) || "dmc2".equals(state.active.version)) return "dmc2";
+        if ("DMC3".equalsIgnoreCase(egg) || "dmc3".equals(state.active.version)) return "dmc3";
+        if ("DMC4".equalsIgnoreCase(egg) || "dmc4".equals(state.active.version)) return "dmc4";
+        if ("DMC5".equalsIgnoreCase(egg) || "dmc5".equals(state.active.version)) return "dmc5";
+        if ("BrickGodzilla".equalsIgnoreCase(egg) || "dmgz".equals(state.active.version)) return "dmgz";
+        if ("XrosWars".equalsIgnoreCase(egg) || "dmxw".equals(state.active.version)) return "dmxw";
+        if ("MonsterHunter".equalsIgnoreCase(egg) || "dmh".equals(state.active.version)) return "dmh";
         if (state.active.slug != null) {
             if (state.active.slug.startsWith("vb_")) return "vbuc";
             if (state.active.slug.startsWith("nsp_")) return "nspc";
@@ -579,12 +605,35 @@ public class VPetEngine {
             if (state.active.slug.startsWith("tbr_")) return "tbrc";
             if (state.active.slug.startsWith("cwa_")) return "cwac";
             if (state.active.slug.startsWith("ase_")) return "asec";
+            if (state.active.slug.startsWith("dmc1_")) return "dmc1";
+            if (state.active.slug.startsWith("dmc2_")) return "dmc2";
+            if (state.active.slug.startsWith("dmc3_")) return "dmc3";
+            if (state.active.slug.startsWith("dmc4_")) return "dmc4";
+            if (state.active.slug.startsWith("dmc5_")) return "dmc5";
+            if (state.active.slug.startsWith("dmgz_")) return "dmgz";
+            if (state.active.slug.startsWith("dmxw_")) return "dmxw";
+            if (state.active.slug.startsWith("dmh_")) return "dmh";
         }
         return "gz";
     }
 
+    public boolean isActiveDmc1() {
+        return "dmc1".equals(getActiveVersion());
+    }
+
+    public boolean isActiveDmh() {
+        return "dmh".equals(getActiveVersion());
+    }
+
+    public boolean isActiveBrickColor() {
+        String v = getActiveVersion();
+        return "dmc1".equals(v) || "dmc2".equals(v) || "dmc3".equals(v)
+            || "dmc4".equals(v) || "dmc5".equals(v) || "dmgz".equals(v)
+            || "dmxw".equals(v) || "dmh".equals(v);
+    }
+
     public boolean isActiveZeroVb() {
-        // Returns true for ANY non-Godzilla PenC version (0-9): no G-Cells!
+        // Returns true for ANY non-Godzilla PenC/DMC/DMH version: no G-Cells!
         return !"gz".equals(getActiveVersion());
     }
 
@@ -733,6 +782,38 @@ public class VPetEngine {
             m.version = "asec";
             m.slug = "ase_rele";
             state.selectedBackgroundId = "ase_field";
+        } else if ("DMC1".equalsIgnoreCase(eggType)) {
+            m.version = "dmc1";
+            m.slug = "dmc1_bota";
+            state.selectedBackgroundId = "dmc1_field";
+        } else if ("DMC2".equalsIgnoreCase(eggType)) {
+            m.version = "dmc2";
+            m.slug = "dmc2_puni";
+            state.selectedBackgroundId = "dmc2_field";
+        } else if ("DMC3".equalsIgnoreCase(eggType)) {
+            m.version = "dmc3";
+            m.slug = "dmc3_poyo";
+            state.selectedBackgroundId = "dmc3_field";
+        } else if ("DMC4".equalsIgnoreCase(eggType)) {
+            m.version = "dmc4";
+            m.slug = "dmc4_yura";
+            state.selectedBackgroundId = "dmc4_field";
+        } else if ("DMC5".equalsIgnoreCase(eggType)) {
+            m.version = "dmc5";
+            m.slug = "dmc5_zuru";
+            state.selectedBackgroundId = "dmc5_field";
+        } else if ("BrickGodzilla".equalsIgnoreCase(eggType)) {
+            m.version = "dmgz";
+            m.slug = "dmgz_bota";
+            state.selectedBackgroundId = "dmgz_field";
+        } else if ("XrosWars".equalsIgnoreCase(eggType)) {
+            m.version = "dmxw";
+            m.slug = "dmxw_chibick";
+            state.selectedBackgroundId = "dmxw_field";
+        } else if ("MonsterHunter".equalsIgnoreCase(eggType)) {
+            m.version = "dmh";
+            m.slug = "dmh_egg_i";
+            state.selectedBackgroundId = "dmh_field";
         } else if ("Ghidorah".equalsIgnoreCase(eggType)) {
             m.version = "gz";
             m.slug = "puni";
@@ -842,10 +923,50 @@ public class VPetEngine {
                 break;
             case TRAIN_READY:
                 if (animTimer >= 1.4f) {
-                    mode = ScreenMode.TRAIN_COUNT;
+                    String tv = getActiveVersion();
+                    if ("dmc1".equals(tv) || "dmgz".equals(tv)) {
+                        startDmc1HighLowTraining();
+                    } else if ("dmc2".equals(tv)) {
+                        startDmhStopBarTraining(155f); // fast punching bag
+                    } else if ("dmc5".equals(tv)) {
+                        startDmhStopBarTraining(82f);  // slower Ver.2 meter
+                    } else if ("dmxw".equals(tv)) {
+                        startDmhStopBarTraining(125f); // stop on Red
+                    } else if ("dmh".equals(tv)) {
+                        startDmhStopBarTraining(115f); // rock meter
+                    } else if ("dmc3".equals(tv)) {
+                        startDmc3MashTraining();
+                    } else if ("dmc4".equals(tv)) {
+                        startDmc4StopNumTraining();
+                    } else {
+                        mode = ScreenMode.TRAIN_COUNT;
+                    }
                     shakeCount = 0;
                     animTimer = 0f;
                     sound.play("select");
+                }
+                break;
+            case DMH_TRAIN_STOPBAR:
+                if (!dmhBarStopped) {
+                    dmhBarValue += dmhBarDir * dt * dmhBarSpeed;
+                    if (dmhBarValue >= 100f) {
+                        dmhBarValue = 100f;
+                        dmhBarDir = -1f;
+                    } else if (dmhBarValue <= 0f) {
+                        dmhBarValue = 0f;
+                        dmhBarDir = 1f;
+                    }
+                }
+                break;
+            case DMC3_TRAIN_MASH:
+                if (animTimer >= 3.5f) {
+                    finishDmc3MashTraining();
+                }
+                break;
+            case DMC4_TRAIN_STOPNUM:
+                if (!dmc4Stopped) {
+                    dmc4Counter += dt * 130f;
+                    if (dmc4Counter > 100f) dmc4Counter = 0f;
                 }
                 break;
             case TRAIN_COUNT:
@@ -889,8 +1010,8 @@ public class VPetEngine {
                 break;
             case BATTLE_CUTIN:
                 if (animTimer >= 2.0f) {
-                    if (battleKind == BattleKind.CONNECT_DMC) {
-                        computedSuperHits = 3;
+                    if (battleKind == BattleKind.CONNECT_DMC || isActiveBrickColor()) {
+                        computedSuperHits = 0;
                         prepareBattleSimulation();
                         mode = ScreenMode.BATTLE_PLAY;
                         sound.play("battle");
@@ -1044,6 +1165,30 @@ public class VPetEngine {
                 } else if ("AstralSentinel".equalsIgnoreCase(m.eggType)) {
                     m.version = "asec";
                     m.slug = "ase_rele";
+                } else if ("DMC1".equalsIgnoreCase(m.eggType)) {
+                    m.version = "dmc1";
+                    m.slug = "dmc1_bota";
+                } else if ("DMC2".equalsIgnoreCase(m.eggType)) {
+                    m.version = "dmc2";
+                    m.slug = "dmc2_puni";
+                } else if ("DMC3".equalsIgnoreCase(m.eggType)) {
+                    m.version = "dmc3";
+                    m.slug = "dmc3_poyo";
+                } else if ("DMC4".equalsIgnoreCase(m.eggType)) {
+                    m.version = "dmc4";
+                    m.slug = "dmc4_yura";
+                } else if ("DMC5".equalsIgnoreCase(m.eggType)) {
+                    m.version = "dmc5";
+                    m.slug = "dmc5_zuru";
+                } else if ("BrickGodzilla".equalsIgnoreCase(m.eggType)) {
+                    m.version = "dmgz";
+                    m.slug = "dmgz_bota";
+                } else if ("XrosWars".equalsIgnoreCase(m.eggType)) {
+                    m.version = "dmxw";
+                    m.slug = "dmxw_chibick";
+                } else if ("MonsterHunter".equalsIgnoreCase(m.eggType)) {
+                    m.version = "dmh";
+                    m.slug = "dmh_egg_i";
                 } else if ("Ghidorah".equalsIgnoreCase(m.eggType)) {
                     m.version = "gz";
                     m.slug = "puni";
@@ -1474,11 +1619,23 @@ public class VPetEngine {
                 sound.play("select");
                 break;
             case EGG_SELECT: {
-                int eggCount = state.ghidorahEggUnlocked ? 12 : 11;
+                int eggCount = state.ghidorahEggUnlocked ? 20 : 19;
                 eggCursor = (eggCursor + 1) % eggCount;
                 sound.play("select");
                 break;
             }
+            case DMC1_TRAIN_HIGHLOW:
+                submitDmc1HighLowChoice(0); // A = HIGH attack (authentic DMC Ver.1 / DMGZ)
+                break;
+            case DMH_TRAIN_STOPBAR:
+                stopDmhBar();
+                break;
+            case DMC3_TRAIN_MASH:
+                mashDmc3();
+                break;
+            case DMC4_TRAIN_STOPNUM:
+                stopDmc4Counter();
+                break;
             case HEAL_SELECT:
                 healCursor = (healCursor + 1) % 2;
                 sound.play("select");
@@ -1610,13 +1767,33 @@ public class VPetEngine {
                 else if (eggCursor == 8) chosen = "TohoBraves";
                 else if (eggCursor == 9) chosen = "CelestialWalker";
                 else if (eggCursor == 10) chosen = "AstralSentinel";
-                else if (eggCursor == 11 && state.ghidorahEggUnlocked) chosen = "Ghidorah";
+                else if (eggCursor == 11) chosen = "DMC1";
+                else if (eggCursor == 12) chosen = "DMC2";
+                else if (eggCursor == 13) chosen = "DMC3";
+                else if (eggCursor == 14) chosen = "DMC4";
+                else if (eggCursor == 15) chosen = "DMC5";
+                else if (eggCursor == 16) chosen = "BrickGodzilla";
+                else if (eggCursor == 17) chosen = "XrosWars";
+                else if (eggCursor == 18) chosen = "MonsterHunter";
+                else if (eggCursor == 19 && state.ghidorahEggUnlocked) chosen = "Ghidorah";
                 else chosen = "Godzilla";
                 boolean traited = state.active.leftTraitedEgg;
                 sound.play("confirm");
                 startFreshEgg(chosen, traited);
                 break;
             }
+            case DMC1_TRAIN_HIGHLOW:
+                submitDmc1HighLowChoice(1); // B = LOW attack (authentic DMC Ver.1 / DMGZ)
+                break;
+            case DMH_TRAIN_STOPBAR:
+                stopDmhBar();
+                break;
+            case DMC3_TRAIN_MASH:
+                mashDmc3();
+                break;
+            case DMC4_TRAIN_STOPNUM:
+                stopDmc4Counter();
+                break;
             case HEAL_SELECT:
                 confirmHealChoice();
                 break;
@@ -2044,9 +2221,9 @@ public class VPetEngine {
                 mode = ScreenMode.WASH_ANIM;
                 animTimer = 0f;
                 break;
-            case 5: // F. Lights (LIGHT / COLD / CHANGE)
+            case 5: // F. Lights (LIGHT / COLD / CHANGE / DEL)
                 sound.play("confirm");
-                openMenu(ScreenMode.MENU_LIST, "SLEEP_ROOT", "", new String[]{"LIGHT", "COLD", "CHANGE"});
+                openMenu(ScreenMode.MENU_LIST, "SLEEP_ROOT", "", new String[]{"LIGHT", "COLD", "CHANGE", "DEL"});
                 if (m.coldMode) {
                     menuCursor = 1;
                 }
@@ -2188,13 +2365,12 @@ public class VPetEngine {
             } else {
                 sound.play("confirm");
                 openMenu(ScreenMode.MENU_LIST, "JOGRESS_CONN_HOW", "", new String[]{
-                    "WIFI", "CODE", "PENC"
+                    "WIFI", "CODE"
                 });
             }
         } else if ("JOGRESS_CONN_HOW".equals(menuId)) {
             if (menuCursor == 0) startWifiLinkSession("JOGRESS");
-            else if (menuCursor == 1) startOfflineCodeMenu("JOGRESS");
-            else openSimPartnerPicker(true, false);
+            else startOfflineCodeMenu("JOGRESS");
         } else if ("CODE_HOW".equals(menuId)) {
             if (menuCursor == 0) {
                 codeDigits = new int[]{0, 0, 0, 0};
@@ -2231,12 +2407,41 @@ public class VPetEngine {
                 mode = ScreenMode.IDLE;
                 selectedIcon = -1;
                 saveNow();
-            } else {
+            } else if (menuCursor == 2) {
                 if (m.isEgg || "I".equals(def.stage)) {
                     triggerRefuse();
                     return;
                 }
                 performBackupSwap();
+            } else {
+                if (state.backupSlots.isEmpty()) {
+                    triggerRefuse();
+                    return;
+                }
+                openBackupPicker(3);
+            }
+        } else if ("BACKUP_DEL_CONFIRM".equals(menuId)) {
+            if (menuCursor == 1 && backupDeleteSlotIndex >= 0 && backupDeleteSlotIndex < state.backupSlots.size()) {
+                state.backupSlots.remove(backupDeleteSlotIndex);
+                state.syncPrimaryBackup();
+                backupDeleteSlotIndex = -1;
+                sound.play("confirm");
+                saveNow();
+                if (state.backupSlots.isEmpty()) {
+                    mode = ScreenMode.IDLE;
+                    selectedIcon = -1;
+                } else {
+                    openBackupPicker(3);
+                }
+            } else {
+                backupDeleteSlotIndex = -1;
+                sound.play("cancel");
+                if (state.backupSlots.isEmpty()) {
+                    mode = ScreenMode.IDLE;
+                    selectedIcon = -1;
+                } else {
+                    openBackupPicker(3);
+                }
             }
         }
     }
@@ -2339,6 +2544,14 @@ public class VPetEngine {
             } else {
                 triggerRefuse();
             }
+        } else if (backupPickerPurpose == 3) {
+            if (backupPickerCursor >= 0 && backupPickerCursor < count) {
+                backupDeleteSlotIndex = backupPickerCursor;
+                sound.play("select");
+                openMenu(ScreenMode.MENU_LIST, "BACKUP_DEL_CONFIRM", "DEL?", new String[]{"NO", "YES"});
+            } else {
+                triggerRefuse();
+            }
         }
     }
 
@@ -2438,6 +2651,106 @@ public class VPetEngine {
         saveNow();
     }
 
+    private void startDmc1HighLowTraining() {
+        dmc1Round = 0;
+        dmc1Hits = 0;
+        dmc1LastHit = -1;
+        for (int i = 0; i < 5; i++) {
+            dmc1Pattern[i] = rng.nextInt(2); // 0=HIGH(A), 1=LOW(B)
+        }
+        mode = ScreenMode.DMC1_TRAIN_HIGHLOW;
+    }
+
+    public void submitDmc1HighLowChoice(int choice) {
+        if (mode != ScreenMode.DMC1_TRAIN_HIGHLOW) return;
+        boolean hit = (choice != dmc1Pattern[dmc1Round]); // land attack when opponent guards opposite
+        dmc1LastHit = hit ? 1 : 0;
+        if (hit) {
+            dmc1Hits++;
+            sound.play("attackHit");
+        } else {
+            sound.play("lose");
+        }
+        dmc1Round++;
+        if (dmc1Round >= 5) {
+            PetState.MonsterInstance m = state.active;
+            m.trainingCountTotal++;
+            m.stageTrainings = Math.min(16, m.stageTrainings + 1);
+            computedSuperHits = (dmc1Hits >= 3) ? 4 : 0; // >=3/5 hits = official DMC Ver.1 success!
+            mode = ScreenMode.TRAIN_PLAY;
+            animTimer = 0f;
+            sound.play(dmc1Hits >= 3 ? "win" : "lose");
+        }
+    }
+
+    private void startDmhStopBarTraining(float speed) {
+        dmhBarValue = 0f;
+        dmhBarDir = 1f;
+        dmhBarStopped = false;
+        dmhBarSpeed = speed;
+        mode = ScreenMode.DMH_TRAIN_STOPBAR;
+    }
+
+    public void stopDmhBar() {
+        if (mode != ScreenMode.DMH_TRAIN_STOPBAR || dmhBarStopped) return;
+        dmhBarStopped = true;
+        PetState.MonsterInstance m = state.active;
+        m.trainingCountTotal++;
+        m.stageTrainings = Math.min(16, m.stageTrainings + 1);
+        // Official Stop-Bar (DMC2/5, DMXW, MH20): stop near full (>=82%) to succeed!
+        boolean success = (dmhBarValue >= 82f);
+        computedSuperHits = success ? 4 : 0;
+        mode = ScreenMode.TRAIN_PLAY;
+        animTimer = 0f;
+        sound.play(success ? "win" : "lose");
+    }
+
+    private void startDmc3MashTraining() {
+        dmc3MashPower = 0;
+        animTimer = 0f;
+        mode = ScreenMode.DMC3_TRAIN_MASH;
+    }
+
+    public void mashDmc3() {
+        if (mode != ScreenMode.DMC3_TRAIN_MASH) return;
+        dmc3MashPower = Math.min(100, dmc3MashPower + 12);
+        sound.play("select");
+        if (dmc3MashPower >= 100) {
+            finishDmc3MashTraining();
+        }
+    }
+
+    private void finishDmc3MashTraining() {
+        PetState.MonsterInstance m = state.active;
+        m.trainingCountTotal++;
+        m.stageTrainings = Math.min(16, m.stageTrainings + 1);
+        boolean success = (dmc3MashPower >= 100);
+        computedSuperHits = success ? 4 : 0;
+        mode = ScreenMode.TRAIN_PLAY;
+        animTimer = 0f;
+        sound.play(success ? "win" : "lose");
+    }
+
+    private void startDmc4StopNumTraining() {
+        dmc4Counter = 0f;
+        dmc4Stopped = false;
+        mode = ScreenMode.DMC4_TRAIN_STOPNUM;
+    }
+
+    public void stopDmc4Counter() {
+        if (mode != ScreenMode.DMC4_TRAIN_STOPNUM || dmc4Stopped) return;
+        dmc4Stopped = true;
+        PetState.MonsterInstance m = state.active;
+        m.trainingCountTotal++;
+        m.stageTrainings = Math.min(16, m.stageTrainings + 1);
+        int val = Math.round(dmc4Counter);
+        boolean success = (val >= 90); // near 100 smashes the rock (authentic DMC4)
+        computedSuperHits = success ? 4 : 0;
+        mode = ScreenMode.TRAIN_PLAY;
+        animTimer = 0f;
+        sound.play(success ? "win" : "lose");
+    }
+
     public List<GameDatabase.QuestStage> getActiveQuestList() {
         return db.getQuestsForVersion(getActiveVersion());
     }
@@ -2473,6 +2786,30 @@ public class VPetEngine {
         }
         if ("asec".equals(ver)) {
             return Math.max(0, Math.min(db.asecQuests.size() - 1, state.highestAsecQuestCleared));
+        }
+        if ("dmc1".equals(ver)) {
+            return Math.max(0, Math.min(db.dmc1Quests.size() - 1, state.highestDmc1QuestCleared));
+        }
+        if ("dmc2".equals(ver)) {
+            return Math.max(0, Math.min(db.dmc2Quests.size() - 1, state.highestDmc2QuestCleared));
+        }
+        if ("dmc3".equals(ver)) {
+            return Math.max(0, Math.min(db.dmc3Quests.size() - 1, state.highestDmc3QuestCleared));
+        }
+        if ("dmc4".equals(ver)) {
+            return Math.max(0, Math.min(db.dmc4Quests.size() - 1, state.highestDmc4QuestCleared));
+        }
+        if ("dmc5".equals(ver)) {
+            return Math.max(0, Math.min(db.dmc5Quests.size() - 1, state.highestDmc5QuestCleared));
+        }
+        if ("dmgz".equals(ver)) {
+            return Math.max(0, Math.min(db.dmgzQuests.size() - 1, state.highestDmgzQuestCleared));
+        }
+        if ("dmxw".equals(ver)) {
+            return Math.max(0, Math.min(db.dmxwQuests.size() - 1, state.highestDmxwQuestCleared));
+        }
+        if ("dmh".equals(ver)) {
+            return Math.max(0, Math.min(db.dmhQuests.size() - 1, state.highestDmhQuestCleared));
         }
         int maxAllowed = Math.min(20, state.highestQuestCleared);
         if (state.omegaObtained && state.highestQuestCleared >= 20) {
@@ -2901,6 +3238,46 @@ public class VPetEngine {
                 state.unlockedBackgroundIds.add("ase_neo");
                 tryTriggerClearQuestEvo();
             }
+            saveNow();
+            return;
+        }
+        if ("dmc1".equals(ver)) {
+            if (qIdx + 1 > state.highestDmc1QuestCleared) state.highestDmc1QuestCleared = qIdx + 1;
+            saveNow();
+            return;
+        }
+        if ("dmc2".equals(ver)) {
+            if (qIdx + 1 > state.highestDmc2QuestCleared) state.highestDmc2QuestCleared = qIdx + 1;
+            saveNow();
+            return;
+        }
+        if ("dmc3".equals(ver)) {
+            if (qIdx + 1 > state.highestDmc3QuestCleared) state.highestDmc3QuestCleared = qIdx + 1;
+            saveNow();
+            return;
+        }
+        if ("dmc4".equals(ver)) {
+            if (qIdx + 1 > state.highestDmc4QuestCleared) state.highestDmc4QuestCleared = qIdx + 1;
+            saveNow();
+            return;
+        }
+        if ("dmc5".equals(ver)) {
+            if (qIdx + 1 > state.highestDmc5QuestCleared) state.highestDmc5QuestCleared = qIdx + 1;
+            saveNow();
+            return;
+        }
+        if ("dmgz".equals(ver)) {
+            if (qIdx + 1 > state.highestDmgzQuestCleared) state.highestDmgzQuestCleared = qIdx + 1;
+            saveNow();
+            return;
+        }
+        if ("dmxw".equals(ver)) {
+            if (qIdx + 1 > state.highestDmxwQuestCleared) state.highestDmxwQuestCleared = qIdx + 1;
+            saveNow();
+            return;
+        }
+        if ("dmh".equals(ver)) {
+            if (qIdx + 1 > state.highestDmhQuestCleared) state.highestDmhQuestCleared = qIdx + 1;
             saveNow();
             return;
         }

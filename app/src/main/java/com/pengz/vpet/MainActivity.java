@@ -465,6 +465,14 @@ public class MainActivity extends Activity implements SensorEventListener, Chore
             else if ("TohoBraves".equalsIgnoreCase(m.eggType)) babySlug = "tbr_tomori";
             else if ("CelestialWalker".equalsIgnoreCase(m.eggType)) babySlug = "cwa_moku";
             else if ("AstralSentinel".equalsIgnoreCase(m.eggType)) babySlug = "ase_rele";
+            else if ("DMC1".equalsIgnoreCase(m.eggType)) babySlug = "dmc1_bota";
+            else if ("DMC2".equalsIgnoreCase(m.eggType)) babySlug = "dmc2_puni";
+            else if ("DMC3".equalsIgnoreCase(m.eggType)) babySlug = "dmc3_poyo";
+            else if ("DMC4".equalsIgnoreCase(m.eggType)) babySlug = "dmc4_yura";
+            else if ("DMC5".equalsIgnoreCase(m.eggType)) babySlug = "dmc5_zuru";
+            else if ("BrickGodzilla".equalsIgnoreCase(m.eggType)) babySlug = "dmgz_bota";
+            else if ("XrosWars".equalsIgnoreCase(m.eggType)) babySlug = "dmxw_chibick";
+            else if ("MonsterHunter".equalsIgnoreCase(m.eggType)) babySlug = "dmh_egg_i";
             evoRoutesTv.setText("孵化路線 → " + displayMonName(babySlug));
             return;
         }

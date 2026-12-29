@@ -112,6 +112,14 @@ public class GameDatabase {
     public final List<String> tbrcOrder = new ArrayList<>();
     public final List<String> cwacOrder = new ArrayList<>();
     public final List<String> asecOrder = new ArrayList<>();
+    public final List<String> dmc1Order = new ArrayList<>();
+    public final List<String> dmc2Order = new ArrayList<>();
+    public final List<String> dmc3Order = new ArrayList<>();
+    public final List<String> dmc4Order = new ArrayList<>();
+    public final List<String> dmc5Order = new ArrayList<>();
+    public final List<String> dmgzOrder = new ArrayList<>();
+    public final List<String> dmxwOrder = new ArrayList<>();
+    public final List<String> dmhOrder = new ArrayList<>();
     public final Map<String, MonsterDef> monsters = new LinkedHashMap<>();
     public final Map<Integer, MonsterDef> byLibraryNumber = new HashMap<>();
     public final Map<String, Map<String, String>> jogressMatrix = new HashMap<>();
@@ -127,6 +135,14 @@ public class GameDatabase {
     public final List<QuestStage> tbrcQuests = new ArrayList<>();
     public final List<QuestStage> cwacQuests = new ArrayList<>();
     public final List<QuestStage> asecQuests = new ArrayList<>();
+    public final List<QuestStage> dmc1Quests = new ArrayList<>();
+    public final List<QuestStage> dmc2Quests = new ArrayList<>();
+    public final List<QuestStage> dmc3Quests = new ArrayList<>();
+    public final List<QuestStage> dmc4Quests = new ArrayList<>();
+    public final List<QuestStage> dmc5Quests = new ArrayList<>();
+    public final List<QuestStage> dmgzQuests = new ArrayList<>();
+    public final List<QuestStage> dmxwQuests = new ArrayList<>();
+    public final List<QuestStage> dmhQuests = new ArrayList<>();
     public final List<List<String>> encounterTimes = new ArrayList<>();
     public final List<List<String>> encounterOpponents = new ArrayList<>();
     public final List<BackgroundDef> backgrounds = new ArrayList<>();
@@ -256,6 +272,28 @@ public class GameDatabase {
             if (aseOrdArr != null) {
                 for (int i = 0; i < aseOrdArr.length(); i++) asecOrder.add(aseOrdArr.getString(i));
             }
+            JSONArray dmc1OrdArr = root.optJSONArray("dmc1Order");
+            if (dmc1OrdArr != null) {
+                for (int i = 0; i < dmc1OrdArr.length(); i++) dmc1Order.add(dmc1OrdArr.getString(i));
+            }
+            for (String[] pair : new String[][]{
+                {"dmc2Order", "2"}, {"dmc3Order", "3"}, {"dmc4Order", "4"},
+                {"dmc5Order", "5"}, {"dmgzOrder", "g"}, {"dmxwOrder", "x"}
+            }) {
+                JSONArray arr = root.optJSONArray(pair[0]);
+                if (arr != null) {
+                    List<String> target = "2".equals(pair[1]) ? dmc2Order
+                        : "3".equals(pair[1]) ? dmc3Order
+                        : "4".equals(pair[1]) ? dmc4Order
+                        : "5".equals(pair[1]) ? dmc5Order
+                        : "g".equals(pair[1]) ? dmgzOrder : dmxwOrder;
+                    for (int i = 0; i < arr.length(); i++) target.add(arr.getString(i));
+                }
+            }
+            JSONArray dmhOrdArr = root.optJSONArray("dmhOrder");
+            if (dmhOrdArr != null) {
+                for (int i = 0; i < dmhOrdArr.length(); i++) dmhOrder.add(dmhOrdArr.getString(i));
+            }
 
             JSONObject jmObj = root.getJSONObject("jogressMatrix");
             JSONArray jmKeys = jmObj.names();
@@ -320,6 +358,22 @@ public class GameDatabase {
             if (cwaqArr != null) parseQuestArray(cwaqArr, cwacQuests);
             JSONArray aseqArr = root.optJSONArray("asecQuests");
             if (aseqArr != null) parseQuestArray(aseqArr, asecQuests);
+            JSONArray dmc1qArr = root.optJSONArray("dmc1Quests");
+            if (dmc1qArr != null) parseQuestArray(dmc1qArr, dmc1Quests);
+            JSONArray dmc2qArr = root.optJSONArray("dmc2Quests");
+            if (dmc2qArr != null) parseQuestArray(dmc2qArr, dmc2Quests);
+            JSONArray dmc3qArr = root.optJSONArray("dmc3Quests");
+            if (dmc3qArr != null) parseQuestArray(dmc3qArr, dmc3Quests);
+            JSONArray dmc4qArr = root.optJSONArray("dmc4Quests");
+            if (dmc4qArr != null) parseQuestArray(dmc4qArr, dmc4Quests);
+            JSONArray dmc5qArr = root.optJSONArray("dmc5Quests");
+            if (dmc5qArr != null) parseQuestArray(dmc5qArr, dmc5Quests);
+            JSONArray dmgzqArr = root.optJSONArray("dmgzQuests");
+            if (dmgzqArr != null) parseQuestArray(dmgzqArr, dmgzQuests);
+            JSONArray dmxwqArr = root.optJSONArray("dmxwQuests");
+            if (dmxwqArr != null) parseQuestArray(dmxwqArr, dmxwQuests);
+            JSONArray dmhqArr = root.optJSONArray("dmhQuests");
+            if (dmhqArr != null) parseQuestArray(dmhqArr, dmhQuests);
 
             JSONArray etArr = root.getJSONArray("encounterTimes");
             for (int i = 0; i < etArr.length(); i++) {
@@ -401,6 +455,14 @@ public class GameDatabase {
         if ("tbrc".equals(version) && !tbrcQuests.isEmpty()) return tbrcQuests;
         if ("cwac".equals(version) && !cwacQuests.isEmpty()) return cwacQuests;
         if ("asec".equals(version) && !asecQuests.isEmpty()) return asecQuests;
+        if ("dmc1".equals(version) && !dmc1Quests.isEmpty()) return dmc1Quests;
+        if ("dmc2".equals(version) && !dmc2Quests.isEmpty()) return dmc2Quests;
+        if ("dmc3".equals(version) && !dmc3Quests.isEmpty()) return dmc3Quests;
+        if ("dmc4".equals(version) && !dmc4Quests.isEmpty()) return dmc4Quests;
+        if ("dmc5".equals(version) && !dmc5Quests.isEmpty()) return dmc5Quests;
+        if ("dmgz".equals(version) && !dmgzQuests.isEmpty()) return dmgzQuests;
+        if ("dmxw".equals(version) && !dmxwQuests.isEmpty()) return dmxwQuests;
+        if ("dmh".equals(version) && !dmhQuests.isEmpty()) return dmhQuests;
         return quests;
     }
 
