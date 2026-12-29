@@ -658,7 +658,17 @@ public class PendulumLcdRenderer {
                 break;
             }
             case 3: {
-                if (engine.isActiveZeroVb()) {
+                String av = engine.getActiveVersion();
+                if ("cwac".equals(av) || "asec".equals(av)) {
+                    int maxMood = Math.max(5, def.conditionHearts);
+                    int remMood = Math.max(0, maxMood - m.careMistakes);
+                    PixelFont.draw(lcdCanvas, "MOOD", 6, 28, INK_BLACK, 2, pxPaint);
+                    Bitmap full = engine.sprites.get("rom_ui/heart_full.png");
+                    Bitmap empty = engine.sprites.get("rom_ui/heart_empty.png");
+                    for (int i = 0; i < 5; i++) {
+                        drawBitmapScaled((i < remMood) ? full : empty, 3 + i * 18, 50, 18, 18);
+                    }
+                } else if (engine.isActiveZeroVb()) {
                     int remCond = Math.max(0, def.conditionHearts - m.careMistakes);
                     PixelFont.draw(lcdCanvas, "COND", 6, 28, INK_BLACK, 2, pxPaint);
                     drawRomHearts(engine, Math.min(4, remCond));

@@ -11608,7 +11608,21 @@
       "timeGroup": 65535,
       "opponentGroup": 65535,
       "isGMon": false,
-      "naturalEvos": []
+      "naturalEvos": [
+        {
+          "target": "swa_gokuw",
+          "rules": [
+            {
+              "type": "care",
+              "raw": "1+ Condition Hearts, 15+ Battles, 80%+ Win Ratio",
+              "minCond": 1,
+              "maxCond": 99,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
     },
     "swa_xique": {
       "id": "swa_07",
@@ -13912,7 +13926,17 @@
       "timeGroup": 65535,
       "opponentGroup": 65535,
       "isGMon": false,
-      "naturalEvos": []
+      "naturalEvos": [
+        {
+          "target": "cwa_sun",
+          "rules": [
+            {
+              "type": "auto",
+              "raw": "No requirements"
+            }
+          ]
+        }
+      ]
     },
     "cwa_sun": {
       "id": "cwa_01",
@@ -14343,7 +14367,21 @@
       "timeGroup": 65535,
       "opponentGroup": 65535,
       "isGMon": false,
-      "naturalEvos": []
+      "naturalEvos": [
+        {
+          "target": "cwa_skullseadra",
+          "rules": [
+            {
+              "type": "care",
+              "raw": "2-5 Mood, 15+ Battles, 80%+ Win Ratio",
+              "minCond": 2,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
     },
     "cwa_viper": {
       "id": "cwa_09",
@@ -15782,7 +15820,21 @@
       "timeGroup": 65535,
       "opponentGroup": 65535,
       "isGMon": false,
-      "naturalEvos": []
+      "naturalEvos": [
+        {
+          "target": "ase_siren",
+          "rules": [
+            {
+              "type": "care",
+              "raw": "2-5 Mood, 15+ Battles, 80%+ Win Ratio",
+              "minCond": 2,
+              "maxCond": 5,
+              "minStageBattles": 15,
+              "needsWinRatio": true
+            }
+          ]
+        }
+      ]
     },
     "ase_corvus": {
       "id": "ase_09",
